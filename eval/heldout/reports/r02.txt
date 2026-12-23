@@ -1,0 +1,29 @@
+Thornmere District Pathology Service
+Department of Clinical Biochemistry
+
+Name: Mr Percival Oduya-Lunt
+Date of birth: 22 June 1968
+Hospital number: TM 440 8126
+Sample taken: 9 October 2026, 10:50
+Requested by: Dr H. Wexcombe, Larkhill Surgery
+Enquiries: 01632 960 417
+
+UREA AND ELECTROLYTES
+Sodium: 139 mmol/L (133 - 146)
+Potassium: 4.6 mmol/L (3.5 - 5.3)
+Urea: 8.9 mmol/L (2.5 - 7.8) HIGH
+Creatinine: 88 umol/L (59 - 104)
+eGFR (CKD-EPI): 84 mL/min/1.73m2
+
+LIVER PROFILE
+Bilirubin total: 14 umol/L (0 - 21)
+Alanine aminotransferase: 67 U/L (10 - 50) HIGH
+Alkaline phosphatase: 92 U/L (30 - 130)
+Gamma GT: 118 U/L (10 - 71) HIGH
+Albumin: 33 g/L (35 - 50) LOW
+
+SAMPLE QUALITY
+Haemolysis: Not detected
+
+Authorised by: Duty Biochemist, 9 October 2026 16:22
+This report is intended for the requesting clinician.

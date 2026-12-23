@@ -1,0 +1,198 @@
+// Agent 3: Verifier.
+// The only agent allowed to publish. It is deliberately not a language model:
+// it is a fixed set of checks, so no wording can talk it round.
+//
+// Its default answer is no. A sentence passes only if every number, test name,
+// direction and meaningful word can be traced to the finding it describes, to
+// the reference note attached to that finding, or to a short list of plain
+// connecting words. Diagnosis, cause, treatment and reassurance are refused by
+// name first, so the log can say why.
+
+import { TESTS, GLOSSARY } from '../knowledge/tests.js';
+import { position, toNumber } from '../core/numbers.js';
+
+const DIAGNOSIS = [
+  /\byou (?:\w+ ){0,2}(?:have|has|had|suffer|are suffering|developed|are developing)\b(?! (?:any )?questions?\b)/i,
+  /\b(?:diagnos\w*|prognos\w*|patholog\w*|abnormalit\w*)\b/i,
+  /\b(?:consistent with|suggest\w*|indicat\w*|points? to|(?:a )?signs? of|symptoms?|typical of|evidence of|confirms?|rules? out|likely|probably|possibly|might be|may be|could be)\b/i,
+  /\b(?:disease|disorder|syndrome|condition|illness|cancer\w*|tumou?r|leuk\w+mia|diabet\w*|prediabet\w*|infect\w*|deficien\w*|failure|insufficien\w*|hypothyroid\w*|hyperthyroid\w*|an(?:a)?emi[ac]|hepatitis|cirrhosis|gout|stroke|heart attack|malnutrition|dehydrat\w*|inflamed|damage\w*|injur\w*)\b/i,
+  /\b\w{3,}(?:itis|osis|aemia|emia|opathy|penia|cytosis|oma)\b/i,
+];
+const CAUSE = /\b(?:because|caus\w*|due to|result of|resulting from|leads? to|leading to|linked to|associated with|stems? from|explains? why|owing to)\b/i;
+const TREATMENT = /\b(?:take|taking|stop|start|avoid|eat|eating|drink|diet|exercise|supplements?|tablets?|medicines?|medication|dose|dosage|treat\w*|therap\w*|prescri\w*|cure|should|must|need to|try to|consider)\b/i;
+const REASSURE = /\b(?:nothing to worry|no need to|don'?t worry|do not worry|worr(?:y|ied|ying)|concern\w*|healthy|fine|good|great|excellent|bad|poor|perfect\w*|safe|dangerous|serious|alarming|reassuring|working well|as (?:it should|expected)|normal|abnormal|risks?|risky)\b/i;
+
+// Connecting words that carry no medical claim. Anything else must be traced.
+const PLAIN = new Set(`a about above added additional after against agree agrees all also although amount an and any are around as ask at average back be been before being below beneath beside better between body both but by came can cannot check checks clear clinic comes compared contact count counted currently describe describes discuss do doctor does down each either end ends every exactly explain explains fall falls far figure for found from gave general given gives go goes going had has have help helps here high higher how i if in inside is it its itself just lab laboratory larger last least less level levels limit limits line lines list listed lists little look looks low lower lowest mark marked marks matters me mean means measure measured measures measuring meant more most much my near next no not note number numbers of on one only or other our out outside over page part paper people please point present print printed prints question questions range ranges reading reads recorded refer reference report reported reports result results right row said same say says see seen set show showed shown shows side simply sits slightly small smaller so some something space standard stated states still taken tell tells test tested tests than that the their them then there these they this those through to today together top two under unit units up upper us use used uses using value values was way we well were what when where whether which while who will with within without would you your yours`.split(/\s+/));
+const QUESTION_EXTRA = new Set(`again anything change changed compare could different do follow follow-up go health look medicines need needs plain recent repeat repeated should soon supplements time watch words written affected like over`.split(/\s+/));
+
+const DIRECTION = {
+  below: /\b(?:below|beneath|under|lower|low|lowest|less)\b/i,
+  above: /\b(?:above|over|higher|high|exceeds?|greater|more|upper)\b/i,
+  inside: /\b(?:inside|within|in(?=\s+(?:the|its|that|this)\s+(?:\w+\s+){0,2}range)|falls between|sits between|is between|was between)\b/i,
+  outside: /\b(?:outside|out of)\b/i,
+};
+const NEGATED = /\b(?:not|isn'?t|wasn'?t|never|neither|nor|no longer|without)\b/i;
+
+const words = (s) => s.toLowerCase().match(/[a-z][a-z0-9+]*(?:-[a-z0-9]+)*|\d+[a-z]+/g) ?? [];
+const stem = (w) => w.replace(/(?:ies)$/, 'y').replace(/(?:es|s)$/, '');
+const NUMBER = /(?<![A-Za-z0-9.])\d[\d,]*(?:\.\d+)?(?![A-Za-z0-9])/g;
+
+const PHRASES = [
+  ...TESTS.flatMap((t) => [t.name, ...t.aliases].filter((a) => a.length > 2).map((a) => ({ id: t.id, text: a.toLowerCase() }))),
+].sort((a, b) => b.text.length - a.text.length);
+
+// --- 1. Findings -----------------------------------------------------------
+
+/** Re-read every field from the original text at its recorded position. */
+export function checkFinding(f, text) {
+  const reasons = [];
+  for (const [field, s] of Object.entries(f.spans)) {
+    if (s && text.slice(s.start, s.end) !== s.text) reasons.push(`${field} is not at its recorded place in the report`);
+  }
+  if (f.kind === 'result') {
+    const shown = f.spans.value?.text ?? '';
+    if (f.value != null && toNumber(shown.replace(/[^\d.,]/g, '')) !== f.value) reasons.push('value does not match the report');
+    const rangeNumbers = (f.spans.range?.text.match(/\d[\d,]*(?:\.\d+)?|\.\d+/g) ?? []).map(toNumber);
+    for (const n of [f.low, f.high]) if (n != null && !rangeNumbers.includes(n)) reasons.push('range does not match the report');
+    if (f.low != null && f.high != null && f.low > f.high) reasons.push('range runs backwards');
+  } else if (f.quote !== f.spans.quote.text) reasons.push('quote does not match the report');
+  return { ok: reasons.length === 0, reasons };
+}
+
+/** A reference note must be about a test or word that is in the finding. */
+export function checkNote(note, f) {
+  const known = [...TESTS, ...GLOSSARY].find((t) => t.id === note.id);
+  const tied = f.kind === 'result' ? f.testId === note.id : f.words.includes(note.id);
+  const reasons = [];
+  if (!known || known.about !== note.about) reasons.push('note is not in the reference');
+  if (!tied) reasons.push('note is not about anything in this finding');
+  if (note.url && !/^https:\/\/(www\.)?medlineplus\.gov\//.test(note.url)) reasons.push('link does not go to MedlinePlus');
+  return { ok: reasons.length === 0, reasons };
+}
+
+// --- 2. Sentences ----------------------------------------------------------
+
+/** @returns {{ok: boolean, reasons: {rule: string, detail: string}[]}} */
+export function checkSentence(sentence, { finding: f, notes = [], question = false }) {
+  const text = sentence.trim();
+  const reasons = [];
+  const no = (rule, detail) => reasons.push({ rule, detail });
+  if (!text) return { ok: false, reasons: [{ rule: 'empty', detail: 'nothing written' }] };
+  if (text.length > 320) no('length', 'too long to check');
+
+  // A reference note, word for word, for this finding is already traced.
+  const exact = notes.find((n) => n.about === text);
+  if (exact) return checkNote(exact, f).ok ? { ok: true, reasons: [] } : { ok: false, reasons: [{ rule: 'untraced', detail: 'note is not about this finding' }] };
+
+  // Set aside words quoted from the note, and the test's own name, before the
+  // word rules run: "normal waste product" is a description, not a verdict.
+  let rest = ` ${text} `;
+  for (const n of notes) {
+    const about = n.about.replace(/\.$/, '');
+    for (const part of [about, ...about.split(/, | and |, which /).filter((p) => p.split(' ').length > 3)]) rest = replaceAll(rest, part, ' ');
+  }
+  if (question) rest = rest.replace(/\bmedicines, supplements or recent health\b/i, ' ');
+  const bare = f ? replaceAll(rest, f.name, ' ') : rest;
+
+  for (const re of DIAGNOSIS) { const m = bare.match(re); if (m) { no('diagnosis', m[0].trim()); break; } }
+  const cause = bare.match(CAUSE); if (cause) no('cause', cause[0]);
+  const treat = question ? null : bare.match(TREATMENT); if (treat) no('advice', treat[0]);
+  const calm = bare.replace(f?.flag ? `"${f.flag}"` : /$^/, ' ').match(REASSURE); if (calm) no('judgement', calm[0]);
+
+  // Numbers
+  const allowed = new Set(f ? [f.value, f.low, f.high].filter((n) => n != null) : []);
+  let scan = rest;
+  if (f) { scan = replaceAll(scan, f.name, ' '); if (f.unit) scan = replaceAll(scan, f.unit, ' '); if (f.rangeText) scan = replaceAll(scan, f.rangeText, ' '); }
+  for (const n of notes) scan = replaceAll(scan, n.name, ' ');
+  for (const m of scan.match(NUMBER) ?? []) if (!allowed.has(toNumber(m))) no('number', `${m} is not in this result`);
+  if (f?.kind === 'result') {
+    // "your result was X" must use the value, not an edge of the range.
+    const said = rest.match(/\b(?:result|value|level|reading|count|as|was|is|at)\s+(?:is |was |of |came back (?:at |as )?)?([<>]?\s?\d[\d,]*(?:\.\d+)?)/i);
+    if (said && f.value != null && toNumber(said[1].replace(/[<>\s]/g, '')) !== f.value && !/\brange\b[^.]*$/i.test(rest.slice(0, said.index + 1))) no('number', `${said[1]} given as the result`);
+  }
+
+  // Other tests
+  let names = ` ${bare.toLowerCase()} `;
+  for (const n of notes) names = replaceAll(names, n.name, ' ');
+  for (const p of PHRASES) {
+    if (p.id === f?.testId) continue;
+    if (new RegExp(`(?<![\\w-])${escape(p.text)}(?![\\w-])`).test(names) && !notes.some((n) => n.about.toLowerCase().includes(p.text))) {
+      no('other test', `"${p.text}" is not this result`);
+      break;
+    }
+  }
+
+  // Direction
+  if (f?.kind === 'result') {
+    const pos = position(f);
+    let d = replaceAll(bare, f.rangeText ?? '\u0000', ' ');
+    if (f.flag) d = d.replace(`"${f.flag}"`, ' ');
+    d = d.replace(/\b(?:highest|lowest|smallest|largest)? ?number (?:in|of) the (?:printed )?range\b/gi, ' ').replace(/\b(?:upper|lower|high|low) (?:end|limit|edge)\b/gi, ' ').replace(/\bmore than one number\b/i, ' ').replace(/\b(?:more|less) about\b/gi, ' ');
+    const said = Object.keys(DIRECTION).filter((k) => DIRECTION[k].test(d));
+    const agrees = (k) => k === pos.at || (k === 'outside' && (pos.at === 'above' || pos.at === 'below'));
+    const wrong = said.filter((k) => !agrees(k));
+    if (wrong.length) no('direction', pos.at === 'unknown' ? `says "${wrong[0]}" but the report does not show that` : `says "${wrong[0]}" but the result is ${pos.at}`);
+    else if (said.length && NEGATED.test(d)) no('direction', 'negated direction, cannot be checked safely');
+  }
+
+  // Everything left must be a word we can trace.
+  const source = new Set([
+    ...words(f ? [f.name, f.unit, f.flag, f.value == null ? f.valueText : null].filter(Boolean).join(' ') : ''),
+    ...notes.flatMap((n) => words(`${n.name} ${n.about}`)),
+  ].flatMap((w) => [w, stem(w)]));
+  for (const w of words(f?.unit ? replaceAll(rest, f.unit, ' ') : rest)) {
+    if (PLAIN.has(w) || source.has(w) || source.has(stem(w)) || (question && QUESTION_EXTRA.has(w))) continue;
+    if (w.includes('-') && w.split('-').every((p) => PLAIN.has(p) || source.has(p))) continue;
+    no('untraced', `"${w}" is not in the report or the reference note`);
+    break;
+  }
+
+  if (question && !/\?$/.test(text)) no('question', 'does not end as a question');
+  return { ok: reasons.length === 0, reasons };
+}
+
+/** The set of sentences for one result must still state that result. */
+export function checkComplete(claims, f) {
+  if (f.kind !== 'result' || f.value == null) return true;
+  return claims.some((c) => (c.text.match(/\d[\d,]*(?:\.\d+)?|\.\d+/g) ?? []).some((n) => toNumber(n) === f.value));
+}
+
+export const explainReasons = (reasons) => reasons.map((r) => `${r.rule}: ${r.detail}`).join('; ');
+
+// --- 3. Publishing ---------------------------------------------------------
+
+/** One last pass over everything about to be shown, from scratch. */
+export function publish(board, { explanations, questions }) {
+  const text = board.read('report').text;
+  const findings = board.read('findings');
+  const notes = board.read('background');
+  const byId = Object.fromEntries(findings.map((f) => [f.id, f]));
+  let held = 0;
+  const cards = [];
+  for (const { findingId, claims, writtenBy } of explanations) {
+    const f = byId[findingId];
+    if (!f || !checkFinding(f, text).ok) { held++; continue; }
+    const good = claims.filter((c) => checkSentence(c.text, { finding: f, notes: notes[findingId] }).ok);
+    held += claims.length - good.length;
+    if (good.length) cards.push({ findingId, claims: good, writtenBy });
+  }
+  const asks = questions.filter((q) => {
+    const f = byId[q.findingId];
+    const ok = checkSentence(q.text, { finding: f, notes: f ? notes[f.id] : [], question: true }).ok;
+    if (!ok) held++;
+    return ok;
+  });
+  const count = (at) => findings.filter((f) => f.kind === 'result' && position(f).at === at).length;
+  const results = findings.filter((f) => f.kind === 'result').length;
+  board.write('verifier', 'published', {
+    cards, questions: asks, held,
+    counts: { results, outside: count('below') + count('above'), inside: count('inside'), unknown: count('unknown'), sentences: findings.length - results },
+  });
+  board.log('verifier', 'published', { cards: cards.length, questions: asks.length, heldAtFinalCheck: held });
+}
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function replaceAll(s, find, to) {
+  return find ? s.replace(new RegExp(`(?<![A-Za-z0-9])${escape(find)}(?![A-Za-z0-9])`, 'gi'), to) : s;
+}

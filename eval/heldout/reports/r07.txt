@@ -1,0 +1,19 @@
+LOWTIDE REGIONAL REFERENCE LAB                          Page 1 of 1
+Pt: Esperance Dujardin-Cole     DOB 07/02/1957     MRN 0093-441
+Collected 10/14/2026 09:27      Client: Tidewater Internal Medicine
+Client services 555-0127
+
+                          CURRENT        PREVIOUS
+TEST                      10/14/2026     03/12/2026   UNITS           RANGE
+Creatinine                1.62 H         1.48         mg/dL           0.70 - 1.30
+BUN                       31 H           27           mg/dL           7 - 25
+BUN/Creatinine Ratio      19             18                           10 - 24
+eGFR                      48 L           54           mL/min/1.73m2   >59
+Calcium                   9.3            9.4          mg/dL           8.6 - 10.3
+Phosphorus                4.1            3.8          mg/dL           2.5 - 4.5
+Potassium                 5.1            4.9          mmol/L          3.5 - 5.3
+Chloride                  104            105          mmol/L          98 - 110
+Uric Acid                 8.4 H          8.1          mg/dL           4.0 - 8.0
+PTH, Intact               71 H           --           pg/mL           15 - 65
+
+-- : not performed on previous specimen

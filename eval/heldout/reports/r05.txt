@@ -1,0 +1,25 @@
+BRACKENRIDGE FAMILY HEALTH - IN-HOUSE LAB
+Patient Name : Tobiah Lindqvist-Amaro
+Birth Date   : 08/25/1959            Chart # : 55102
+Specimen     : Urine, clean catch    Received: 10/28/2026 14:12
+
+URINALYSIS, COMPLETE
+                       Flag  Result        Expected           Units
+Color                        Pale yellow
+Specific Gravity             1.024         1.005 - 1.030
+pH                           6.0           5.0 - 8.0
+Protein                 *    Trace         Negative
+Glucose                      Negative      Negative
+Ketones                      Negative      Negative
+Nitrite                      Negative      Negative
+Leukocyte Esterase      *    Small         Negative
+WBC, Urine              H    12            0 - 5              /HPF
+RBC, Urine                   1             0 - 3              /HPF
+
+URINE ALBUMIN PANEL
+Albumin, Urine          H    5.1           <2.0               mg/dL
+Creatinine, Urine            142                              mg/dL
+Albumin/Creat Ratio     H    36            <30                mg/g
+
+No reference interval is established for random urine creatinine.
+Questions? Call the lab desk at 555-0163, Mon-Fri 8-5.

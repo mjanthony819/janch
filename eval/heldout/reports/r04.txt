@@ -1,0 +1,17 @@
+Cedar & Vale Endocrine Laboratory
+Patient:	Isolde Farrant	DOB:	30-Nov-1990
+Sample ID:	CV2609-3381	Drawn:	14-Sep-2026 09:05
+Fax:	555-0119	Physician:	R. Okonjo-Pell, MD
+
+Analyte	Reference	Units	Result	Note
+TSH	0.40 - 4.50	mIU/L	7.82	*H
+Free T4	0.80 - 1.80	ng/dL	0.91	
+Free T3	2.3 - 4.2	pg/mL	2.6	
+Thyroid Peroxidase Ab	<9	IU/mL	214	*H
+Vitamin B12	200 - 1,100	pg/mL	486	
+Folate, Serum	>5.4	ng/mL	11.3	
+Vitamin D, 25-OH	30 - 100	ng/mL	17	*L
+Zinc, Plasma	60 - 130	mcg/dL	74	
+
+* = outside reference interval
+End of report CV2609-3381

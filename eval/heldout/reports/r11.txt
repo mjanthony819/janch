@@ -1,0 +1,27 @@
+MERIDIAN COVE RADIOLOGY ASSOCIATES
+Phone 555-0191    Fax 555-0192
+
+PATIENT: Philippa Stroud-Nakai     DOB: 09/14/1978     MRN: MC-20877
+EXAM: ULTRASOUND ABDOMEN COMPLETE
+DATE OF SERVICE: 10/05/2026
+INDICATION: Intermittent right upper quadrant discomfort.
+
+TECHNIQUE: Real-time grayscale and color Doppler imaging of the abdomen.
+
+FINDINGS:
+Liver: Measures 16.1 cm in length. Mildly increased echogenicity. No focal
+lesion identified. Portal vein is patent with normal direction of flow.
+Gallbladder: Several mobile echogenic foci with shadowing, the largest
+measuring 9 mm. Wall thickness is 2 mm. No pericholecystic fluid.
+Common bile duct: 4 mm in diameter.
+Pancreas: Partly obscured by bowel gas; visualized portions unremarkable.
+Kidneys: Right 10.8 cm, left 11.2 cm. No hydronephrosis. Simple cyst in the
+left upper pole measuring 1.4 cm.
+Spleen: 10.3 cm, unremarkable.
+
+IMPRESSION:
+1. Cholelithiasis without sonographic evidence of acute cholecystitis.
+2. Mildly increased hepatic echogenicity, nonspecific.
+3. Simple left renal cyst.
+
+Dictated by: J. Abernathy-Ruiz, MD

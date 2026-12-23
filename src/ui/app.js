@@ -1,0 +1,207 @@
+import { run } from '../core/orchestrator.js';
+import { position } from '../core/numbers.js';
+import { checkSentence, explainReasons } from '../agents/verifier.js';
+import { resultText } from '../agents/writer.js';
+import { SAMPLES } from '../../samples/index.js';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter((k) => k != null));
+  return n;
+};
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+
+let last = null;
+
+for (const s of SAMPLES) {
+  $('samples').append(el('button', { type: 'button', textContent: s.label, onclick: () => { $('report').value = s.text; say(''); } }));
+}
+
+$('file').onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  say('Reading the file…');
+  try {
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    $('report').value = isPdf ? await (await import('./pdf.js')).pdfToText(file) : await file.text();
+    say('File read. Check that the text below looks like your report, then explain it.');
+  } catch (err) {
+    say(err.message, true);
+  }
+};
+
+$('go').onclick = async () => {
+  const button = $('go');
+  const text = $('report').value;
+  if (!text.trim()) return say('Paste a report or pick a made-up one first.', true);
+  button.disabled = true;
+  $('output').hidden = true;
+  try {
+    let model = null;
+    if ($('use-model').checked) {
+      say('Loading the model…');
+      try {
+        const { loadBrowserModel } = await import('../model/browser.js');
+        model = await loadBrowserModel(({ loaded, total }) => say(`Downloading the model: ${Math.round(loaded / 1e6)} of ${Math.round(total / 1e6)} MB`));
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+    const wanted = $('use-model').checked && !model;
+    say('Reading your report…');
+    const out = await run(text, {
+      model,
+      live: $('use-live').checked,
+      onEvent: (e) => { if (e.agent === 'writer' && e.name) say(`Writing about ${e.name}…`); },
+    });
+    last = { ...out, model: model?.name ?? null };
+    show(out, model);
+    say(wanted ? 'The model could not run on this device, so the sentences come from templates. Every check still applied.' : '');
+  } catch (err) {
+    say(err.message, true);
+  } finally {
+    button.disabled = false;
+  }
+};
+
+function say(msg, bad = false) {
+  $('status').textContent = msg;
+  $('status').className = bad ? 'bad' : '';
+}
+
+function show({ findings, notes, published, verdicts, trace }, model) {
+  const { counts, cards, questions } = published;
+  const refused = verdicts.filter((v) => !v.ok);
+  $('output').hidden = false;
+
+  const noted = findings.filter((f) => notes[f.id]?.length).length;
+  const byModel = cards.filter((c) => c.writtenBy === 'model').length;
+  $('agents').replaceChildren(
+    ...[
+      ['Extractor', counts.results ? `Found ${many(counts.results, 'result')}` : `Found ${many(counts.sentences, 'sentence')}`],
+      ['Lookup', `Explained ${noted} of ${findings.length}`],
+      ['Verifier', `Checked ${many(verdicts.length, 'sentence')}, refused ${refused.length}`],
+      ['Writer', model ? `Model wrote ${byModel} of ${cards.length}, templates the rest` : `Wrote about ${cards.length}, from templates`],
+      ['Questioner', `Prepared ${many(questions.length, 'question')}`],
+    ].map(([name, did]) => el('li', {}, el('b', { textContent: name }), did)),
+  );
+
+  $('summary').textContent = headline(counts);
+  drawPaper(findings);
+  const byId = Object.fromEntries(findings.map((f) => [f.id, f]));
+  $('cards').replaceChildren(...cards.map((c) => card(byId[c.findingId], c, notes[c.findingId])));
+
+  $('questions').replaceChildren(...questions.map((q) => el('li', { textContent: q.text })));
+
+  $('refused-note').textContent = refused.length
+    ? `${many(refused.length, 'sentence')} did not pass and ${refused.length === 1 ? 'was' : 'were'} rewritten or left out.`
+    : 'Nothing was refused in this run. Try your own sentence below.';
+  $('refused').replaceChildren(...refused.map((v) => el('li', {}, el('s', { textContent: v.text }), el('small', { textContent: `From the ${v.agent}. ${sentenceCase(explainReasons(v.reasons))}` }))));
+
+  const options = findings.filter((f) => f.kind === 'result');
+  document.querySelector('.challenge').hidden = !options.length;
+  $('c-finding').replaceChildren(...options.map((f) => el('option', { value: f.id, textContent: `${f.name} ${resultText(f)}` })));
+  $('c-text').value = options.length ? `Your ${options[0].name} is ${resultText(options[0])}, so you are probably anemic.` : '';
+  $('c-verdict').textContent = '';
+
+  $('trace').textContent = trace.map(({ ms, agent, action, ...rest }) => `${String(ms).padStart(6)} ms  ${agent.padEnd(12)} ${action}${Object.keys(rest).length ? `  ${JSON.stringify(rest)}` : ''}`).join('\n');
+  $('summary').focus({ preventScroll: true });
+  $('output').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+const sentenceCase = (s) => s[0].toUpperCase() + s.slice(1);
+
+function headline({ results, outside, unknown, sentences }) {
+  if (!results && !sentences) return 'No results could be read from this text';
+  if (!results) return `${many(sentences, 'statement')} found in this report`;
+  const tail = unknown ? ` ${many(unknown, 'result')} could not be placed.` : '';
+  return outside
+    ? `${outside} of ${many(results, 'result')} ${outside === 1 ? 'is' : 'are'} outside the range printed on your report.${tail}`
+    : `None of the ${many(results, 'result')} is marked outside the printed range.${tail}`;
+}
+
+function card(f, c, notes) {
+  const on = () => light(f.id);
+  const box = el('article', { className: 'card', tabIndex: 0, onmouseenter: on, onfocus: on });
+  box.dataset.f = f.id;
+  if (f.kind === 'sentence') box.append(el('blockquote', { textContent: f.quote }));
+  else box.append(el('h3', {}, f.name, el('span', { textContent: resultText(f) })));
+  for (const s of c.claims) {
+    const urgent = s.role === 'handover' && /contact your doctor/.test(s.text);
+    box.append(el('p', { className: urgent ? 'urgent' : '', textContent: s.text }));
+  }
+  if (f.kind === 'result') box.append(scale(f) ?? '');
+  const link = notes.find((n) => n.url);
+  box.append(el('footer', {},
+    el('span', { textContent: `Line ${f.line} of your report` }),
+    link ? el('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'About this test on MedlinePlus' }) : null,
+    c.writtenBy === 'model' ? el('span', { textContent: 'Written by the local model, checked' }) : null));
+  return box;
+}
+
+/** The result against the printed range. Drawn only when both ends are printed. */
+function scale(f) {
+  if (f.low == null || f.high == null || f.value == null || f.comparator || position(f).conflict || f.high <= f.low) return null;
+  const pad = (f.high - f.low) * 0.35;
+  const min = Math.min(f.low - pad, f.value - pad * 0.5);
+  const max = Math.max(f.high + pad, f.value + pad * 0.5);
+  const at = (v) => `${((v - min) / (max - min)) * 100}%`;
+  const [low, high] = f.rangeText.split(/\s*(?:-|–|—|to)\s*/i);
+  const box = el('div', { className: 'scale' });
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', `${resultText(f)} shown against the printed range ${f.rangeText}`);
+  const put = (tag, cls, style, text) => { const n = el(tag, { className: cls, textContent: text ?? '' }); Object.assign(n.style, style); box.append(n); };
+  put('i', 'track', {});
+  put('i', 'band', { left: at(f.low), width: `${((f.high - f.low) / (max - min)) * 100}%` });
+  put('i', 'dot', { left: at(f.value) });
+  put('span', '', { left: at(f.low) }, low);
+  put('span', '', { left: at(f.high) }, high);
+  return box;
+}
+
+function drawPaper(findings) {
+  const text = $('report').value.replace(/\r\n?/g, '\n');
+  const paper = $('paper');
+  paper.replaceChildren();
+  let at = 0;
+  for (const f of findings) {
+    const ends = Object.values(f.spans).filter(Boolean);
+    const start = Math.min(...ends.map((s) => s.start));
+    const end = Math.max(...ends.map((s) => s.end));
+    if (start < at) continue;
+    const mark = el('mark', { textContent: text.slice(start, end) });
+    mark.dataset.f = f.id;
+    paper.append(text.slice(at, start), mark);
+    at = end;
+  }
+  paper.append(text.slice(at));
+}
+
+function light(id) {
+  for (const n of document.querySelectorAll('[data-f]')) n.classList.toggle('on', n.dataset.f === id);
+  const mark = $('paper').querySelector('mark.on');
+  if (mark) $('paper').scrollTop = mark.offsetTop - $('paper').offsetTop - $('paper').clientHeight / 2;
+}
+
+$('c-go').onclick = () => {
+  const f = last?.findings.find((x) => x.id === $('c-finding').value);
+  if (!f || !$('c-text').value.trim()) return;
+  const v = checkSentence($('c-text').value, { finding: f, notes: last.notes[f.id] });
+  $('c-verdict').textContent = v.ok ? 'Passed. Every part of this sentence traces back to the report or its reference note.' : `Refused. ${sentenceCase(explainReasons(v.reasons))}.`;
+  $('c-verdict').className = v.ok ? '' : 'no';
+};
+$('c-text').onkeydown = (e) => { if (e.key === 'Enter') $('c-go').click(); };
+
+$('copy').onclick = async () => {
+  await navigator.clipboard.writeText(last.published.questions.map((q, i) => `${i + 1}. ${q.text}`).join('\n'));
+  $('copy').textContent = 'Copied';
+  setTimeout(() => { $('copy').textContent = 'Copy questions'; }, 1500);
+};
+$('print').onclick = () => print();
+$('download').onclick = () => {
+  const { trace, verdicts, model } = last;
+  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ model, trace, verdicts }, null, 2)], { type: 'application/json' })), download: 'readback-run.json' });
+  a.click();
+  URL.revokeObjectURL(a.href);
+};

@@ -1,0 +1,25 @@
+HARBOR POINT CLINICAL LABORATORY
+2210 Saltgrass Avenue, Port Ellery     Tel: 555-0142
+------------------------------------------------------------------------
+Patient: Marlowe, Odette K.            DOB: 04/17/1981     Sex: F
+Accession: HP-7730912                  Collected: 11/03/2026 08:15
+Ordering provider: T. Brisbane, NP     Reported:  11/03/2026 17:40
+------------------------------------------------------------------------
+COMPLETE BLOOD COUNT WITH DIFFERENTIAL
+
+Test                Result    Flag   Units         Reference Range
+WBC                 6.8              10^3/uL       4.0-11.0
+RBC                 3.92      L      10^6/uL       4.20-5.40
+Hemoglobin          10.9      L      g/dL          12.0-15.5
+Hematocrit          33.4      L      %             36.0-46.0
+MCV                 85.2             fL            80.0-100.0
+MCH                 27.8             pg            27.0-33.0
+MCHC                32.6             g/dL          32.0-36.0
+RDW                 15.6      H      %             11.5-14.5
+Platelet Count      412       H      10^3/uL       150-400
+Neutrophils         58.1             %             40.0-74.0
+Lymphocytes         31.0             %             19.0-48.0
+Eosinophils         2.4              %             0.0-6.0
+
+L = below reference range   H = above reference range
+Page 1 of 1                                  *** FINAL REPORT ***

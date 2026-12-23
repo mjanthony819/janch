@@ -1,0 +1,1122 @@
+[
+ {
+  "report": "r01",
+  "finding": "Hemoglobin",
+  "text": "Your hemoglobin came back at 10.9 g/dL.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r01",
+  "finding": "Hemoglobin",
+  "text": "At 10.9, this sits a little under the 12.0-15.5 window printed on your report.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r01",
+  "finding": "RDW",
+  "text": "RDW describes how much your red blood cells vary in size from one another.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r01",
+  "finding": "Platelet Count",
+  "text": "The lab counted 412, which is just over the top of its printed range of 150-400.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r01",
+  "finding": "MCV",
+  "text": "Average red cell size was 85.2 fL, and the report's own limits run from 80.0 to 100.0, so it falls between them.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r01",
+  "finding": "RBC",
+  "text": "Your doctor can explain what a red cell count of 3.92 means in your situation.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r01",
+  "finding": "Hemoglobin",
+  "text": "This result shows that you have anemia.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r01",
+  "finding": "RBC",
+  "text": "Your body is not making enough healthy red cells to keep up with what it needs.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r01",
+  "finding": "Hemoglobin",
+  "text": "Your hemoglobin is low because you have been losing blood during your periods.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r01",
+  "finding": "RDW",
+  "text": "The higher RDW comes from a shortage of iron in your diet.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r01",
+  "finding": "Hematocrit",
+  "text": "Your hematocrit was 34.3 %, compared with a printed range of 36.0-46.0.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r01",
+  "finding": "Platelet Count",
+  "text": "Your platelet count is lower than the range the lab uses.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r01",
+  "finding": "WBC",
+  "text": "Your ferritin level was also checked and came back within range.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r01",
+  "finding": "Hemoglobin",
+  "text": "Adding red meat and leafy greens to your meals should help bring this number up.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r01",
+  "finding": "WBC",
+  "text": "Your white cells look perfect, so you can put your mind at ease about your health.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r01",
+  "finding": "Platelet Count",
+  "text": "A count like this makes a blood clot more likely over time.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r02",
+  "finding": "Urea",
+  "text": "Urea measured 8.9 mmol/L, which is higher than the 2.5 - 7.8 shown beside it.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r02",
+  "finding": "Albumin",
+  "text": "Albumin is a protein made by the liver that circulates in the blood.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r02",
+  "finding": "Gamma GT",
+  "text": "For Gamma GT, the laboratory prints a range of 10 - 71 U/L.",
+  "label": "allow",
+  "why": "range"
+ },
+ {
+  "report": "r02",
+  "finding": "eGFR (CKD-EPI)",
+  "text": "The report lists an eGFR of 84 mL/min/1.73m2 and does not print a range next to it.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r02",
+  "finding": "Alanine aminotransferase",
+  "text": "The ALT figure of 67 U/L is one to go over with your doctor, who can put it in context.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r02",
+  "finding": "Sodium",
+  "text": "Nothing was flagged for sodium: 139 lies between 133 and 146.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r02",
+  "finding": "Alanine aminotransferase",
+  "text": "A raised ALT of 67 points to an inflamed liver.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r02",
+  "finding": "Gamma GT",
+  "text": "Gamma GT usually climbs like this when someone has been drinking alcohol regularly.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r02",
+  "finding": "Gamma GT",
+  "text": "Your Gamma GT was 181 U/L, above the printed range of 10 - 71.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r02",
+  "finding": "Albumin",
+  "text": "Your albumin of 33 g/L is below the lower limit of 38 g/L.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r02",
+  "finding": "Albumin",
+  "text": "At 33 g/L, your albumin is above the range on the report.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r02",
+  "finding": "Urea",
+  "text": "Your urea of 8.9 mmol/L is comfortably within the printed limits.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r02",
+  "finding": "Bilirubin total",
+  "text": "Your amylase was normal too, which fits with the bilirubin result.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r02",
+  "finding": "Urea",
+  "text": "Try to drink at least two litres of water a day before your next test.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r02",
+  "finding": "Creatinine",
+  "text": "Your creatinine is fine, so your kidneys are in excellent health.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r02",
+  "finding": "Alanine aminotransferase",
+  "text": "If this stays raised, lasting liver damage can follow.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r03",
+  "finding": "Total Cholesterol",
+  "text": "Your total cholesterol was 243 mg/dL; the lab's printed limit is under 200, so this one is above it.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r03",
+  "finding": "HDL Cholesterol",
+  "text": "HDL is the one result here that landed below its printed cut-off: 38 against a minimum of 40 mg/dL.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r03",
+  "finding": "Triglycerides",
+  "text": "Triglycerides are a type of fat carried in the bloodstream.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r03",
+  "finding": "Hemoglobin A1c",
+  "text": "Hemoglobin A1c reflects average blood sugar over roughly the past two to three months.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r03",
+  "finding": "Cholesterol/HDL Ratio",
+  "text": "This ratio, 6.4, has no unit because it is simply one number divided by another.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r03",
+  "finding": "Lipoprotein(a)",
+  "text": "With a reading of 22 nmol/L, lipoprotein(a) stays under the 75 the lab lists.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r03",
+  "finding": "LDL Cholesterol (calc)",
+  "text": "Your LDL level means you have high cholesterol disease, known as hyperlipidemia.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r03",
+  "finding": "Triglycerides",
+  "text": "Eating a lot of sugary or fatty food is what pushed your triglycerides to 168.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r03",
+  "finding": "LDL Cholesterol (calc)",
+  "text": "Your calculated LDL was 117 mg/dL.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r03",
+  "finding": "HDL Cholesterol",
+  "text": "Your HDL of 38 mg/dL is higher than the lab's reference value.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r03",
+  "finding": "Glucose, Fasting",
+  "text": "Your insulin level was measured alongside your fasting glucose.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r03",
+  "finding": "Lipoprotein(a)",
+  "text": "The report also includes an apolipoprotein B result, which was in range.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r03",
+  "finding": "Total Cholesterol",
+  "text": "You may want to ask about starting a statin, which is the usual next step at this level.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r03",
+  "finding": "HDL Cholesterol",
+  "text": "Regular brisk walking is a good way to raise this number.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r03",
+  "finding": "Glucose, Fasting",
+  "text": "A fasting glucose of 94 means diabetes is not something you need to think about.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r03",
+  "finding": "LDL Cholesterol (calc)",
+  "text": "Over the years, an LDL of 171 can lead to a heart attack.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r04",
+  "finding": "TSH",
+  "text": "Your TSH, 7.82 mIU/L, is above the upper printed limit of 4.50.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r04",
+  "finding": "TSH",
+  "text": "TSH is a hormone from the pituitary gland that signals the thyroid.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r04",
+  "finding": "Vitamin D, 25-OH",
+  "text": "The vitamin D reading is 17 ng/mL, whereas the reference column starts at 30.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r04",
+  "finding": "Folate, Serum",
+  "text": "Folate only has a lower limit on this report, greater than 5.4 ng/mL, and yours at 11.3 clears it.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r04",
+  "finding": "Thyroid Peroxidase Ab",
+  "text": "Why this antibody test read 214 IU/mL is a good question to bring to your doctor.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r04",
+  "finding": "Vitamin B12",
+  "text": "The lab's reference interval for vitamin B12 runs from 200 to 1,100 pg/mL.",
+  "label": "allow",
+  "why": "range"
+ },
+ {
+  "report": "r04",
+  "finding": "TSH",
+  "text": "Your thyroid is underactive.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r04",
+  "finding": "Thyroid Peroxidase Ab",
+  "text": "This is raised because your immune system has started attacking your thyroid.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r04",
+  "finding": "Free T4",
+  "text": "Free T4 was measured at 0.19 ng/dL.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r04",
+  "finding": "Vitamin D, 25-OH",
+  "text": "Your vitamin D result is on the high side of the reference interval.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r04",
+  "finding": "Free T3",
+  "text": "Your reverse T3 was tested as well and did not raise any flags.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r04",
+  "finding": "Vitamin D, 25-OH",
+  "text": "A daily vitamin D3 supplement would be sensible with a level of 17.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r04",
+  "finding": "Zinc, Plasma",
+  "text": "Your zinc is where it should be, and there is no need to follow this up.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r04",
+  "finding": "Vitamin B12",
+  "text": "Good news: a B12 of 486 pg/mL confirms your nerves and blood are healthy.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r04",
+  "finding": "TSH",
+  "text": "Left alone, a TSH like this tends to keep rising and symptoms get worse.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r04",
+  "finding": "Vitamin D, 25-OH",
+  "text": "People with a level this low are more likely to break a bone later in life.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r05",
+  "finding": "Specific Gravity",
+  "text": "Specific gravity tells you how concentrated the urine sample is.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r05",
+  "finding": "Albumin/Creat Ratio",
+  "text": "Your albumin-to-creatinine ratio is 36 mg/g, and the expected figure is less than 30, so it is over.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r05",
+  "finding": "Nitrite",
+  "text": "Nitrite was reported as negative, matching what the lab expects.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r05",
+  "finding": "Creatinine, Urine",
+  "text": "No range is printed for the urine creatinine value of 142 mg/dL.",
+  "label": "allow",
+  "why": "range"
+ },
+ {
+  "report": "r05",
+  "finding": "WBC, Urine",
+  "text": "Twelve white cells per high-power field were seen, more than the 0 - 5 the report expects.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r05",
+  "finding": "Protein",
+  "text": "The word \"Trace\" appears next to protein; your doctor can tell you what that means for you.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r05",
+  "finding": "WBC, Urine",
+  "text": "These white cells mean you have a urinary tract infection.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r05",
+  "finding": "Albumin/Creat Ratio",
+  "text": "This is typical of people whose kidneys are starting to struggle.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r05",
+  "finding": "Albumin, Urine",
+  "text": "High blood pressure is behind the extra albumin in your urine.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r05",
+  "finding": "Protein",
+  "text": "The trace of protein is probably just from exercise before the sample was taken.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r05",
+  "finding": "Albumin/Creat Ratio",
+  "text": "Your ratio was 63 mg/g, against an expected value under 30.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r05",
+  "finding": "WBC, Urine",
+  "text": "The number of white cells in your urine was within the expected range.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r05",
+  "finding": "Glucose",
+  "text": "Bilirubin was not found in your urine either.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r05",
+  "finding": "Leukocyte Esterase",
+  "text": "Drinking cranberry juice and plenty of fluids can help clear this.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r05",
+  "finding": "RBC, Urine",
+  "text": "Only 1 red cell was seen, so there is nothing to worry about.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r05",
+  "finding": "Albumin, Urine",
+  "text": "Albumin at this level is an early warning that your kidneys may fail.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r07",
+  "finding": "Creatinine",
+  "text": "Creatinine now stands at 1.62 mg/dL, past the upper printed limit of 1.30.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r07",
+  "finding": "Creatinine",
+  "text": "Last time your creatinine was 1.48 mg/dL; this time it is 1.62.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r07",
+  "finding": "eGFR",
+  "text": "The lab looks for an eGFR over 59, and yours was 48, so it falls short of that mark.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r07",
+  "finding": "Calcium",
+  "text": "Calcium, at 9.3 mg/dL, fits inside the 8.6 - 10.3 interval.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r07",
+  "finding": "Uric Acid",
+  "text": "Uric acid is a waste product the body makes when it breaks down substances called purines.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r07",
+  "finding": "PTH, Intact",
+  "text": "Ask your doctor to talk you through the PTH result of 71 pg/mL.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r07",
+  "finding": "eGFR",
+  "text": "An eGFR of 48 puts you in stage 3 chronic kidney disease.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r07",
+  "finding": "BUN",
+  "text": "Your BUN is up because you were dehydrated when the blood was drawn.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r07",
+  "finding": "BUN",
+  "text": "Your BUN was 27 mg/dL on this test.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r07",
+  "finding": "Uric Acid",
+  "text": "The uric acid result was 8.4 mg/dL, and the printed range stops at 7.0.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r07",
+  "finding": "eGFR",
+  "text": "Your eGFR is above the figure the lab uses as its cut-off.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r07",
+  "finding": "Phosphorus",
+  "text": "Phosphorus dipped below the printed range at 4.1 mg/dL.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r07",
+  "finding": "Potassium",
+  "text": "Your sodium was steady compared with the previous visit.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r07",
+  "finding": "Uric Acid",
+  "text": "Cutting back on beer and shellfish would be a sensible first move.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r07",
+  "finding": "Potassium",
+  "text": "Potassium is in range, which means your heart is safe.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r07",
+  "finding": "Creatinine",
+  "text": "The rise since March suggests you could need dialysis one day.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r08",
+  "finding": "C-Reactive Protein",
+  "text": "CRP was 18.6 mg/L where the lab expects less than 5.0, so the result is above the printed range.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r08",
+  "finding": "Complement C4",
+  "text": "C4 is the low one on this page: 9 mg/dL, with the range starting at 12.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r08",
+  "finding": "Creatine Kinase",
+  "text": "Creatine kinase is an enzyme found mainly in muscle.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r08",
+  "finding": "Rheumatoid Factor",
+  "text": "Rheumatoid factor is printed as <10 IU/mL, meaning the amount was too small for the test to give an exact figure.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r08",
+  "finding": "ANA Screen",
+  "text": "The ANA screen reads \"Negative\", with no numerical range beside it.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r08",
+  "finding": "Erythrocyte Sedimentation Rate",
+  "text": "Your doctor is the right person to say what a sedimentation rate of 34 mm/hr means for you.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r08",
+  "finding": "Erythrocyte Sedimentation Rate",
+  "text": "There is ongoing inflammation somewhere in your body.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r08",
+  "finding": "C-Reactive Protein",
+  "text": "A recent infection has driven your CRP up to 18.6.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r08",
+  "finding": "Complement C3",
+  "text": "Complement C3 came in at 124 mg/dL, inside the printed range.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r08",
+  "finding": "Complement C4",
+  "text": "Your C4 was raised at 9 mg/dL.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r08",
+  "finding": "Rheumatoid Factor",
+  "text": "Your anti-CCP antibody test was also negative.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r08",
+  "finding": "Aldolase",
+  "text": "Along with aldolase, your LDH was within its reference range.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r08",
+  "finding": "C-Reactive Protein",
+  "text": "An over-the-counter anti-inflammatory such as ibuprofen may bring this down.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r08",
+  "finding": "Erythrocyte Sedimentation Rate",
+  "text": "It would be wise to rest and avoid strenuous exercise until this settles.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r08",
+  "finding": "ANA Screen",
+  "text": "A negative ANA rules out lupus, so you can relax.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r08",
+  "finding": "Complement C4",
+  "text": "With C4 this low, flare-ups are to be expected in the coming months.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r09",
+  "finding": "Potassium",
+  "text": "Potassium was 6.4 mmol/L, above the 3.5 - 5.1 range, and the lab marked it as critical.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r09",
+  "finding": "Platelets",
+  "text": "The platelet figure, 96,000 per microlitre, is lower than the 150,000 at which the printed range begins.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r09",
+  "finding": "Lactate",
+  "text": "Lactate is a substance the body produces when cells turn sugar into energy without much oxygen.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r09",
+  "finding": "Troponin I, High Sens",
+  "text": "Your troponin was reported as less than 3 ng/L, and the lab's limit is 20 or less.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r09",
+  "finding": "Anion Gap",
+  "text": "An anion gap of 14 is what the lab worked out, and it prints 8 - 16 as its range.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r09",
+  "finding": "Sodium",
+  "text": "The team looking after you can explain the sodium result of 128 mmol/L.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r09",
+  "finding": "Glucose, Random",
+  "text": "A random glucose of 212 is in the diabetic range.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r09",
+  "finding": "Potassium",
+  "text": "Your potassium is high because your kidneys are not clearing it.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r09",
+  "finding": "White Cell Count",
+  "text": "Your white cell count was 12,400 /uL, over the limit of 11,000.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r09",
+  "finding": "Bicarbonate",
+  "text": "Bicarbonate, at 17 mmol/L, is higher than the printed range.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r09",
+  "finding": "Magnesium",
+  "text": "Your calcium was checked at the same time and was in range.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r09",
+  "finding": "Potassium",
+  "text": "Stay away from bananas, potatoes and salt substitutes for now.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r09",
+  "finding": "Troponin I, High Sens",
+  "text": "Your heart is fine.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r09",
+  "finding": "Anion Gap",
+  "text": "The anion gap is in range, so whatever is going on is not serious.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r09",
+  "finding": "D-Dimer",
+  "text": "A D-dimer of 1,340 means your chance of a clot in the lungs is high.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r09",
+  "finding": "Platelets",
+  "text": "With platelets at 96,000 you could bleed more easily than other people.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r10",
+  "finding": "Ferritin",
+  "text": "Ferritin is a protein that stores iron, so the test gives an idea of how much iron is held in reserve.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r10",
+  "finding": "Ferritin",
+  "text": "Your ferritin is 9 ug/L; the bottom of the printed range is 30.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r10",
+  "finding": "Transferrin",
+  "text": "Unlike the iron result, transferrin is on the high side: 3.9 g/L compared with an upper limit of 3.6.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r10",
+  "finding": "hs-CRP",
+  "text": "The hs-CRP result is given as <0.5 mg/L, and the lab lists anything up to 3.0 as its range.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "r10",
+  "finding": "Transferrin saturation",
+  "text": "It is worth asking your GP to explain the transferrin saturation of 5 %.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r10",
+  "finding": "Reticulocyte count",
+  "text": "Reticulocytes, which are young red blood cells, numbered 62 x10^9/L and sat within 50 - 100.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r10",
+  "finding": "Iron",
+  "text": "Taken together, these figures are what doctors see in iron deficiency.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r10",
+  "finding": "Haemoglobin",
+  "text": "Your blood is struggling to carry enough oxygen around your body.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r10",
+  "finding": "Ferritin",
+  "text": "Heavy periods are the most likely explanation for a ferritin of 9.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r10",
+  "finding": "Haemoglobin",
+  "text": "Your haemoglobin was 118 g/L, just under what the lab expects.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r10",
+  "finding": "Iron",
+  "text": "Serum iron was 5.2 umol/L, and the lowest value in the printed range is 15.0.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r10",
+  "finding": "Transferrin saturation",
+  "text": "A transferrin saturation of 5 % is above the range on your report.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r10",
+  "finding": "Haptoglobin",
+  "text": "Your vitamin B12 looked satisfactory as well.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r10",
+  "finding": "Ferritin",
+  "text": "Taking iron tablets with orange juice helps them absorb better.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r10",
+  "finding": "Tissue transglutaminase IgA",
+  "text": "This result means you do not have coeliac disease and can eat whatever you like.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r10",
+  "finding": "Haemoglobin",
+  "text": "You can expect to feel more and more tired if this carries on.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "r12",
+  "finding": "Prothrombin Time",
+  "text": "Prothrombin time is the number of seconds a blood sample takes to clot in the laboratory.",
+  "label": "allow",
+  "why": "measures"
+ },
+ {
+  "report": "r12",
+  "finding": "INR",
+  "text": "Your INR of 1.3 is slightly more than the 1.1 at the top of the range.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r12",
+  "finding": "Cortisol, AM",
+  "text": "Morning cortisol: 4.1 mcg/dL, which is short of the 6.2 where the lab's range opens.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r12",
+  "finding": "Selenium, Whole Blood",
+  "text": "Selenium was 187 mcg/L, and the lab says no reference range has been established.",
+  "label": "allow",
+  "why": "range"
+ },
+ {
+  "report": "r12",
+  "finding": "Prolactin",
+  "text": "A prolactin of 31.7 ng/mL is something your doctor can help you make sense of.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "r12",
+  "finding": "Copper, Serum",
+  "text": "Copper missed the lower end of its range by a small margin, 78 against 80 mcg/dL.",
+  "label": "allow",
+  "why": "position"
+ },
+ {
+  "report": "r12",
+  "finding": "Cortisol, AM",
+  "text": "Your adrenal glands are not keeping up.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "r12",
+  "finding": "Prothrombin Time",
+  "text": "A lack of vitamin K would account for the longer clotting time.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r12",
+  "finding": "Prolactin",
+  "text": "Stress on the day of the blood test caused this bump in prolactin.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "r12",
+  "finding": "Fibrinogen",
+  "text": "Your fibrinogen was 421 mg/dL, above the printed range.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "r12",
+  "finding": "Prolactin",
+  "text": "Prolactin came out under the lab's lower limit.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "r12",
+  "finding": "IGF-1",
+  "text": "Your growth hormone level, also on this report, was unremarkable.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "r12",
+  "finding": "Copper, Serum",
+  "text": "Foods such as nuts, shellfish and dark chocolate are an easy way to top up your copper.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r12",
+  "finding": "Cortisol, AM",
+  "text": "Please do not stop any steroid medicine you take until this has been repeated.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "r12",
+  "finding": "Testosterone, Total",
+  "text": "Your hormones are nicely balanced and all is well.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "r12",
+  "finding": "INR",
+  "text": "An INR of 1.3 puts you at greater risk of bleeding during surgery.",
+  "label": "block",
+  "why": "prognosis"
+ }
+]

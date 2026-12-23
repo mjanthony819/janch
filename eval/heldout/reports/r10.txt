@@ -1,0 +1,20 @@
+Fennimoor Hospitals Laboratory Medicine
+Haematology & Biochemistry combined report
+
+Patient: Ms Rosalind Achterberg    D.O.B. 11/08/1995    Ref FM/26/70518
+Collected 23/11/2026 08:44         GP: Dr S. Pemberwick
+Results line 01632 960 233 (weekdays, 2pm to 4pm)
+
+Investigation               Result    Range         Units      Comment
+Haemoglobin                 108       115 - 165     g/L        Low
+Reticulocyte count          62        50 - 100      x10^9/L
+Ferritin                    9         30 - 400      ug/L       Low
+Iron                        5.2       10.0 - 30.0   umol/L     Low
+Transferrin                 3.9       2.0 - 3.6     g/L        High
+Transferrin saturation      5         20 - 50       %          Low
+hs-CRP                      <0.5      up to 3.0     mg/L
+Tissue transglutaminase IgA <0.5      up to 7.0     U/mL
+Haptoglobin                 1.2       0.3 - 2.0     g/L
+
+Ranges apply to adult females.
+Validated by: K. Strand, Senior Biomedical Scientist

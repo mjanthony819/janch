@@ -1,0 +1,22 @@
+ST. ALDWYN MEMORIAL HOSPITAL          EMERGENCY DEPT LAB - STAT
+Name: Bellamy, Jorah P.    DOB: 05/19/1949    Loc: ED-14
+Drawn: 12/06/2026 02:41    Resulted: 12/06/2026 03:18
+
+CHEMISTRY
+Sodium ..................... 128        mmol/L     [136 - 145]          LOW
+Potassium .................. 6.4        mmol/L     [3.5 - 5.1]          ** CRITICAL HIGH **
+Chloride ................... 97         mmol/L     [98 - 107]           LOW
+Bicarbonate ................ 17         mmol/L     [22 - 29]            LOW
+Anion Gap .................. 14         mmol/L     [8 - 16]
+Glucose, Random ............ 212        mg/dL      [70 - 140]           HIGH
+Magnesium .................. 1.9        mg/dL      [1.6 - 2.6]
+Lactate .................... 3.1        mmol/L     [0.5 - 2.2]          HIGH
+Troponin I, High Sens ...... <3         ng/L       [<=20]
+
+HEMATOLOGY / COAGULATION
+White Cell Count ........... 14,200     /uL        [4,000 - 11,000]     HIGH
+Platelets .................. 96,000     /uL        [150,000 - 400,000]  LOW
+D-Dimer .................... 1,340      ng/mL FEU  [<500]               HIGH
+
+Critical result phoned to charge nurse ED at 03:20, read back confirmed.
+Lab phone 555-0150

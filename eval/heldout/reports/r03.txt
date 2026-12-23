@@ -1,0 +1,17 @@
+QUILLFEATHER DIAGNOSTICS, INC.  |  CLIA (fictional) 00X0000000
+Patient: RENWICK, DASHIELL  |  DOB: 1974-02-09  |  ID: QF-118-0457
+Collected: 2026-09-21 07:32  |  Fasting: Yes  |  Phone: 555-0178
+
+| Test                    | Value | Units  | Ref. Interval | Status |
+|-------------------------|-------|--------|---------------|--------|
+| Total Cholesterol       | 243   | mg/dL  | <200          | H      |
+| Triglycerides           | 168   | mg/dL  | <150          | H      |
+| HDL Cholesterol         | 38    | mg/dL  | >=40          | L      |
+| LDL Cholesterol (calc)  | 171   | mg/dL  | <130          | H      |
+| Non-HDL Cholesterol     | 205   | mg/dL  | <160          | H      |
+| Cholesterol/HDL Ratio   | 6.4   |        | <5.0          | H      |
+| Glucose, Fasting        | 94    | mg/dL  | 70-99         |        |
+| Hemoglobin A1c          | 5.4   | %      | <5.7          |        |
+| Lipoprotein(a)          | 22    | nmol/L | <75           |        |
+
+LDL is a calculated value. Results reviewed electronically 2026-09-22.

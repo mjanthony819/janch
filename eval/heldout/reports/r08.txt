@@ -1,0 +1,27 @@
+Juniper Hollow Specialty Lab
+Report for: Caspian Wrenfield
+Born: March 3, 1986
+Collection: December 1, 2026, 11:20 AM
+Contact: (555) 555-0184
+
+IMMUNOLOGY AND MUSCLE PANEL
+
+C-Reactive Protein
+    18.6 mg/L      HIGH      Ref: <5.0
+Erythrocyte Sedimentation Rate
+    34 mm/hr       HIGH      Ref: 0-20
+Rheumatoid Factor
+    <10 IU/mL                Ref: <14
+ANA Screen
+    Negative
+Complement C3
+    142 mg/dL                Ref: 82-167
+Complement C4
+    9 mg/dL        LOW       Ref: 12-38
+Creatine Kinase
+    96 U/L                   Ref: 39-308
+Aldolase
+    4.7 U/L                  Ref: 3.3-10.3
+
+Testing performed at Juniper Hollow main campus.
+Report status: Final
