@@ -1,6 +1,6 @@
 # Janch
 
-**Live page:** https://mjanthony819.github.io/readback/ · **Video:** VIDEO_URL
+**Live page:** https://mjanthony819.github.io/janch/ · **Video:** VIDEO_URL
 
 Janch explains a medical report to the patient who received it. You paste the report, and five agents turn it into plain words, check every sentence against the report, and suggest questions for your doctor.
 
