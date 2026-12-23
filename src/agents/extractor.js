@@ -57,6 +57,13 @@ const NOT_BLOOD = /\b(?:urin(?:e|ary)|csf|stool|faecal|fecal|saliva|sputum|fluid
 const URINE_TESTS = new Set(['specific-gravity', 'acr']);
 const BLOOD_HEADING = /\b(?:blood|serum|plasma|ha?ematology|chemistry|cbc)\b/i;
 
+/** How many results tables a document holds, counted by their column headings. */
+export function tableCount(text) {
+  let n = 0;
+  for (const line of String(text ?? '').split('\n')) if (HEADER.test(line) && isTableHeader(line)) n++;
+  return n;
+}
+
 export async function extract(board, { model = null } = {}) {
   const text = board.read('report').text;
   const lines = splitLines(text);
