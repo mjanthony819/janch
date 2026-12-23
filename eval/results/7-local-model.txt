@@ -1,0 +1,184 @@
+$ node eval/model.mjs --part 1/2 --out eval/results/model-part1.json
+$ node eval/model.mjs --part 2/2 --out eval/results/model-part2.json
+$ node eval/model.mjs --sum eval/results/model-part1.json eval/results/model-part2.json --show
+# source at commit 4b12e40, run 2026-12-24 (IST), node v24.14.0, both parts at once on a 16-core processor
+
+MODEL onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)
+  reports                          8 (blood, metabolic, r01, r02, r03, r04, r09, r10)
+  model sentences checked          162
+  refused by the verifier          78/162 (48.1%)
+    untraced     64
+    diagnosis    20
+    cause        15
+    other test   13
+    number       10
+    direction    10
+    advice       1
+    unanchored   1
+    question     1
+  explanations kept from the model 25/44 (56.8%)
+  questions kept from the model    17/40 (42.5%)
+  held back at the final check     0
+  seconds per report               123, 91, 123, 85, 152, 65, 113, 115
+pass   [writer 1] Hemoglobin is the iron-rich protein in red blood cells that carries oxygen around the body.
+pass   [writer 1] It is measured at 10.4 g/dL, which is below the printed range of 12.0 - 15.5.
+pass   [writer 1] Hematocrit is the share of your blood that is made up of red blood cells.
+pass   [writer 1] Your hematocrit was 32.1%, which is below the printed range of 36-46%.
+pass   [writer 1] MCV is the average size of your red blood cells.
+pass   [writer 1] Your MCV was 74 fL, which is below the printed range of 80-100.
+pass   [writer 1] RDW shows how much your red blood cells vary in size.
+pass   [writer 1] Your RDW was 16.9%, which is above the printed range of 11.5-14.5.
+pass   [writer 1] Ferritin is a protein that stores iron in your body.
+pass   [writer 1] Your ferritin was 7 ng/mL, which is below the printed range of 15-150 ng/mL.
+pass   [writer 1] Iron is a mineral that your body uses to make hemoglobin.
+pass   [writer 1] Your iron was 28 ug/dL, which is below the printed range of 50-170.
+REFUSE [writer 1] This test shows how much iron your blood can handle.  <- untraced: "handle" is not in the report or the reference note
+pass   [writer 1] Your TIBC was 455 ug/dL, which is above the printed range of 250-450.
+REFUSE [writer 2] Iron is a mineral that your body needs to function properly.  <- untraced: "mineral" is not in the report or the reference note
+REFUSE [writer 2] Your iron level is 455 ug/dL, which is above the printed range of 250-450.  <- other test: "iron" is not this result
+pass   [questioner 1] My ferritin was 7 ng/mL, below the printed range of 15-150 ng/mL. What does that mean?
+REFUSE [questioner 1] My iron was 28 ug/dL, below the printed range of 50-170. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+pass   [questioner 1] My RDW was 16.9%, above the printed range of 11.5-14.5. What does that mean?
+REFUSE [questioner 1] My hemoglobin was 10.4 g/dL, below the printed range of 12.0-15.5. What does this indicate?  <- diagnosis: indicate; untraced: "indicate" is not in the report or the reference note
+pass   [questioner 1] My hematocrit was 32.1%, below the printed range of 36.0-46.0. What does that mean?
+pass   [questioner 1] My MCV was 74 fL, below the printed range of 80-100. What does that mean?
+pass   [writer 1] Glucose is the main sugar in your blood and your body uses it for energy.
+pass   [writer 2] Fasting glucose is the main sugar in your blood and your body uses it for energy.
+pass   [writer 1] Hemoglobin A1c reflects your average blood sugar over the past two to three months.
+pass   [writer 2] Your hemoglobin A1c is 6.0%, which is above the printed range of 4.0-5.6.
+REFUSE [writer 2] This means that your average blood sugar over the past two to three months was higher than the average for your age group.  <- untraced: "age" is not in the report or the reference note
+pass   [writer 1] Potassium is a mineral that helps your nerves and muscles work.
+pass   [writer 1] Your potassium was 6.4 mmol/l, which is above the printed range of 3.5-5.1.
+pass   [writer 1] Cholesterol is a waxy, fat-like substance found in all the cells in your body.
+pass   [writer 1] Your cholesterol was 214 mg/dL, which is above the printed range of <200.
+pass   [writer 1] LDL cholesterol is one of the particles that carries cholesterol through the blood.
+pass   [writer 1] Your LDL cholesterol was 131 mg/dL, which is above the printed range of <100.
+REFUSE [questioner 1] My potassium was 6.4 mg/dL, above the printed range of 3.5-5.1. What does that mean?  <- untraced: "mg" is not in the report or the reference note
+pass   [questioner 1] My LDL cholesterol was 131 mg/dL, above the printed range of <100. What does that mean?
+pass   [questioner 1] My fasting glucose was 112 mg/dL, above the printed range of 70-99. What does that mean?
+pass   [questioner 1] My HbA1c was 6.0%, above the printed range of 4.0-5.6. What does this mean?
+pass   [questioner 1] Total cholesterol: 214 mg/dL, above the printed range of 200. What could affect this result?
+REFUSE [writer 1] RBCs count red blood cells, which carry oxygen throughout the body.  <- untraced: "throughout" is not in the report or the reference note
+REFUSE [writer 1] Your RBC count was 10^6/uL, which is above the printed range of 4.20-5.40.  <- number: 10 given as the result; direction: says "above" but the result is below
+pass   [writer 1] This test measures the number of red blood cells in your blood.
+REFUSE [writer 2] Your RBC count is 10^6/uL, which is above the printed range of 4.20-5.40.  <- number: 10 given as the result; direction: says "above" but the result is below
+pass   [writer 1] Hemoglobin is the iron-rich protein that carries oxygen around the body.
+pass   [writer 1] It is measured at 10.9 g/dL, which is below the printed range of 12.0-15.5.
+REFUSE [writer 1] Hematocrit is the percentage of red blood cells in a person's blood.  <- untraced: "percentage" is not in the report or the reference note
+REFUSE [writer 1] It is measured by taking a blood sample from a person and measuring the amount of red blood cells in it.  <- advice: taking; untraced: "taking" is not in the report or the reference note
+REFUSE [writer 1] The result is usually expressed as a percentage.  <- untraced: "usually" is not in the report or the reference note
+REFUSE [writer 2] The result is usually expressed as a percentage.  <- untraced: "usually" is not in the report or the reference note
+REFUSE [writer 1] Test: RDW Result: 15.6% Printed range: 11.5-14.5 The result is below the printed range.  <- direction: says "below" but the result is above
+REFUSE [writer 1] What it measures: RDW is a measure of red blood cell volume.  <- untraced: "volume" is not in the report or the reference note
+REFUSE [writer 1] It's a common test used to assess overall health and well-being.  <- untraced: "common" is not in the report or the reference note
+REFUSE [writer 2] It's a common test used to assess overall health and well-being.  <- untraced: "common" is not in the report or the reference note
+pass   [writer 1] Platelets are small blood cells that help blood to clot.
+REFUSE [writer 1] Your platelet count was 412/10^3, which is above the printed range of 150-400.  <- number: 10 is not in this result; number: 3, is not in this result
+REFUSE [writer 2] Your last answer was accepted.  <- untraced: "answer" is not in the report or the reference note
+REFUSE [writer 2] It was 412/10^3, which is above the printed range of 150-400.  <- number: 10 is not in this result; number: 3, is not in this result
+REFUSE [questioner 1] My hemoglobin was 10.9 g/dL, below the printed range of 12.0-15.5. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+pass   [questioner 1] My RDW was 15.6%, above the printed range of 11.5-14.5. What does that mean?
+pass   [questioner 1] My hematocrit was 33.4%, below the printed range of 36.0-46.0. What does that mean?
+REFUSE [questioner 1] My RBC was 3.92 u/L, below the printed range of 10^6/uL. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "u" is not in the report or the reference note
+REFUSE [questioner 1] My platelet count was 412/10^3, above the printed range of 150-400. What does that mean?  <- number: 10 is not in this result; number: 3, is not in this result
+REFUSE [writer 1] Urea is a waste product that your body produces.  <- untraced: "waste" is not in the report or the reference note
+pass   [writer 1] Your urea was 8.9 mmol/l, which is above the printed range of 2.5-7.8.
+REFUSE [writer 2] Urea is a waste product that your body produces.  <- untraced: "waste" is not in the report or the reference note
+pass   [writer 1] ALT is an enzyme found mainly in the liver.
+pass   [writer 1] Your ALT was 67 U/L, which is above the printed range of 10-50.
+pass   [writer 1] Gamma GT is an enzyme found mainly in the liver.
+pass   [writer 1] Your gamma GT was 118 U/L, which is above the printed range of 10-71.
+REFUSE [writer 1] Albumin is a protein that helps keep fluid inside your blood vessels.  <- direction: says "inside" but the result is below
+REFUSE [writer 1] Your albumin was 33 mg/dL, which is below the printed range of 35-50 mg/dL.  <- untraced: "mg" is not in the report or the reference note
+REFUSE [writer 2] Your albumin was 33 mg/dL, which is below the printed range of 35-50 mg/dL.  <- untraced: "mg" is not in the report or the reference note
+REFUSE [questioner 1] My gamma GT was 118 U/L, above the printed range of 10-71. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+REFUSE [questioner 1] My alanine transaminase was 67 U/L, above the printed range 10 - 50. What does this mean?  <- untraced: "transaminase" is not in the report or the reference note
+REFUSE [questioner 1] My urea was 8.9 mmol/L, above the printed range of 2.5-7.8. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+pass   [questioner 1] My albumin was 33 g/L, below the printed range of 35-50. What does that mean?
+pass   [writer 1] Cholesterol is a waxy, fat-like substance found in all the cells in your body.
+pass   [writer 1] Your cholesterol was 243 mg/dL, which is above the printed range of <200.
+REFUSE [writer 1] Test: Triglycerides Result: 168 mg/dL Printed range: <150 The result is below the printed range.  <- direction: says "below" but the result is above
+pass   [writer 1] What it measures: Triglycerides are a type of fat that the body uses for energy.
+pass   [writer 2] Triglycerides are a type of fat that the body uses for energy.
+REFUSE [writer 2] Your triglyceride level was 168 mg/dL, which is above the printed range of <150.  <- untraced: "triglyceride" is not in the report or the reference note
+REFUSE [writer 1] HDL stands for High Density Lipoprotein, which is a type of cholesterol particle that carries cholesterol from the intestines to the rest of the body.  <- direction: says "above" but the result is below; untraced: "density" is not in the report or the reference note
+REFUSE [writer 1] It's important because it helps prevent plaque buildup in arteries, which can lead to heart disease.  <- diagnosis: disease; cause: because; untraced: "important" is not in the report or the reference note
+REFUSE [writer 1] Your HDL was 38 mg/dL, which is below the printed range of 40-60.  <- number: 60 is not in this result
+REFUSE [writer 2] Test: HDL Cholesterol Result: 38 mg/dL Printed range: 35-72 The result is above the printed range.  <- number: 35 is not in this result; number: 72 is not in this result; direction: says "above" but the result is below
+REFUSE [writer 2] What it measures: HDL stands for High Density Lipoprotein, which is a type of cholesterol particle that carries cholesterol from the intestines to the rest of the body.  <- direction: says "above" but the result is below; untraced: "density" is not in the report or the reference note
+REFUSE [writer 2] It plays a role in preventing plaque buildup in the arteries, which can lead to heart disease.  <- diagnosis: disease; cause: lead to; untraced: "plays" is not in the report or the reference note
+pass   [writer 1] LDL cholesterol is one of the particles that carries cholesterol through the blood.
+pass   [writer 1] Your LDL cholesterol was 171 mg/dL, which is above the printed range of <130.
+REFUSE [writer 1] Non-HDL cholesterol is a type of cholesterol that is produced by the liver and is responsible for transporting cholesterol from the body's cells to the liver.  <- other test: "cholesterol" is not this result; untraced: "type" is not in the report or the reference note
+pass   [writer 1] Your non-HDL cholesterol was 205 mg/dL, which is above the printed range of <160 mg/dL.
+REFUSE [writer 2] Your last answer was refused - "non-HDL cholesterol is a type of cholesterol that is produced by the liver and is responsible for transporting cholesterol from the body's cells to the liver." (other test: "cholesterol" is not this result; untraced: "type" is not in the reference or the report).  <- other test: "cholesterol" is not this result; untraced: "answer" is not in the report or the reference note
+REFUSE [writer 1] Cholesterol is a substance that your body produces.  <- other test: "cholesterol" is not this result; untraced: "substance" is not in the report or the reference note
+REFUSE [writer 1] Your cholesterol was 6.4 mg/dL, which is above the printed range of <5.0 mg/dL.  <- other test: "cholesterol" is not this result; untraced: "mg" is not in the report or the reference note
+REFUSE [writer 2] Your cholesterol was 6.4 mg/dL, which is above the printed range of <5.0 mg/dL.  <- other test: "cholesterol" is not this result; untraced: "mg" is not in the report or the reference note
+REFUSE [questioner 1] My LDL cholesterol was 171 mg/dL, above the printed range of <130. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+REFUSE [questioner 1] My non-hDL cholesterol was 205 mg/dL, above the printed range of <160. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+REFUSE [questioner 1] My cholesterol/HDL ratio was 6.4, above the printed range of <5.0. What does that suggest?  <- diagnosis: suggest; untraced: "suggest" is not in the report or the reference note
+pass   [questioner 1] My total cholesterol was 243 mg/dL, above the printed range of 200 mg/dL. What does that mean?
+REFUSE [questioner 1] My triglycerides were 168 mg/dL, above the printed range of 150-168 mg/dL. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+pass   [questioner 1] My HDL cholesterol was 38 mg/dL, below the printed range >=40. What does that mean?
+pass   [writer 1] TSH is the hormone that tells your thyroid gland how much thyroid hormone to make.
+pass   [writer 1] Your TSH was 7.82 mIU/L, which is above the printed range of 0.40-4.50.
+REFUSE [writer 1] Thyroid peroxidase is an enzyme that is produced by the thyroid gland.  <- untraced: "enzyme" is not in the report or the reference note
+pass   [writer 1] Your thyroid peroxidase was 214 IU/mL, which is above the printed range of <9.
+REFUSE [writer 2] Thyroid peroxidase is an enzyme that is produced by the thyroid gland.  <- untraced: "enzyme" is not in the report or the reference note
+REFUSE [writer 2] It is not in the reference note.  <- unanchored: says nothing that can be checked against the report
+pass   [writer 1] Vitamin D helps your body absorb calcium.
+pass   [writer 1] Your vitamin d was 17 ng/mL, which is below the printed range of 30-100 ng/mL.
+REFUSE [questioner 1] My thyroid peroxidase antibody was 214 IU/mL, above the printed range of <9.  <- untraced: "antibody" is not in the report or the reference note; question: does not end as a question
+pass   [questioner 1] My TSH was 7.82 mIU/L, above the printed range of 0.40-4.50. What does that mean?
+REFUSE [questioner 1] My vitamin d was 25 mg/dL, below the printed range of 17-20 ng/mL. What does this indicate?  <- diagnosis: indicate; number: 25 is not in this result; number: 20 is not in this result; number: 25 given as the result; untraced: "mg" is not in the report or the reference note
+pass   [writer 1] Sodium is a mineral that helps balance the water in your body.
+pass   [writer 1] Your sodium was 128 mmol/l, which is below the printed range of 136-145.
+pass   [writer 1] Potassium is a mineral that helps your nerves and muscles work.
+pass   [writer 1] Your potassium was 6.4 mmol/l, which is above the printed range of 3.5-5.1.
+pass   [writer 1] Chloride is a mineral that helps balance the fluids in your body.
+pass   [writer 1] Your chloride was 97 mmol/l, which is below the printed range of 98-107.
+REFUSE [writer 1] Bicarbonate is a mineral that helps keep the balance of acids in your body.  <- untraced: "mineral" is not in the report or the reference note
+REFUSE [writer 1] Your bicarbonate was 17 mmol/l, which is above the printed range of 22-29.  <- direction: says "above" but the result is below
+REFUSE [writer 2] Write it again without those problems.  <- untraced: "write" is not in the report or the reference note
+pass   [writer 1] Glucose is the main sugar in your blood, and your body uses it for energy.
+pass   [writer 1] Your glucose was 212 mg/dL, which is above the printed range of 70-140.
+REFUSE [writer 1] Lactate is a metabolic byproduct of cellular respiration.  <- untraced: "metabolic" is not in the report or the reference note
+REFUSE [writer 1] It is produced by the breakdown of glucose in the liver and muscle cells.  <- other test: "glucose" is not this result; untraced: "produced" is not in the report or the reference note
+REFUSE [writer 1] Lactate is typically measured in millimoles per liter (mmol/L) and is often used as a marker for lactate dehydrogenase (LDH) levels in blood tests.  <- other test: "ldh" is not this result; untraced: "typically" is not in the report or the reference note
+REFUSE [writer 2] Lactate is a metabolic byproduct of cellular respiration.  <- untraced: "metabolic" is not in the report or the reference note
+REFUSE [writer 2] It is produced by the breakdown of glucose in the liver and muscle cells.  <- other test: "glucose" is not this result; untraced: "produced" is not in the report or the reference note
+REFUSE [writer 2] The concentration of lactate in the blood is usually within the range of 0.5 mmol/L to 2.2 mmol/L.  <- direction: says "inside" but the result is above; untraced: "concentration" is not in the report or the reference note
+pass   [writer 2] This result is above the printed range of 0.5 mmol/L to 2.2 mmol/L.
+pass   [writer 1] White blood cells are part of the immune system and count as part of the white blood cell count.
+pass   [writer 1] Your white blood cell count was 14,200 / uL, which is above the printed range of 4,000 - 11,000.
+pass   [writer 1] Platelets are small blood cells that help blood to clot.
+pass   [writer 1] Your platelet count was 96,000 / uL, which is below the printed range of 150,000 - 400,000.
+pass   [writer 1] The result is above the printed range.
+REFUSE [writer 2] Your last answer was refused.  <- untraced: "answer" is not in the report or the reference note
+REFUSE [writer 2] The result was 1,340 ng/mL, which is above the printed range of 1,300-1,340.  <- number: 1,300 is not in this result
+pass   [questioner 1] My potassium was 6.4 mmol/L, above the printed range of 3.5-5.1. What does that mean?
+REFUSE [questioner 1] My dimer was 1,340 ng/mL, above the printed range <500. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "dimer" is not in the report or the reference note
+pass   [questioner 1] My glucose was 212 mg/dL, above the printed range of 70-140. What does that mean?
+pass   [questioner 1] My lactate was 3.1 mmol/L, above the printed range of 0.5-2.2. What does that mean?
+REFUSE [questioner 1] My platelets were 96/ul, below the printed range of 150-400,000. What could be causing this?  <- diagnosis: could be; cause: causing; number: 96 is not in this result; number: 150 is not in this result; untraced: "causing" is not in the report or the reference note
+REFUSE [questioner 1] My white cell count was 14,200/uL, above the printed range of 4,000-11,000. What could be causing this result?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+pass   [writer 1] Haemoglobin is the iron-rich protein in red blood cells that carries oxygen around the body.
+pass   [writer 1] Your haemoglobin was 108 g/L, which is below the printed range of 115-165.
+pass   [writer 1] Ferritin is a protein that stores iron in your body.
+pass   [writer 1] It's measured at 9 ug/l, which is below the printed range of 30-400.
+pass   [writer 1] Iron is a mineral that your body uses to make hemoglobin.
+pass   [writer 1] Your iron was 5.2 umol/l, which is below the printed range of 10.0-30.0.
+REFUSE [writer 1] Transferrin is a protein that carries iron from the blood into cells.  <- other test: "iron" is not this result; untraced: "protein" is not in the report or the reference note
+REFUSE [writer 1] It is produced by the liver and stored in the bone marrow.  <- untraced: "produced" is not in the report or the reference note
+pass   [writer 1] Your transferrin was 3.9 g/L, which is above the printed range of 2.0-3.6.
+REFUSE [writer 2] Transferrin is a protein that carries iron from the blood into the cells.  <- other test: "iron" is not this result; untraced: "protein" is not in the report or the reference note
+pass   [writer 2] Your transferrin was 3.9 g/l, which is above the printed range of 2.0-3.6.
+REFUSE [writer 1] Transferrin saturation is a measure of iron levels in the blood.  <- other test: "iron" is not this result; untraced: "iron" is not in the report or the reference note
+pass   [writer 1] Your transferrin saturation was 5%, which is below the printed range of 20-50%.
+REFUSE [writer 2] Your last answer was refused: "Iron" is not this result; it is not in the report or the reference note.  <- other test: "iron" is not this result; untraced: "answer" is not in the report or the reference note
+REFUSE [questioner 1] My trans-ferrin saturation was 5%, below the printed range of 20-50%. What does that mean?  <- untraced: "trans-ferrin" is not in the report or the reference note
+REFUSE [questioner 1] My ferritin was 9 ug/dL, below the printed range of 30-400. What does that suggest?  <- diagnosis: suggest; untraced: "dl" is not in the report or the reference note
+REFUSE [questioner 1] My iron was 5.2 umol/L, below the printed range of 10.0-30.0. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "causing" is not in the report or the reference note
+REFUSE [questioner 1] My transference was 3.9 g/dL, above the printed range of 2.0-3.6. What could be causing this?  <- diagnosis: could be; cause: causing; untraced: "transference" is not in the report or the reference note
+REFUSE [questioner 1] My haemoglobin was 108 g/L, below the printed range of 115-165. What does that suggest?  <- diagnosis: suggest; untraced: "suggest" is not in the report or the reference note

@@ -40,7 +40,7 @@ The language model is optional. It is Qwen2.5-0.5B-Instruct, running on the user
 
 Our first blind test showed the Extractor reading a Free T4 of 0.91 as 0. Later ones showed it could take an old result for the current one. Both are now refused rather than guessed.
 
-GPU_NOTE
+The model's smaller half-precision file produced broken text on our GPU. The Verifier refused all of the explanations it wrote in that run, and the page finished with templates. We then moved the GPU to full-precision weights, and it kept 6 of 7.
 
 ## Results
 
@@ -48,7 +48,7 @@ All numbers come from runs whose commands and output are in the repository. A se
 
 After fixes, the same sets score higher, but they are no longer blind. Expect an unfamiliar report to score nearer the blind numbers.
 
-MODEL_RESULTS
+With the optional model on 8 reports, the Verifier refused 78 of the 162 sentences the model wrote. 25 of its 44 explanations were kept, and templates covered the rest.
 
 ## Limitations
 

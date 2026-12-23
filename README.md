@@ -89,9 +89,11 @@ Each run led to fixes. On the same sets, which are **no longer blind**, the curr
 
 Expect a layout the tool has never seen to score nearer the first table than the second.
 
-MODEL_RESULTS
+**With the optional local model** ([output](eval/results/7-local-model.txt), 8 reports, on the processor), the Verifier refused 78 of the 162 sentences the model wrote. The model is only asked about results outside the range: 25 of its 44 explanations were kept, and templates covered the other 19. The refusals include wrong units, invented numbers and a made-up comparison with "your age group". These reports were not blind, because set 1 had already been used for fixes.
 
-Other checks: [77 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Readback links to.
+Time per report was 65 to 152 seconds on the processor with two reports running at once. In the browser on a GPU, [one run](eval/results/8-gpu-in-browser.txt) took 25 seconds after the download. In a browser without a GPU, [one run](eval/results/10-no-gpu-in-browser.txt) took 176 seconds. The smaller half-precision GPU file is not used because [it produced broken text](eval/results/9-gpu-half-precision-broken.txt).
+
+Other checks: [78 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Readback links to.
 
 ```
 npm run eval                      # set 3; add heldout or heldout2 for the others

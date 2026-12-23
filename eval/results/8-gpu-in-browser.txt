@@ -1,0 +1,28 @@
+# The page's own run log (Run log on the page) for the "Blood count and iron" sample, local model ticked.
+# Chrome on Windows 11, WebGPU, source at commit 4b12e40, 2026-12-24 (IST). One run.
+# The page took 562 s to download and load the model the first time on this connection, then 25 s to write.
+
+     5 ms  orchestrator started  {"characters":790,"model":"Qwen2.5-0.5B-Instruct (q4, webgpu)","liveLookup":false}
+    21 ms  extractor    extracted findings  {"results":11,"sentences":0,"unread":0}
+    21 ms  verifier     checked findings against the report  {"passed":11}
+    22 ms  lookup       no note for this test  {"finding":"f11","name":"Zinc protoporphyrin"}
+    22 ms  lookup       attached notes  {"withNote":10,"of":11}
+  4537 ms  writer       drafted  {"finding":"f1","name":"Hemoglobin","sentences":2}
+  6396 ms  writer       drafted  {"finding":"f2","name":"Hematocrit","sentences":2}
+  7695 ms  writer       drafted  {"finding":"f5","name":"MCV","sentences":1}
+  7695 ms  verifier     refused sentence  {"from":"writer","finding":"f5","attempt":1,"text":"The result is below the printed range because your MCV was 74 fL, which is below the 80-100 range.","why":"cause: because; untraced: \"because\" is not in the report or the reference note"}
+  9002 ms  writer       redrafted after refusal  {"finding":"f5","name":"MCV","sentences":1}
+  9002 ms  verifier     refused sentence  {"from":"writer","finding":"f5","attempt":2,"text":"The result is below the printed range because your MCV was 74 fL, which is below the 80-100 range.","why":"cause: because; untraced: \"because\" is not in the report or the reference note"}
+  9002 ms  writer       fell back to template  {"finding":"f5"}
+ 10527 ms  writer       drafted  {"finding":"f6","name":"RDW","sentences":2}
+ 12069 ms  writer       drafted  {"finding":"f7","name":"Ferritin","sentences":2}
+ 13787 ms  writer       drafted  {"finding":"f8","name":"Iron","sentences":2}
+ 15843 ms  writer       drafted  {"finding":"f9","name":"TIBC","sentences":2}
+ 18038 ms  verifier     refused sentence  {"from":"questioner","finding":"f7","attempt":1,"text":"My ferritin level was 7 ng/mL, below the printed range of 15-150 ng/mL. What might be causing this low level?","why":"diagnosis: might be; cause: causing; untraced: \"might\" is not in the report or the reference note"}
+ 19431 ms  verifier     refused sentence  {"from":"questioner","finding":"f8","attempt":1,"text":"My iron level is 28 ug/dL, below the printed range of 50 - 170. What might be causing this low level?","why":"diagnosis: might be; cause: causing; untraced: \"might\" is not in the report or the reference note"}
+ 20964 ms  verifier     refused sentence  {"from":"questioner","finding":"f6","attempt":1,"text":"My RDW (Red Cell Distribution Width) was 16.9%, above the printed range of 11.5-14.5%. What might explain this finding?","why":"untraced: \"distribution\" is not in the report or the reference note"}
+ 22615 ms  verifier     refused sentence  {"from":"questioner","finding":"f1","attempt":1,"text":"My hemoglobin was 10.4 g/dL, below the printed range of 12.0-15.5. What might be causing this?","why":"diagnosis: might be; cause: causing; untraced: \"might\" is not in the report or the reference note"}
+ 24016 ms  verifier     refused sentence  {"from":"questioner","finding":"f2","attempt":1,"text":"My hematocrit was 32.1%, below the printed range of 36.0-46.0. What might explain this low value?","why":"untraced: \"might\" is not in the report or the reference note"}
+ 25286 ms  verifier     refused sentence  {"from":"questioner","finding":"f5","attempt":1,"text":"My mean corpuscular volume was 74 fL, below the printed range of 80-100. What might be causing this?","why":"diagnosis: might be; cause: causing; untraced: \"corpuscular\" is not in the report or the reference note"}
+ 25291 ms  verifier     published  {"cards":11,"questions":10,"heldAtFinalCheck":0}
+ 25291 ms  orchestrator finished  {"checked":40,"refused":8}

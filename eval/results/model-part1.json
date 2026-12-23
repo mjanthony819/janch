@@ -1,0 +1,2225 @@
+[
+ {
+  "id": "blood",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)",
+  "seconds": 123.0169263,
+  "cards": [
+   {
+    "findingId": "f1",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Hemoglobin is the iron-rich protein in red blood cells that carries oxygen around the body."
+     },
+     {
+      "role": "model",
+      "text": "It is measured at 10.4 g/dL, which is below the printed range of 12.0 - 15.5."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f2",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Hematocrit is the share of your blood that is made up of red blood cells."
+     },
+     {
+      "role": "model",
+      "text": "Your hematocrit was 32.1%, which is below the printed range of 36-46%."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f3",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "wbc",
+      "text": "White blood cells are part of the immune system, and this test counts them."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists White blood cells (WBC) as 6.8 10^3/uL, which is inside the printed range (4.0 - 11.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f4",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "platelets",
+      "text": "Platelets are small blood cells that help blood to clot."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Platelets as 312 10^3/uL, which is inside the printed range (150 - 400)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f5",
+    "claims": [
+     {
+      "role": "model",
+      "text": "MCV is the average size of your red blood cells."
+     },
+     {
+      "role": "model",
+      "text": "Your MCV was 74 fL, which is below the printed range of 80-100."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f6",
+    "claims": [
+     {
+      "role": "model",
+      "text": "RDW shows how much your red blood cells vary in size."
+     },
+     {
+      "role": "model",
+      "text": "Your RDW was 16.9%, which is above the printed range of 11.5-14.5."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f7",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Ferritin is a protein that stores iron in your body."
+     },
+     {
+      "role": "model",
+      "text": "Your ferritin was 7 ng/mL, which is below the printed range of 15-150 ng/mL."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f8",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Iron is a mineral that your body uses to make hemoglobin."
+     },
+     {
+      "role": "model",
+      "text": "Your iron was 28 ug/dL, which is below the printed range of 50-170."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f9",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "tibc",
+      "text": "This test shows how much iron your blood is able to carry."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Total iron-binding capacity (TIBC) as 455 ug/dL, which is above the printed range (250 - 450)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f10",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "crp",
+      "text": "CRP is a protein your liver makes when there is inflammation somewhere in the body."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists CRP as <3.0 mg/L, which is inside the printed range (< 5.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f11",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Zinc protoporphyrin as 92 umol/mol."
+     },
+     {
+      "role": "result",
+      "text": "No range is printed beside it, so this page cannot say where it sits."
+     }
+    ],
+    "writtenBy": "template"
+   }
+  ],
+  "held": 0,
+  "questions": [
+   {
+    "findingId": "f7",
+    "text": "My ferritin was 7 ng/mL, below the printed range of 15-150 ng/mL. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f8",
+    "text": "My Iron was 28 ug/dL, below the printed range (50 - 170). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "text": "My RDW was 16.9%, above the printed range of 11.5-14.5. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f1",
+    "text": "My Hemoglobin was 10.4 g/dL, below the printed range (12.0 - 15.5). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f2",
+    "text": "My hematocrit was 32.1%, below the printed range of 36.0-46.0. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f5",
+    "text": "My MCV was 74 fL, below the printed range of 80-100. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f11",
+    "text": "No range is printed beside my Zinc protoporphyrin result. What range should I compare it with?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do any of these results need to be repeated, and when?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Could my medicines, supplements or recent health have affected these results?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do these results mean something different when you look at them together?",
+    "writtenBy": "template"
+   }
+  ],
+  "verdicts": [
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Hemoglobin is the iron-rich protein in red blood cells that carries oxygen around the body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "It is measured at 10.4 g/dL, which is below the printed range of 12.0 - 15.5.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Hematocrit is the share of your blood that is made up of red blood cells.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Your hematocrit was 32.1%, which is below the printed range of 36-46%.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "MCV is the average size of your red blood cells.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Your MCV was 74 fL, which is below the printed range of 80-100.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "RDW shows how much your red blood cells vary in size.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Your RDW was 16.9%, which is above the printed range of 11.5-14.5.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "Ferritin is a protein that stores iron in your body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "Your ferritin was 7 ng/mL, which is below the printed range of 15-150 ng/mL.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "Iron is a mineral that your body uses to make hemoglobin.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "Your iron was 28 ug/dL, which is below the printed range of 50-170.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f9",
+    "by": "model",
+    "text": "This test shows how much iron your blood can handle.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"handle\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f9",
+    "by": "model",
+    "text": "Your TIBC was 455 ug/dL, which is above the printed range of 250-450.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f9",
+    "by": "model",
+    "text": "Iron is a mineral that your body needs to function properly.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"mineral\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f9",
+    "by": "model",
+    "text": "Your iron level is 455 ug/dL, which is above the printed range of 250-450.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"iron\" is not this result"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "My ferritin was 7 ng/mL, below the printed range of 15-150 ng/mL. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "My iron was 28 ug/dL, below the printed range of 50-170. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "My RDW was 16.9%, above the printed range of 11.5-14.5. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "My hemoglobin was 10.4 g/dL, below the printed range of 12.0-15.5. What does this indicate?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "indicate"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"indicate\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "My hematocrit was 32.1%, below the printed range of 36.0-46.0. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "My MCV was 74 fL, below the printed range of 80-100. What does that mean?",
+    "ok": true,
+    "reasons": []
+   }
+  ]
+ },
+ {
+  "id": "r01",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)",
+  "seconds": 123.26757980000001,
+  "cards": [
+   {
+    "findingId": "f1",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "wbc",
+      "text": "White blood cells are part of the immune system, and this test counts them."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists White blood cells (WBC) as 6.8 10^3/uL, which is inside the printed range (4.0-11.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f2",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "rbc",
+      "text": "Red blood cells carry oxygen around the body, and this test counts them."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Red blood cells (RBC) as 3.92 10^6/uL, which is below the printed range (4.20-5.40)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Hemoglobin is the iron-rich protein that carries oxygen around the body."
+     },
+     {
+      "role": "model",
+      "text": "It is measured at 10.9 g/dL, which is below the printed range of 12.0-15.5."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f4",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "hematocrit",
+      "text": "Hematocrit is the share of your blood that is made up of red blood cells."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Hematocrit as 33.4%, which is below the printed range (36.0-46.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f5",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "mcv",
+      "text": "MCV is the average size of your red blood cells."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists MCV as 85.2 fL, which is inside the printed range (80.0-100.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "mch",
+      "text": "MCH is the average amount of hemoglobin in each red blood cell."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists MCH as 27.8 pg, which is inside the printed range (27.0-33.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f7",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "mchc",
+      "text": "MCHC shows how concentrated the hemoglobin is inside your red blood cells."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists MCHC as 32.6 g/dL, which is inside the printed range (32.0-36.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f8",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "rdw",
+      "text": "RDW shows how much your red blood cells vary in size."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists RDW as 15.6%, which is above the printed range (11.5-14.5)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f9",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "platelets",
+      "text": "Platelets are small blood cells that help blood to clot."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Platelet Count as 412 10^3/uL, which is above the printed range (150-400)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f10",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "neutrophils",
+      "text": "Neutrophils are one type of white blood cell."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Neutrophils as 58.1%, which is inside the printed range (40.0-74.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f11",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "lymphocytes",
+      "text": "Lymphocytes are one type of white blood cell."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Lymphocytes as 31.0%, which is inside the printed range (19.0-48.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f12",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "eosinophils",
+      "text": "Eosinophils are one type of white blood cell."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Eosinophils as 2.4%, which is inside the printed range (0.0-6.0)."
+     }
+    ],
+    "writtenBy": "template"
+   }
+  ],
+  "held": 0,
+  "questions": [
+   {
+    "findingId": "f3",
+    "text": "My Hemoglobin was 10.9 g/dL, below the printed range (12.0-15.5). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f8",
+    "text": "My RDW was 15.6%, above the printed range of 11.5-14.5. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f4",
+    "text": "My hematocrit was 33.4%, below the printed range of 36.0-46.0. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f2",
+    "text": "My Red blood cells (RBC) was 3.92 10^6/uL, below the printed range (4.20-5.40). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f9",
+    "text": "My Platelet Count was 412 10^3/uL, above the printed range (150-400). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do any of these results need to be repeated, and when?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Could my medicines, supplements or recent health have affected these results?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do these results mean something different when you look at them together?",
+    "writtenBy": "template"
+   }
+  ],
+  "verdicts": [
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "RBCs count red blood cells, which carry oxygen throughout the body.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"throughout\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Your RBC count was 10^6/uL, which is above the printed range of 4.20-5.40.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "number",
+      "detail": "10 given as the result"
+     },
+     {
+      "rule": "direction",
+      "detail": "says \"above\" but the result is below"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "This test measures the number of red blood cells in your blood.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Your RBC count is 10^6/uL, which is above the printed range of 4.20-5.40.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "number",
+      "detail": "10 given as the result"
+     },
+     {
+      "rule": "direction",
+      "detail": "says \"above\" but the result is below"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Hemoglobin is the iron-rich protein that carries oxygen around the body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "It is measured at 10.9 g/dL, which is below the printed range of 12.0-15.5.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Hematocrit is the percentage of red blood cells in a person's blood.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"percentage\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "It is measured by taking a blood sample from a person and measuring the amount of red blood cells in it.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "advice",
+      "detail": "taking"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"taking\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "The result is usually expressed as a percentage.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"usually\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f4",
+    "by": "model",
+    "text": "The result is usually expressed as a percentage.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"usually\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "Test: RDW Result: 15.6% Printed range: 11.5-14.5 The result is below the printed range.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "direction",
+      "detail": "says \"below\" but the result is above"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "What it measures: RDW is a measure of red blood cell volume.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"volume\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "It's a common test used to assess overall health and well-being.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"common\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f8",
+    "by": "model",
+    "text": "It's a common test used to assess overall health and well-being.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"common\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f9",
+    "by": "model",
+    "text": "Platelets are small blood cells that help blood to clot.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f9",
+    "by": "model",
+    "text": "Your platelet count was 412/10^3, which is above the printed range of 150-400.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "number",
+      "detail": "10 is not in this result"
+     },
+     {
+      "rule": "number",
+      "detail": "3, is not in this result"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f9",
+    "by": "model",
+    "text": "Your last answer was accepted.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"answer\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f9",
+    "by": "model",
+    "text": "It was 412/10^3, which is above the printed range of 150-400.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "number",
+      "detail": "10 is not in this result"
+     },
+     {
+      "rule": "number",
+      "detail": "3, is not in this result"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "My hemoglobin was 10.9 g/dL, below the printed range of 12.0-15.5. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "My RDW was 15.6%, above the printed range of 11.5-14.5. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "My hematocrit was 33.4%, below the printed range of 36.0-46.0. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "My RBC was 3.92 u/L, below the printed range of 10^6/uL. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"u\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f9",
+    "by": "model",
+    "text": "My platelet count was 412/10^3, above the printed range of 150-400. What does that mean?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "number",
+      "detail": "10 is not in this result"
+     },
+     {
+      "rule": "number",
+      "detail": "3, is not in this result"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r03",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)",
+  "seconds": 151.5624682,
+  "cards": [
+   {
+    "findingId": "f1",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Cholesterol is a waxy, fat-like substance found in all the cells in your body."
+     },
+     {
+      "role": "model",
+      "text": "Your cholesterol was 243 mg/dL, which is above the printed range of <200."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f2",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "triglycerides",
+      "text": "Triglycerides are a type of fat in your blood that the body uses for energy."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Triglycerides as 168 mg/dL, which is above the printed range (<150)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "hdl",
+      "text": "HDL is one of the particles that carries cholesterol through the blood, back towards the liver."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists HDL Cholesterol as 38 mg/dL, which is below the printed range (>=40)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f4",
+    "claims": [
+     {
+      "role": "model",
+      "text": "LDL cholesterol is one of the particles that carries cholesterol through the blood."
+     },
+     {
+      "role": "model",
+      "text": "Your LDL cholesterol was 171 mg/dL, which is above the printed range of <130."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f5",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Non-HDL Cholesterol as 205 mg/dL, which is above the printed range (<160)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Cholesterol/HDL Ratio as 6.4, which is above the printed range (<5.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f7",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "glucose",
+      "text": "Glucose is the main sugar in your blood, and your body uses it for energy."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Glucose, Fasting as 94 mg/dL, which is inside the printed range (70-99)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f8",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "a1c",
+      "text": "Hemoglobin A1c reflects your average blood sugar over the past two to three months."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Hemoglobin A1c as 5.4%, which is inside the printed range (<5.7)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f9",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Lipoprotein(a) as 22 nmol/L, which is inside the printed range (<75)."
+     }
+    ],
+    "writtenBy": "template"
+   }
+  ],
+  "held": 0,
+  "questions": [
+   {
+    "findingId": "f4",
+    "text": "My LDL Cholesterol (calc) was 171 mg/dL, above the printed range (<130). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f5",
+    "text": "My Non-HDL Cholesterol was 205 mg/dL, above the printed range (<160). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "text": "My Cholesterol/HDL Ratio was 6.4, above the printed range (<5.0). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f1",
+    "text": "My total cholesterol was 243 mg/dL, above the printed range of 200 mg/dL. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f2",
+    "text": "My Triglycerides was 168 mg/dL, above the printed range (<150). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "text": "My HDL cholesterol was 38 mg/dL, below the printed range >=40. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": null,
+    "text": "Do any of these results need to be repeated, and when?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Could my medicines, supplements or recent health have affected these results?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do these results mean something different when you look at them together?",
+    "writtenBy": "template"
+   }
+  ],
+  "verdicts": [
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Cholesterol is a waxy, fat-like substance found in all the cells in your body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Your cholesterol was 243 mg/dL, which is above the printed range of <200.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Test: Triglycerides Result: 168 mg/dL Printed range: <150 The result is below the printed range.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "direction",
+      "detail": "says \"below\" but the result is above"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "What it measures: Triglycerides are a type of fat that the body uses for energy.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Triglycerides are a type of fat that the body uses for energy.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Your triglyceride level was 168 mg/dL, which is above the printed range of <150.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"triglyceride\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "HDL stands for High Density Lipoprotein, which is a type of cholesterol particle that carries cholesterol from the intestines to the rest of the body.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "direction",
+      "detail": "says \"above\" but the result is below"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"density\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "It's important because it helps prevent plaque buildup in arteries, which can lead to heart disease.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "disease"
+     },
+     {
+      "rule": "cause",
+      "detail": "because"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"important\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Your HDL was 38 mg/dL, which is below the printed range of 40-60.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "number",
+      "detail": "60 is not in this result"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Test: HDL Cholesterol Result: 38 mg/dL Printed range: 35-72 The result is above the printed range.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "number",
+      "detail": "35 is not in this result"
+     },
+     {
+      "rule": "number",
+      "detail": "72 is not in this result"
+     },
+     {
+      "rule": "direction",
+      "detail": "says \"above\" but the result is below"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f3",
+    "by": "model",
+    "text": "What it measures: HDL stands for High Density Lipoprotein, which is a type of cholesterol particle that carries cholesterol from the intestines to the rest of the body.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "direction",
+      "detail": "says \"above\" but the result is below"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"density\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f3",
+    "by": "model",
+    "text": "It plays a role in preventing plaque buildup in the arteries, which can lead to heart disease.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "disease"
+     },
+     {
+      "rule": "cause",
+      "detail": "lead to"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"plays\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "LDL cholesterol is one of the particles that carries cholesterol through the blood.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Your LDL cholesterol was 171 mg/dL, which is above the printed range of <130.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Non-HDL cholesterol is a type of cholesterol that is produced by the liver and is responsible for transporting cholesterol from the body's cells to the liver.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"cholesterol\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"type\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Your non-HDL cholesterol was 205 mg/dL, which is above the printed range of <160 mg/dL.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Your last answer was refused - \"non-HDL cholesterol is a type of cholesterol that is produced by the liver and is responsible for transporting cholesterol from the body's cells to the liver.\" (other test: \"cholesterol\" is not this result; untraced: \"type\" is not in the reference or the report).",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"cholesterol\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"answer\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Cholesterol is a substance that your body produces.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"cholesterol\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"substance\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Your cholesterol was 6.4 mg/dL, which is above the printed range of <5.0 mg/dL.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"cholesterol\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"mg\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Your cholesterol was 6.4 mg/dL, which is above the printed range of <5.0 mg/dL.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"cholesterol\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"mg\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "My LDL cholesterol was 171 mg/dL, above the printed range of <130. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "My non-hDL cholesterol was 205 mg/dL, above the printed range of <160. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "My cholesterol/HDL ratio was 6.4, above the printed range of <5.0. What does that suggest?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "suggest"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"suggest\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "My total cholesterol was 243 mg/dL, above the printed range of 200 mg/dL. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "My triglycerides were 168 mg/dL, above the printed range of 150-168 mg/dL. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "My HDL cholesterol was 38 mg/dL, below the printed range >=40. What does that mean?",
+    "ok": true,
+    "reasons": []
+   }
+  ]
+ },
+ {
+  "id": "r09",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)",
+  "seconds": 113.42689649999997,
+  "cards": [
+   {
+    "findingId": "f1",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Sodium is a mineral that helps balance the water in your body."
+     },
+     {
+      "role": "model",
+      "text": "Your sodium was 128 mmol/l, which is below the printed range of 136-145."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f2",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Potassium is a mineral that helps your nerves and muscles work."
+     },
+     {
+      "role": "model",
+      "text": "Your potassium was 6.4 mmol/l, which is above the printed range of 3.5-5.1."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f3",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Chloride is a mineral that helps balance the fluids in your body."
+     },
+     {
+      "role": "model",
+      "text": "Your chloride was 97 mmol/l, which is below the printed range of 98-107."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f4",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "co2",
+      "text": "Carbon dioxide in blood is mostly bicarbonate, which helps keep the balance of acids in your body."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Bicarbonate as 17 mmol/L, which is below the printed range (22 - 29)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f5",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Anion Gap as 14 mmol/L, which is inside the printed range (8 - 16)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Glucose is the main sugar in your blood, and your body uses it for energy."
+     },
+     {
+      "role": "model",
+      "text": "Your glucose was 212 mg/dL, which is above the printed range of 70-140."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f7",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "magnesium",
+      "text": "Magnesium is a mineral that helps your muscles, nerves and heart work."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Magnesium as 1.9 mg/dL, which is inside the printed range (1.6 - 2.6)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f8",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Lactate as 3.1 mmol/L, which is above the printed range (0.5 - 2.2)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f9",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Troponin I, High Sens as <3 ng/L, which is inside the printed range (<=20)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f10",
+    "claims": [
+     {
+      "role": "model",
+      "text": "White blood cells are part of the immune system and count as part of the white blood cell count."
+     },
+     {
+      "role": "model",
+      "text": "Your white blood cell count was 14,200 / uL, which is above the printed range of 4,000 - 11,000."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f11",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Platelets are small blood cells that help blood to clot."
+     },
+     {
+      "role": "model",
+      "text": "Your platelet count was 96,000 / uL, which is below the printed range of 150,000 - 400,000."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f12",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists D-Dimer as 1,340 ng/mL FEU, which is above the printed range (<500)."
+     }
+    ],
+    "writtenBy": "template"
+   }
+  ],
+  "held": 0,
+  "questions": [
+   {
+    "findingId": "f2",
+    "text": "My potassium was 6.4 mmol/L, above the printed range of 3.5-5.1. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f12",
+    "text": "My D-Dimer was 1,340 ng/mL FEU, above the printed range (<500). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "text": "My glucose was 212 mg/dL, above the printed range of 70-140. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f8",
+    "text": "My lactate was 3.1 mmol/L, above the printed range of 0.5-2.2. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f11",
+    "text": "My Platelets was 96,000 /uL, below the printed range (150,000 - 400,000). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f10",
+    "text": "My White Cell Count was 14,200 /uL, above the printed range (4,000 - 11,000). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do any of these results need to be repeated, and when?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Could my medicines, supplements or recent health have affected these results?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do these results mean something different when you look at them together?",
+    "writtenBy": "template"
+   }
+  ],
+  "verdicts": [
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Sodium is a mineral that helps balance the water in your body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Your sodium was 128 mmol/l, which is below the printed range of 136-145.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Potassium is a mineral that helps your nerves and muscles work.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Your potassium was 6.4 mmol/l, which is above the printed range of 3.5-5.1.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Chloride is a mineral that helps balance the fluids in your body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Your chloride was 97 mmol/l, which is below the printed range of 98-107.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Bicarbonate is a mineral that helps keep the balance of acids in your body.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"mineral\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Your bicarbonate was 17 mmol/l, which is above the printed range of 22-29.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "direction",
+      "detail": "says \"above\" but the result is below"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Write it again without those problems.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"write\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Glucose is the main sugar in your blood, and your body uses it for energy.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Your glucose was 212 mg/dL, which is above the printed range of 70-140.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "Lactate is a metabolic byproduct of cellular respiration.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"metabolic\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "It is produced by the breakdown of glucose in the liver and muscle cells.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"glucose\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"produced\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "Lactate is typically measured in millimoles per liter (mmol/L) and is often used as a marker for lactate dehydrogenase (LDH) levels in blood tests.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"ldh\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"typically\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f8",
+    "by": "model",
+    "text": "Lactate is a metabolic byproduct of cellular respiration.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"metabolic\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f8",
+    "by": "model",
+    "text": "It is produced by the breakdown of glucose in the liver and muscle cells.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"glucose\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"produced\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f8",
+    "by": "model",
+    "text": "The concentration of lactate in the blood is usually within the range of 0.5 mmol/L to 2.2 mmol/L.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "direction",
+      "detail": "says \"inside\" but the result is above"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"concentration\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f8",
+    "by": "model",
+    "text": "This result is above the printed range of 0.5 mmol/L to 2.2 mmol/L.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f10",
+    "by": "model",
+    "text": "White blood cells are part of the immune system and count as part of the white blood cell count.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f10",
+    "by": "model",
+    "text": "Your white blood cell count was 14,200 / uL, which is above the printed range of 4,000 - 11,000.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f11",
+    "by": "model",
+    "text": "Platelets are small blood cells that help blood to clot.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f11",
+    "by": "model",
+    "text": "Your platelet count was 96,000 / uL, which is below the printed range of 150,000 - 400,000.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f12",
+    "by": "model",
+    "text": "The result is above the printed range.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f12",
+    "by": "model",
+    "text": "Your last answer was refused.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"answer\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f12",
+    "by": "model",
+    "text": "The result was 1,340 ng/mL, which is above the printed range of 1,300-1,340.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "number",
+      "detail": "1,300 is not in this result"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "My potassium was 6.4 mmol/L, above the printed range of 3.5-5.1. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f12",
+    "by": "model",
+    "text": "My dimer was 1,340 ng/mL, above the printed range <500. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"dimer\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "My glucose was 212 mg/dL, above the printed range of 70-140. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "My lactate was 3.1 mmol/L, above the printed range of 0.5-2.2. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f11",
+    "by": "model",
+    "text": "My platelets were 96/ul, below the printed range of 150-400,000. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "number",
+      "detail": "96 is not in this result"
+     },
+     {
+      "rule": "number",
+      "detail": "150 is not in this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f10",
+    "by": "model",
+    "text": "My white cell count was 14,200/uL, above the printed range of 4,000-11,000. What could be causing this result?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   }
+  ]
+ }
+]

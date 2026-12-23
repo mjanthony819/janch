@@ -1,0 +1,30 @@
+# Same page and sample in Chrome with the GPU switched off. 2026-12-24 (IST). One run, while another job used part of the processor.
+# The weights were served from this computer's disk, so loading time here is not a download time.
+
+c No available adapters.
+gpu false
+0 Loading the model…
+10 Reading your report…
+24 Writing about Hemoglobin…
+47 Writing about Hematocrit…
+63 Writing about MCV…
+87 Writing about RDW…
+115 Writing about Ferritin…
+129 Writing about Iron…
+139 Writing about TIBC…
+185 
+
+Extractor
+Found 11 results
+Lookup
+Explained 10 of 11
+Verifier
+Checked 44 sentences, refused 7
+Writer
+Model wrote 3 of 11, templates the rest
+Questioner
+Prepared 10 questions
+     1 ms  orchestrator started  {"characters":790,"model":"Qwen2.5-0.5B-Instruct (q8, wasm)","liveLookup":false}
+175679 ms  orchestrator finished  {"checked":44,"refused":7}
+
+[exited with code 0]

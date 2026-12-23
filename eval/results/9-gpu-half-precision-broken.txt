@@ -1,0 +1,56 @@
+# Same page, sample and machine as 8-gpu-in-browser.txt, with webgpu set to 'q4f16' in src/model/config.js.
+# Kept to show why the half-precision weights are not used.
+
+     0 ms  orchestrator started  {"characters":790,"model":"Qwen2.5-0.5B-Instruct (q4f16, webgpu)","liveLookup":false}
+     4 ms  extractor    extracted findings  {"results":11,"sentences":0,"unread":0}
+     4 ms  verifier     checked findings against the report  {"passed":11}
+     4 ms  lookup       no note for this test  {"finding":"f11","name":"Zinc protoporphyrin"}
+     4 ms  lookup       attached notes  {"withNote":10,"of":11}
+  2510 ms  writer       drafted  {"finding":"f1","name":"Hemoglobin","sentences":2}
+  2513 ms  verifier     refused sentence  {"from":"writer","finding":"f1","attempt":1,"text":"Uric acid is a normal waste product that your body makes.","why":"judgement: normal; other test: \"uric acid\" is not this result; untraced: \"uric\" is not in the report or the reference note"}
+  2514 ms  verifier     refused sentence  {"from":"writer","finding":"f1","attempt":1,"text":"Your uric acid was 8.1 mg/dL, which is above the printed range of 3.5-7.2.","why":"number: 8.1 is not in this result; number: 3.5 is not in this result; number: 7.2 is not in this result; number: 8.1 given as the result; other test: \"uric acid\" is not this result; direction: says \"above\" but the result is below; untraced: \"uric\" is not in the report or the reference note"}
+  3570 ms  writer       redrafted after refusal  {"finding":"f1","name":"Hemoglobin","sentences":1}
+  3571 ms  verifier     refused sentence  {"from":"writer","finding":"f1","attempt":2,"text":"The problems are not problems.","why":"untraced: \"problems\" is not in the report or the reference note"}
+  3571 ms  writer       fell back to template  {"finding":"f1"}
+  6863 ms  writer       drafted  {"finding":"f2","name":"Hematocrit","sentences":4}
+  6864 ms  verifier     refused sentence  {"from":"writer","finding":"f2","attempt":1,"text":"Uric acid is a normal waste product that your body makes.","why":"judgement: normal; other test: \"uric acid\" is not this result; untraced: \"uric\" is not in the report or the reference note"}
+  6864 ms  verifier     refused sentence  {"from":"writer","finding":"f2","attempt":1,"text":"The body makes urine, which is then filtered by the kidneys, which is then processed by the liver.","why":"untraced: \"makes\" is not in the report or the reference note"}
+  6864 ms  verifier     refused sentence  {"from":"writer","finding":"f2","attempt":1,"text":"The liver makes bile, which is then passed through the gall, which is then filtered by the gall, which is then filtered by the gall, which is then filtered by the gall, which is finally filtered by the gall.","why":"untraced: \"liver\" is not in the report or the reference note"}
+  6864 ms  verifier     refused sentence  {"from":"writer","finding":"f2","attempt":1,"text":"The liver makes bile, which is then passed through","why":"untraced: \"liver\" is not in the report or the reference note"}
+  7876 ms  writer       redrafted after refusal  {"finding":"f2","name":"Hematocrit","sentences":1}
+  7876 ms  verifier     refused sentence  {"from":"writer","finding":"f2","attempt":2,"text":"Write it again without those problems.","why":"untraced: \"write\" is not in the report or the reference note"}
+  7876 ms  writer       fell back to template  {"finding":"f2"}
+ 11395 ms  writer       drafted  {"finding":"f5","name":"MCV","sentences":1}
+ 11395 ms  verifier     refused sentence  {"from":"writer","finding":"f5","attempt":1,"text":"MVC Result: 74 fR Result: 8.1 mg/dR Result: 8.1 mg/dR Result: 8.1 mg/dR Result: 8.1 mg/dR Result: 8.1 mg/dR Result: 8.1 mg/dR Result: 8.1 mg/dR Result: 8.1 mg/dR","why":"number: 8.1 is not in this result; number: 8.1 is not in this result; number: 8.1 is not in this result; number: 8.1 is not in this result; number: 8.1 is not in this result; number: 8.1 is not in this result; number: 8.1 is not in this result; number: 8.1 is not in this result; untraced: \"mvc\" is not in the report or the reference note"}
+ 15343 ms  writer       redrafted after refusal  {"finding":"f5","name":"MCV","sentences":1}
+ 15344 ms  verifier     refused sentence  {"from":"writer","finding":"f5","attempt":2,"text":"Untrancured: \"mvc\" is not in the report or the reference note note Note MVC","why":"untraced: \"untrancured\" is not in the report or the reference note"}
+ 15344 ms  writer       fell back to template  {"finding":"f5"}
+ 16188 ms  writer       drafted  {"finding":"f6","name":"RDW","sentences":1}
+ 16189 ms  verifier     refused draft  {"finding":"f6","why":"does not state the result"}
+ 19283 ms  writer       redrafted after refusal  {"finding":"f6","name":"RDW","sentences":1}
+ 19283 ms  verifier     refused sentence  {"from":"writer","finding":"f6","attempt":2,"text":"R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result R D W Result","why":"untraced: \"r\" is not in the report or the reference note"}
+ 19283 ms  writer       fell back to template  {"finding":"f6"}
+ 22351 ms  writer       drafted  {"finding":"f7","name":"Ferritin","sentences":1}
+ 22351 ms  verifier     refused sentence  {"from":"writer","finding":"f7","attempt":1,"text":"Ferritin Result 7 ng/mL Printed range: 3 - 70 What it measures: 1.6 mL Ferritin Result 7 ng/mL Printed range: 3 - 70 What it measures: 1.6 mL Ferritin Result 7 ng/mL Printed range: 3 - 70 What it measures: 1.6 mL","why":"number: 3 is not in this result; number: 70 is not in this result; number: 1.6 is not in this result; number: 3 is not in this result; number: 70 is not in this result; number: 1.6 is not in this result; number: 3 is not in this result; number: 70 is not in this result; number: 1.6 is not in this result"}
+ 26810 ms  writer       redrafted after refusal  {"finding":"f7","name":"Ferritin","sentences":1}
+ 26813 ms  verifier     refused sentence  {"from":"writer","finding":"f7","attempt":2,"text":"Write it without those problems Write it without those problems Write it with those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems Write it without those problems","why":"length: too long to check; untraced: \"write\" is not in the report or the reference note"}
+ 26813 ms  writer       fell back to template  {"finding":"f7"}
+ 30524 ms  writer       drafted  {"finding":"f8","name":"Iron","sentences":2}
+ 30525 ms  verifier     refused sentence  {"from":"writer","finding":"f8","attempt":1,"text":"What it measures: Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid Uric acid","why":"other test: \"uric acid\" is not this result; untraced: \"uric\" is not in the report or the reference note"}
+ 31324 ms  writer       redrafted after refusal  {"finding":"f8","name":"Iron","sentences":1}
+ 31325 ms  verifier     refused sentence  {"from":"writer","finding":"f8","attempt":2,"text":"Urinary Write it without the problems.","why":"untraced: \"urinary\" is not in the report or the reference note"}
+ 31325 ms  writer       fell back to template  {"finding":"f8"}
+ 32988 ms  writer       drafted  {"finding":"f9","name":"TIBC","sentences":2}
+ 32989 ms  verifier     refused sentence  {"from":"writer","finding":"f9","attempt":1,"text":"Uric acid is a normal waste product that your body makes.","why":"judgement: normal; other test: \"uric acid\" is not this result; untraced: \"uric\" is not in the report or the reference note"}
+ 32991 ms  verifier     refused sentence  {"from":"writer","finding":"f9","attempt":1,"text":"Your uric acid was 8.1 mg/dL, which is above the printed range of 3.5-7.2.","why":"number: 8.1 is not in this result; number: 3.5 is not in this result; number: 7.2 is not in this result; number: 8.1 given as the result; other test: \"uric acid\" is not this result; untraced: \"uric\" is not in the report or the reference note"}
+ 33703 ms  writer       redrafted after refusal  {"finding":"f9","name":"TIBC","sentences":1}
+ 33704 ms  verifier     refused sentence  {"from":"writer","finding":"f9","attempt":2,"text":"Write it without those problems.","why":"untraced: \"write\" is not in the report or the reference note"}
+ 33704 ms  writer       fell back to template  {"finding":"f9"}
+ 34599 ms  verifier     refused sentence  {"from":"questioner","finding":"f7","attempt":1,"text":"My ferritin: 7 ng/mL, below the printed range 15 - 150","why":"question: does not end as a question"}
+ 35506 ms  verifier     refused sentence  {"from":"questioner","finding":"f8","attempt":1,"text":"My iron: 28 ug/dL, below the printed range 50 - 170","why":"question: does not end as a question"}
+ 36574 ms  verifier     refused sentence  {"from":"questioner","finding":"f6","attempt":1,"text":"My RDW is 16.9 %, above the printed range of 3.5-7.2","why":"number: 3.5 is not in this result; number: 7.2 is not in this result; question: does not end as a question"}
+ 37921 ms  verifier     refused sentence  {"from":"questioner","finding":"f1","attempt":1,"text":"My uric acid was 10.4 g/dL, below the printed range of 3.5-7.2","why":"number: 3.5 is not in this result; number: 7.2 is not in this result; other test: \"uric acid\" is not this result; untraced: \"uric\" is not in the report or the reference note; question: does not end as a question"}
+ 39387 ms  verifier     refused sentence  {"from":"questioner","finding":"f2","attempt":1,"text":"My uric acid was 8.1 mg/dL, above the printed range of 3.5-7.2","why":"number: 8.1 is not in this result; number: 3.5 is not in this result; number: 7.2 is not in this result; number: 8.1 given as the result; other test: \"uric acid\" is not this result; direction: says \"above\" but the result is below; untraced: \"uric\" is not in the report or the reference note; question: does not end as a question"}
+ 40835 ms  verifier     refused sentence  {"from":"questioner","finding":"f5","attempt":1,"text":"My MCV was 74 fL, above the printed range of 3.5-7.2. What could affect this result?","why":"number: 3.5 is not in this result; number: 7.2 is not in this result; direction: says \"above\" but the result is below"}
+ 40849 ms  verifier     published  {"cards":11,"questions":10,"heldAtFinalCheck":0}
+ 40849 ms  orchestrator finished  {"checked":58,"refused":24}

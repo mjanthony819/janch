@@ -1,0 +1,1496 @@
+[
+ {
+  "id": "metabolic",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)",
+  "seconds": 91.43617510000001,
+  "cards": [
+   {
+    "findingId": "f1",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "glucose",
+      "text": "Glucose is the main sugar in your blood, and your body uses it for energy."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Fasting glucose as 112 mg/dL, which is above the printed range (70-99)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f2",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "a1c",
+      "text": "Hemoglobin A1c reflects your average blood sugar over the past two to three months."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists HbA1c as 6.0%, which is above the printed range (4.0-5.6)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "creatinine",
+      "text": "Creatinine is a normal waste product from your muscles that the kidneys filter out of the blood."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Creatinine as 0.9 mg/dL, which is inside the printed range (0.6-1.2)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f4",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "egfr",
+      "text": "eGFR is an estimate of how well your kidneys are filtering your blood."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists eGFR as 88 mL/min/1.73m2, which is inside the printed range (>60)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f5",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Potassium is a mineral that helps your nerves and muscles work."
+     },
+     {
+      "role": "model",
+      "text": "Your potassium was 6.4 mmol/l, which is above the printed range of 3.5-5.1."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f6",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "sodium",
+      "text": "Sodium is a mineral that helps balance the water in your body."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Sodium as 139 mmol/L, which is inside the printed range (135-145)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f7",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Cholesterol is a waxy, fat-like substance found in all the cells in your body."
+     },
+     {
+      "role": "model",
+      "text": "Your cholesterol was 214 mg/dL, which is above the printed range of <200."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f8",
+    "claims": [
+     {
+      "role": "model",
+      "text": "LDL cholesterol is one of the particles that carries cholesterol through the blood."
+     },
+     {
+      "role": "model",
+      "text": "Your LDL cholesterol was 131 mg/dL, which is above the printed range of <100."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f9",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "hdl",
+      "text": "HDL is one of the particles that carries cholesterol through the blood, back towards the liver."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists HDL cholesterol as 52 mg/dL, which is inside the printed range (>40)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f10",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "triglycerides",
+      "text": "Triglycerides are a type of fat in your blood that the body uses for energy."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Triglycerides as 148 mg/dL, but the range beside it (<150) and the mark \"H\" do not agree."
+     },
+     {
+      "role": "result",
+      "text": "Ask the lab or your doctor which is right."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f11",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Urine glucose as Negative."
+     }
+    ],
+    "writtenBy": "template"
+   }
+  ],
+  "held": 0,
+  "questions": [
+   {
+    "findingId": "f5",
+    "text": "My Potassium was 6.4 mmol/L, above the printed range (3.5-5.1). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f8",
+    "text": "My LDL cholesterol was 131 mg/dL, above the printed range of <100. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f1",
+    "text": "My fasting glucose was 112 mg/dL, above the printed range of 70-99. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f2",
+    "text": "My HbA1c was 6.0%, above the printed range of 4.0-5.6. What does this mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f7",
+    "text": "Total cholesterol: 214 mg/dL, above the printed range of 200. What could affect this result?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f10",
+    "text": "The range beside my Triglycerides result and the mark \"H\" do not agree. Which one is right?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do any of these results need to be repeated, and when?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Could my medicines, supplements or recent health have affected these results?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do these results mean something different when you look at them together?",
+    "writtenBy": "template"
+   }
+  ],
+  "verdicts": [
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Glucose is the main sugar in your blood and your body uses it for energy.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Fasting glucose is the main sugar in your blood and your body uses it for energy.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Hemoglobin A1c reflects your average blood sugar over the past two to three months.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f2",
+    "by": "model",
+    "text": "Your hemoglobin A1c is 6.0%, which is above the printed range of 4.0-5.6.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f2",
+    "by": "model",
+    "text": "This means that your average blood sugar over the past two to three months was higher than the average for your age group.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"age\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Potassium is a mineral that helps your nerves and muscles work.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Your potassium was 6.4 mmol/l, which is above the printed range of 3.5-5.1.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "Cholesterol is a waxy, fat-like substance found in all the cells in your body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "Your cholesterol was 214 mg/dL, which is above the printed range of <200.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "LDL cholesterol is one of the particles that carries cholesterol through the blood.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "Your LDL cholesterol was 131 mg/dL, which is above the printed range of <100.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "My potassium was 6.4 mg/dL, above the printed range of 3.5-5.1. What does that mean?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"mg\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f8",
+    "by": "model",
+    "text": "My LDL cholesterol was 131 mg/dL, above the printed range of <100. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "My fasting glucose was 112 mg/dL, above the printed range of 70-99. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f2",
+    "by": "model",
+    "text": "My HbA1c was 6.0%, above the printed range of 4.0-5.6. What does this mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "Total cholesterol: 214 mg/dL, above the printed range of 200. What could affect this result?",
+    "ok": true,
+    "reasons": []
+   }
+  ]
+ },
+ {
+  "id": "r02",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)",
+  "seconds": 84.8581579,
+  "cards": [
+   {
+    "findingId": "f1",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "sodium",
+      "text": "Sodium is a mineral that helps balance the water in your body."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Sodium as 139 mmol/L, which is inside the printed range (133 - 146)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f2",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "potassium",
+      "text": "Potassium is a mineral that helps your nerves and muscles work."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Potassium as 4.6 mmol/L, which is inside the printed range (3.5 - 5.3)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Urea as 8.9 mmol/L, which is above the printed range (2.5 - 7.8)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f4",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "creatinine",
+      "text": "Creatinine is a normal waste product from your muscles that the kidneys filter out of the blood."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Creatinine as 88 umol/L, which is inside the printed range (59 - 104)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f5",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "egfr",
+      "text": "eGFR is an estimate of how well your kidneys are filtering your blood."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists eGFR (CKD-EPI) as 84 mL/min/1.73m2."
+     },
+     {
+      "role": "result",
+      "text": "No range is printed beside it, so this page cannot say where it sits."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "bilirubin",
+      "text": "Bilirubin is a yellowish substance made when the body breaks down old red blood cells."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Bilirubin total as 14 umol/L, which is inside the printed range (0 - 21)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f7",
+    "claims": [
+     {
+      "role": "model",
+      "text": "ALT is an enzyme found mainly in the liver."
+     },
+     {
+      "role": "model",
+      "text": "Your ALT was 67 U/L, which is above the printed range of 10-50."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f8",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "alp",
+      "text": "Alkaline phosphatase is an enzyme found mostly in the liver, bile ducts and bones."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Alkaline phosphatase as 92 U/L, which is inside the printed range (30 - 130)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f9",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Gamma GT is an enzyme found mainly in the liver."
+     },
+     {
+      "role": "model",
+      "text": "Your gamma GT was 118 U/L, which is above the printed range of 10-71."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f10",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "albumin",
+      "text": "Albumin is a protein made by the liver that helps keep fluid inside your blood vessels."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Albumin as 33 g/L, which is below the printed range (35 - 50)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f11",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Haemolysis as Not detected."
+     }
+    ],
+    "writtenBy": "template"
+   }
+  ],
+  "held": 0,
+  "questions": [
+   {
+    "findingId": "f9",
+    "text": "My Gamma GT was 118 U/L, above the printed range (10 - 71). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f7",
+    "text": "My Alanine aminotransferase was 67 U/L, above the printed range (10 - 50). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "text": "My Urea was 8.9 mmol/L, above the printed range (2.5 - 7.8). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f10",
+    "text": "My albumin was 33 g/L, below the printed range of 35-50. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f5",
+    "text": "No range is printed beside my eGFR (CKD-EPI) result. What range should I compare it with?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do any of these results need to be repeated, and when?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Could my medicines, supplements or recent health have affected these results?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do these results mean something different when you look at them together?",
+    "writtenBy": "template"
+   }
+  ],
+  "verdicts": [
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Urea is a waste product that your body produces.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"waste\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Your urea was 8.9 mmol/l, which is above the printed range of 2.5-7.8.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Urea is a waste product that your body produces.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"waste\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "ALT is an enzyme found mainly in the liver.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "Your ALT was 67 U/L, which is above the printed range of 10-50.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f9",
+    "by": "model",
+    "text": "Gamma GT is an enzyme found mainly in the liver.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f9",
+    "by": "model",
+    "text": "Your gamma GT was 118 U/L, which is above the printed range of 10-71.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f10",
+    "by": "model",
+    "text": "Albumin is a protein that helps keep fluid inside your blood vessels.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "direction",
+      "detail": "says \"inside\" but the result is below"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f10",
+    "by": "model",
+    "text": "Your albumin was 33 mg/dL, which is below the printed range of 35-50 mg/dL.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"mg\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f10",
+    "by": "model",
+    "text": "Your albumin was 33 mg/dL, which is below the printed range of 35-50 mg/dL.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"mg\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f9",
+    "by": "model",
+    "text": "My gamma GT was 118 U/L, above the printed range of 10-71. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "My alanine transaminase was 67 U/L, above the printed range 10 - 50. What does this mean?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"transaminase\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "My urea was 8.9 mmol/L, above the printed range of 2.5-7.8. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f10",
+    "by": "model",
+    "text": "My albumin was 33 g/L, below the printed range of 35-50. What does that mean?",
+    "ok": true,
+    "reasons": []
+   }
+  ]
+ },
+ {
+  "id": "r04",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)",
+  "seconds": 64.85053640000001,
+  "cards": [
+   {
+    "findingId": "f1",
+    "claims": [
+     {
+      "role": "model",
+      "text": "TSH is the hormone that tells your thyroid gland how much thyroid hormone to make."
+     },
+     {
+      "role": "model",
+      "text": "Your TSH was 7.82 mIU/L, which is above the printed range of 0.40-4.50."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f2",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "ft4",
+      "text": "Free T4 is one of the hormones your thyroid gland makes."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Free T4 as 0.91 ng/dL, which is inside the printed range (0.80 - 1.80)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "ft3",
+      "text": "Free T3 is one of the hormones your thyroid gland makes."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Free T3 as 2.6 pg/mL, which is inside the printed range (2.3 - 4.2)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f4",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Thyroid Peroxidase Ab as 214 IU/mL, which is above the printed range (<9)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f5",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "b12",
+      "text": "Vitamin B12 is a nutrient your body uses to make healthy blood cells."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Vitamin B12 as 486 pg/mL, which is inside the printed range (200 - 1,100)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "folate",
+      "text": "Folate is a B vitamin your body uses to make healthy blood cells."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists Folate, Serum as 11.3 ng/mL, which is inside the printed range (>5.4)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f7",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Vitamin D helps your body absorb calcium."
+     },
+     {
+      "role": "model",
+      "text": "Your vitamin d was 17 ng/mL, which is below the printed range of 30-100 ng/mL."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f8",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Zinc, Plasma as 74 mcg/dL, which is inside the printed range (60 - 130)."
+     }
+    ],
+    "writtenBy": "template"
+   }
+  ],
+  "held": 0,
+  "questions": [
+   {
+    "findingId": "f4",
+    "text": "My Thyroid Peroxidase Ab was 214 IU/mL, above the printed range (<9). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f1",
+    "text": "My TSH was 7.82 mIU/L, above the printed range of 0.40-4.50. What does that mean?",
+    "canRewrite": true,
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f7",
+    "text": "My Vitamin D, 25-OH was 17 ng/mL, below the printed range (30 - 100). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do any of these results need to be repeated, and when?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Could my medicines, supplements or recent health have affected these results?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do these results mean something different when you look at them together?",
+    "writtenBy": "template"
+   }
+  ],
+  "verdicts": [
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "TSH is the hormone that tells your thyroid gland how much thyroid hormone to make.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Your TSH was 7.82 mIU/L, which is above the printed range of 0.40-4.50.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Thyroid peroxidase is an enzyme that is produced by the thyroid gland.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"enzyme\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Your thyroid peroxidase was 214 IU/mL, which is above the printed range of <9.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Thyroid peroxidase is an enzyme that is produced by the thyroid gland.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"enzyme\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f4",
+    "by": "model",
+    "text": "It is not in the reference note.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "unanchored",
+      "detail": "says nothing that can be checked against the report"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "Vitamin D helps your body absorb calcium.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "Your vitamin d was 17 ng/mL, which is below the printed range of 30-100 ng/mL.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "My thyroid peroxidase antibody was 214 IU/mL, above the printed range of <9.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"antibody\" is not in the report or the reference note"
+     },
+     {
+      "rule": "question",
+      "detail": "does not end as a question"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "My TSH was 7.82 mIU/L, above the printed range of 0.40-4.50. What does that mean?",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f7",
+    "by": "model",
+    "text": "My vitamin d was 25 mg/dL, below the printed range of 17-20 ng/mL. What does this indicate?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "indicate"
+     },
+     {
+      "rule": "number",
+      "detail": "25 is not in this result"
+     },
+     {
+      "rule": "number",
+      "detail": "20 is not in this result"
+     },
+     {
+      "rule": "number",
+      "detail": "25 given as the result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"mg\" is not in the report or the reference note"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "r10",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct (q8, cpu)",
+  "seconds": 114.69286600000001,
+  "cards": [
+   {
+    "findingId": "f1",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Haemoglobin is the iron-rich protein in red blood cells that carries oxygen around the body."
+     },
+     {
+      "role": "model",
+      "text": "Your haemoglobin was 108 g/L, which is below the printed range of 115-165."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f2",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Reticulocyte count as 62 x10^9/L, which is inside the printed range (50 - 100)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Ferritin is a protein that stores iron in your body."
+     },
+     {
+      "role": "model",
+      "text": "It's measured at 9 ug/l, which is below the printed range of 30-400."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f4",
+    "claims": [
+     {
+      "role": "model",
+      "text": "Iron is a mineral that your body uses to make hemoglobin."
+     },
+     {
+      "role": "model",
+      "text": "Your iron was 5.2 umol/l, which is below the printed range of 10.0-30.0."
+     }
+    ],
+    "writtenBy": "model"
+   },
+   {
+    "findingId": "f5",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Transferrin as 3.9 g/L, which is above the printed range (2.0 - 3.6)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f6",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Transferrin saturation as 5%, which is below the printed range (20 - 50)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f7",
+    "claims": [
+     {
+      "role": "about",
+      "noteId": "crp",
+      "text": "CRP is a protein your liver makes when there is inflammation somewhere in the body."
+     },
+     {
+      "role": "result",
+      "text": "Your report lists hs-CRP as <0.5 mg/L, which is inside the printed range (up to 3.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f8",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Tissue transglutaminase IgA as <0.5 U/mL, which is inside the printed range (up to 7.0)."
+     }
+    ],
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f9",
+    "claims": [
+     {
+      "role": "result",
+      "text": "Your report lists Haptoglobin as 1.2 g/L, which is inside the printed range (0.3 - 2.0)."
+     }
+    ],
+    "writtenBy": "template"
+   }
+  ],
+  "held": 0,
+  "questions": [
+   {
+    "findingId": "f6",
+    "text": "My Transferrin saturation was 5%, below the printed range (20 - 50). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f3",
+    "text": "My Ferritin was 9 ug/L, below the printed range (30 - 400). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f4",
+    "text": "My Iron was 5.2 umol/L, below the printed range (10.0 - 30.0). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f5",
+    "text": "My Transferrin was 3.9 g/L, above the printed range (2.0 - 3.6). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": "f1",
+    "text": "My Haemoglobin was 108 g/L, below the printed range (115 - 165). What does that mean for me?",
+    "canRewrite": true,
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do any of these results need to be repeated, and when?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Could my medicines, supplements or recent health have affected these results?",
+    "writtenBy": "template"
+   },
+   {
+    "findingId": null,
+    "text": "Do these results mean something different when you look at them together?",
+    "writtenBy": "template"
+   }
+  ],
+  "verdicts": [
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Haemoglobin is the iron-rich protein in red blood cells that carries oxygen around the body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "Your haemoglobin was 108 g/L, which is below the printed range of 115-165.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "Ferritin is a protein that stores iron in your body.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "It's measured at 9 ug/l, which is below the printed range of 30-400.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Iron is a mineral that your body uses to make hemoglobin.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "Your iron was 5.2 umol/l, which is below the printed range of 10.0-30.0.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Transferrin is a protein that carries iron from the blood into cells.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"iron\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"protein\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "It is produced by the liver and stored in the bone marrow.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"produced\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Your transferrin was 3.9 g/L, which is above the printed range of 2.0-3.6.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Transferrin is a protein that carries iron from the blood into the cells.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"iron\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"protein\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f5",
+    "by": "model",
+    "text": "Your transferrin was 3.9 g/l, which is above the printed range of 2.0-3.6.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Transferrin saturation is a measure of iron levels in the blood.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"iron\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"iron\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "writer",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Your transferrin saturation was 5%, which is below the printed range of 20-50%.",
+    "ok": true,
+    "reasons": []
+   },
+   {
+    "agent": "writer",
+    "attempt": 2,
+    "findingId": "f6",
+    "by": "model",
+    "text": "Your last answer was refused: \"Iron\" is not this result; it is not in the report or the reference note.",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "other test",
+      "detail": "\"iron\" is not this result"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"answer\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f6",
+    "by": "model",
+    "text": "My trans-ferrin saturation was 5%, below the printed range of 20-50%. What does that mean?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "untraced",
+      "detail": "\"trans-ferrin\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f3",
+    "by": "model",
+    "text": "My ferritin was 9 ug/dL, below the printed range of 30-400. What does that suggest?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "suggest"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"dl\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f4",
+    "by": "model",
+    "text": "My iron was 5.2 umol/L, below the printed range of 10.0-30.0. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"causing\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f5",
+    "by": "model",
+    "text": "My transference was 3.9 g/dL, above the printed range of 2.0-3.6. What could be causing this?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "could be"
+     },
+     {
+      "rule": "cause",
+      "detail": "causing"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"transference\" is not in the report or the reference note"
+     }
+    ]
+   },
+   {
+    "agent": "questioner",
+    "attempt": 1,
+    "findingId": "f1",
+    "by": "model",
+    "text": "My haemoglobin was 108 g/L, below the printed range of 115-165. What does that suggest?",
+    "ok": false,
+    "reasons": [
+     {
+      "rule": "diagnosis",
+      "detail": "suggest"
+     },
+     {
+      "rule": "untraced",
+      "detail": "\"suggest\" is not in the report or the reference note"
+     }
+    ]
+   }
+  ]
+ }
+]

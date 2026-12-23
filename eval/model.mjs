@@ -11,7 +11,7 @@ const after = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
 let rows = [];
 
 if (args.includes('--sum')) {
-  for (const f of args.slice(args.indexOf('--sum') + 1)) rows.push(...JSON.parse(await readFile(f, 'utf8')));
+  for (const f of args.slice(args.indexOf('--sum') + 1).filter((a) => !a.startsWith('--'))) rows.push(...JSON.parse(await readFile(f, 'utf8')));
 } else {
   const { loadNodeModel } = await import('../src/model/node.js');
   const model = await loadNodeModel();
@@ -32,6 +32,8 @@ rows.sort((a, b) => a.id.localeCompare(b.id));
 const v = rows.flatMap((r) => r.verdicts);
 const pct = (a, b) => `${a}/${b} (${b ? ((100 * a) / b).toFixed(1) : '0.0'}%)`;
 const cards = rows.flatMap((r) => r.cards);
+// The model is asked only about results outside the range.
+const asked = new Set(rows.flatMap((r) => r.verdicts.filter((x) => x.agent === 'writer').map((x) => `${r.id} ${x.findingId}`))).size;
 const asks = rows.flatMap((r) => r.questions).filter((q) => q.canRewrite);
 const rules = {};
 for (const x of v.filter((y) => !y.ok)) for (const r of new Set(x.reasons.map((y) => y.rule))) rules[r] = (rules[r] ?? 0) + 1;
@@ -40,7 +42,7 @@ console.log(`  reports                          ${rows.length} (${rows.map((r) =
 console.log(`  model sentences checked          ${v.length}`);
 console.log(`  refused by the verifier          ${pct(v.filter((x) => !x.ok).length, v.length)}`);
 for (const [r, c] of Object.entries(rules).sort((a, b) => b[1] - a[1])) console.log(`    ${r.padEnd(12)} ${c}`);
-console.log(`  explanations kept from the model ${pct(cards.filter((c) => c.writtenBy === 'model').length, cards.length)}`);
+console.log(`  explanations kept from the model ${pct(cards.filter((c) => c.writtenBy === 'model').length, asked)}`);
 console.log(`  questions kept from the model    ${pct(asks.filter((q) => q.writtenBy === 'model').length, asks.length)}`);
 console.log(`  held back at the final check     ${rows.reduce((a, r) => a + r.held, 0)}`);
 console.log(`  seconds per report               ${rows.map((r) => r.seconds.toFixed(0)).join(', ')}`);
