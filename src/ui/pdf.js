@@ -30,8 +30,9 @@ export function toLines(items) {
     const [x, y] = [it.transform[4], it.transform[5]];
     const row = rows.find((r) => Math.abs(r.y - y) < 3);
     // Some PDFs hand the same text twice at the same spot, so a value arrives as
-    // "138138". Keep one copy.
-    if (row && row.parts.some((p) => p.s === it.str && Math.abs(p.x - x) < 0.5)) continue;
+    // "138138". Keep one copy. Single characters are left alone: two digits such
+    // as "44" can sit a hair apart and are two real characters, not a repeat.
+    if (it.str.length > 1 && row && row.parts.some((p) => p.s === it.str && Math.abs(p.x - x) < 0.5)) continue;
     if (row) row.parts.push({ x, w: it.width, s: it.str });
     else rows.push({ y, parts: [{ x, w: it.width, s: it.str }] });
   }
