@@ -3,8 +3,8 @@ REAL SPECIMEN REPORTS, read with the same PDF reader and agents as the page
   result rows the reports print    465
   rows Janch read                  417/465 (89.7%)
   rows Janch missed                48
-  rows with a field read wrong     36  (value 4, unit 25, range 12)
-  on the wrong side of the range   2 of 355 rows where both print a range
+  rows with a field read wrong     35  (value 3, unit 25, range 12)
+  on the wrong side of the range   1 of 355 rows where both print a range
   rows shown that are not results  88
 
   accessmedlab              43/44  miss  1 side  0 field  0 extra  8 
@@ -32,7 +32,7 @@ REAL SPECIMEN REPORTS, read with the same PDF reader and agents as the page
   lpl-WM17S                 35/56  miss 21 side  0 field  4 extra  8 
   lpl-Z005                  11/11  miss  0 side  0 field  0 extra  0 
   lpl-Z007                  14/15  miss  1 side  0 field  0 extra  1 
-  quest-accesa-bariatric    65/69  miss  4 side  1 field  4 extra 15 
+  quest-accesa-bariatric    65/69  miss  4 side  0 field  3 extra 15 
   quest-drpws                8/8   miss  0 side  0 field  0 extra  2 
   testing-com-cbc           19/20  miss  1 side  0 field  0 extra  0 
   thyrocare-kft              8/8   miss  0 side  0 field  1 extra  0 
@@ -232,11 +232,9 @@ REAL SPECIMEN REPORTS, read with the same PDF reader and agents as the page
   MISSED VITAMIN D, 25-OH, D3 = 29
   MISSED VITAMIN D, 25-OH, D2 = <4
   MISSED ZINC = 76
-  SIDE   FERRITIN: Janch low (4 vs 10-232), report normal (44 vs 10-232)
   FIELD  unit: read "null" printed "Thousand/uL" (WHITE BLOOD CELL COUNT)
   FIELD  unit: read "null" printed "Thousand/uL" (PLATELET COUNT)
   FIELD  range: read "null" printed "0" (ABSOLUTE NUCLEATED RBC)
-  FIELD  value: read "4" printed "44" (FERRITIN)
   EXTRA  Desirable range = <100 []
   EXTRA  diabetes and = <70 []
   EXTRA  LDL-C of = <70 []
