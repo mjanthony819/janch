@@ -27,4 +27,3 @@ Prepared 10 questions
      1 ms  orchestrator started  {"characters":790,"model":"Qwen2.5-0.5B-Instruct (q8, wasm)","liveLookup":false}
 175679 ms  orchestrator finished  {"checked":44,"refused":7}
 
-[exited with code 0]
