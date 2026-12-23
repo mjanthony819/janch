@@ -88,6 +88,10 @@ function show({ findings, notes, published, verdicts, trace }, model) {
   );
 
   $('summary').textContent = headline(counts);
+  const { missed } = published;
+  $('missed').hidden = !missed.length;
+  $('missed-h').textContent = `${many(missed.length, 'row')} could not be read. Check ${missed.length === 1 ? 'it' : 'them'} on your report.`;
+  $('missed-list').replaceChildren(...missed.map((m) => el('li', { textContent: `Line ${m.line}: ${m.text}` })));
   drawPaper(findings);
   const byId = Object.fromEntries(findings.map((f) => [f.id, f]));
   $('cards').replaceChildren(...cards.map((c) => card(byId[c.findingId], c, notes[c.findingId])));

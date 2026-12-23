@@ -52,6 +52,8 @@ button:disabled { opacity: .55; cursor: wait; }
 .agents li:first-child { border-left: 0; }
 .agents b { display: block; color: var(--ink); font-size: 1rem; }
 
+.missed { border: 2px solid var(--refuse); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; background: var(--sheet); }
+.missed ul { margin: 0; padding-left: 1.2rem; font: .85rem/1.7 var(--mono); }
 .spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
 aside { position: sticky; top: 4.5rem; }
 #paper { margin: 0; max-height: calc(100vh - 8rem); overflow: auto; padding: 1rem .8rem; background: var(--pink); border: 1px solid var(--pink-rule); border-radius: 6px; font: .8rem/1.75 var(--mono); }

@@ -37,11 +37,12 @@ export function plan(board) {
   for (const f of outside) out.push({ findingId: f.id, text: templateQuestion(f, notes[f.id]?.[0]), canRewrite: position(f).from === 'range' });
   for (const f of findings.filter((x) => x.kind === 'result' && position(x).conflict)) out.push({ findingId: f.id, text: templateQuestion(f, notes[f.id]?.[0]) });
 
-  const bare = findings.filter((f) => f.kind === 'result' && f.value != null && position(f).at === 'unknown' && !position(f).conflict);
+  const bare = findings.filter((f) => f.kind === 'result' && f.value != null && position(f).at === 'unknown' && !position(f).conflict && !f.manyRanges);
   if (bare.length) {
     const f = bare[0];
     out.push({ findingId: f.id, text: `No range is printed beside my ${displayName(f, notes[f.id]?.[0])} result. What range should I compare it with?` });
   }
+  for (const f of findings.filter((x) => x.manyRanges).slice(0, 2)) out.push({ findingId: f.id, text: `Which of the printed ranges should I use for my ${displayName(f, notes[f.id]?.[0])} result?` });
   if (findings.some((f) => f.kind === 'sentence')) {
     out.push({ findingId: null, text: 'Can you go through the written part of this report with me in plain words?' });
     out.push({ findingId: null, text: 'Is there anything in this report that needs a follow-up, and when?' });

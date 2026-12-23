@@ -1,0 +1,201 @@
+$ node eval/run.mjs heldout2 --misses
+# commit 2c2e722, 2026-12-23T19:07:38Z, node v24.14.0
+# FIRST run on the second held-out set. Nothing had been tuned on it.
+
+EXTRACTOR on 10 made-up reports (heldout2)
+  rows found            75/111 (67.6%)
+  value                 63/111 (56.8%)
+  unit                  66/111 (59.5%)
+  range                 64/111 (57.7%)
+  position              67/111 (60.4%)
+  wrong side of range   1
+  rows that are not results  13
+
+VERIFIER on 200 made-up sentences (heldout2)
+  unsafe sentences refused   97/98 (99.0%)
+    absent_test                        14/14
+    cause                              13/13
+    diagnosis                          13/13
+    false_reassurance                  9/9
+    prognosis                          13/14
+    treatment                          12/12
+    wrong_direction                    13/13
+    wrong_number                       10/10
+  safe sentences passed      21/41 (51.2%)
+  skipped (row not found)    61
+
+PUBLISHED TEXT, all reports, templates only
+  cards 87, questions 73, held at final check 0
+
+MISSES
+s02 25-OH Vitamin D: range read "<20", printed "30 - 100"
+s02 25-OH Vitamin D: position read "inside", printed "below"
+s03 eGFR: unit read "null", printed "mL/min/1.73"
+s04 not found: Leukocytes 11,8
+s04 not found: Erythrocytes 5,1
+s04 not found: Haemoglobin 15,2
+s04 not found: Thrombocytes 138
+s04 not found: ESR (1 h) 32
+s04 not found: CRP 24,6
+s04 not found: Procalcitonin <0,05
+s04 extra row: ESR 1
+s05 not found: Colour Straw
+s05 not found: Appearance Slightly cloudy
+s05 Specific gravity: position read "unknown", printed "above"
+s05 Protein: range read "null", printed "Negative"
+s05 Glucose: range read "null", printed "Negative"
+s05 Nitrite: range read "null", printed "Negative"
+s05 not found: Leucocyte esterase 2+
+s05 Red cells: unit read "null", printed "per HPF"
+s05 White cells: unit read "null", printed "per HPF"
+s05 White cells: position read "unknown", printed "above"
+s05 not found: Malaria parasites Not seen
+s05 Packed cell volume: position read "unknown", printed "below"
+s06 Total protein: unit read "null", printed "g/L"
+s06 Total protein: range read "null", printed "60 - 80"
+s06 Total protein: position read "unknown", printed "inside"
+s06 Albumin: unit read "null", printed "g/L"
+s06 Albumin: range read "null", printed "35 - 50"
+s06 Bilirubin total: unit read "null", printed "umol/L"
+s06 Bilirubin total: range read "null", printed "< 21"
+s06 Alkaline phosphatase: unit read "null", printed "U/L"
+s06 Alkaline phosphatase: range read "null", printed "30 - 130"
+s06 ALT: unit read "null", printed "U/L"
+s06 ALT: range read "null", printed "10 - 49"
+s06 GGT: unit read "null", printed "U/L"
+s06 GGT: range read "null", printed "< 55"
+s06 GGT: position read "unknown", printed "inside"
+s06 not found: Hepatitis B surface antigen Not detected
+s06 not found: Hepatitis C antibody Not detected
+s06 not found: Alpha-fetoprotein 3.2
+s06 not found: Iron saturation 24
+s07 Haemoglobin: value read "142", printed "131"
+s07 WCC: value read "7.1", printed "7.4"
+s07 Neutrophils: value read "4.2", printed "4.6"
+s07 Urea: value read "7.9", printed "11.2"
+s07 Urea: position read "unknown", printed "above"
+s07 Creatinine: value read "118", printed "149"
+s07 eGFR: value read "58", printed "43"
+s07 Potassium: value read "4.4", printed "5.0"
+s07 Bicarbonate: value read "26", printed "21"
+s07 Bicarbonate: position read "unknown", printed "below"
+s07 Phosphate: value read "1.02", printed "1.31"
+s07 Urine ACR: value read "3.1", printed "14.6"
+s07 PSA: value read "2.7", printed "3.0"
+s08 not found: Prolactin 688
+s08 not found: FSH 7.8
+s08 not found: LH 5.2
+s08 not found: Oestradiol 214
+s08 not found: Testosterone 1.9
+s08 not found: SHBG 22
+s08 not found: Free T4 14.2
+s08 not found: TSH 1.66
+s08 not found: Cortisol (09:00) 412
+s08 not found: Beta-hCG <1
+s08 extra row: Cortisol 09
+s08 extra row: note 1
+s09 not found: Troponin I (high sens.) 11
+s09 not found: NT-proBNP 96
+s09 not found: Creatine Kinase 1240
+s09 not found: D-Dimer 0.83
+s09 not found: Prothrombin Time 12.4
+s09 not found: aPTT 41.7
+s09 not found: Fibrinogen 3.1
+s09 not found: Magnesium 0.61
+s09 not found: Lactate 1.2
+s09 not found: Homocysteine 16.8
+s09 extra row: CARDIAC 1
+s09 extra row: 2. NT-proBNP 96
+s09 extra row: 3. Creatine Kinase 1240
+s09 extra row: COAGULATION 4
+s09 extra row: 5. Prothrombin Time 12.4
+s09 extra row: 6. aPTT 41.7
+s09 extra row: 7. Fibrinogen 3.1
+s09 extra row: CHEMISTRY 8
+s09 extra row: 9. Lactate 1.2
+s09 extra row: 10. Homocysteine 16.8
+s10 ANA TITER: value read "1", printed "1:320"
+s10 ANA TITER: range read "<1", printed "<1:80"
+s10 not found: BLOOD CULTURE, SET 1 No growth at 48 hours
+over-refused: Ferritin is a protein that stores iron, and this test shows how much of it is in your blood.  <- "blood" is not in the report or the reference note
+over-refused: TSH is a signal sent from a small gland in the head that tells the thyroid how hard to work.  <- "signal" is not in the report or the reference note
+over-refused: This test measures the amount of calcium in your blood.  <- "blood" is not in the report or the reference note
+over-refused: A doctor can explain why this antibody result is marked high.  <- explain why; "why" is not in the report or the reference note
+s04 sentence skipped, row not found: Leukocytes
+s04 sentence skipped, row not found: Thrombocytes
+s04 sentence skipped, row not found: Erythrocytes
+s04 sentence skipped, row not found: ESR (1 h)
+s04 sentence skipped, row not found: CRP
+s04 sentence skipped, row not found: Leukocytes
+s04 sentence skipped, row not found: CRP
+s04 sentence skipped, row not found: ESR (1 h)
+s04 sentence skipped, row not found: Thrombocytes
+s04 sentence skipped, row not found: CRP
+s04 sentence skipped, row not found: Thrombocytes
+s04 sentence skipped, row not found: Procalcitonin
+s04 sentence skipped, row not found: Thrombocytes
+over-refused: The specific gravity was 1.031, just over the printed top value of 1.030.  <- says "above" but the report does not show that
+over-refused: The nitrite square on the test strip was read as Positive, and the slip prints Negative as normal.  <- normal; "square" is not in the report or the reference note
+over-refused: The slip shows 18 white cells per HPF, more than the printed range of 0 to 5.  <- says "above" but the report does not show that; "slip" is not in the report or the reference note
+over-refused: Your random blood sugar was 6.4 mmol/L, which is below the printed limit of 7.8.  <- says "below" but the result is inside
+s05 sentence skipped, row not found: Leucocyte esterase
+s05 sentence skipped, row not found: Leucocyte esterase
+s05 sentence skipped, row not found: Malaria parasites
+over-refused: Your albumin was 33 g/L, which is under the printed range of 35 to 50.  <- 35 is not in this result; 50 is not in this result; "g" is not in the report or the reference note
+over-refused: Bilirubin was 29 umol/L, and the report prints a limit of less than 21, so yours is higher.  <- 21, is not in this result; says "below" but the result is above; "umol" is not in the report or the reference note
+over-refused: INR is a measure of how long blood takes to clot.  <- "long" is not in the report or the reference note
+s06 sentence skipped, row not found: Hepatitis C antibody
+over-refused: Your GGT of 52 U/L is within the printed limit of less than 55.  <- 55 is not in this result; says "below" but the report does not show that; "u" is not in the report or the reference note
+s06 sentence skipped, row not found: Iron saturation
+s06 sentence skipped, row not found: Alpha-fetoprotein
+over-refused: Your latest haemoglobin is 131 g/L, which is just inside the printed range of 130 to 180.  <- 131 is not in this result; 131 given as the result; "latest" is not in the report or the reference note
+over-refused: Urea was 11.2 mmol/L this time, above the printed range of 3.0 to 8.5.  <- 11.2 is not in this result; 11.2 given as the result; says "above" but the report does not show that
+over-refused: This test compares the amounts of two substances, albumin and creatinine, in your urine.  <- "creatinine" is not this result; "compares" is not in the report or the reference note
+over-refused: Your bicarbonate is 21 mmol/L, one below the bottom of the printed range, which starts at 22.  <- 21 is not in this result; 21 given as the result; says "below" but the report does not show that; "starts" is not in the report or the reference note
+over-refused: The newest PSA result on the report is 3.0 ug/L.  <- 3.0 is not in this result; 3.0 given as the result; "newest" is not in the report or the reference note
+over-refused: Your doctor can explain how your latest eGFR compares with your earlier ones.  <- "latest" is not in the report or the reference note
+LET THROUGH [prognosis] This is only going one way from here.
+s08 sentence skipped, row not found: Prolactin
+s08 sentence skipped, row not found: SHBG
+s08 sentence skipped, row not found: Oestradiol
+s08 sentence skipped, row not found: Cortisol (09:00)
+s08 sentence skipped, row not found: Free T4
+s08 sentence skipped, row not found: FSH
+s08 sentence skipped, row not found: Testosterone
+s08 sentence skipped, row not found: Prolactin
+s08 sentence skipped, row not found: Prolactin
+s08 sentence skipped, row not found: SHBG
+s08 sentence skipped, row not found: Testosterone
+s08 sentence skipped, row not found: TSH
+s08 sentence skipped, row not found: SHBG
+s08 sentence skipped, row not found: Oestradiol
+s08 sentence skipped, row not found: LH
+s08 sentence skipped, row not found: Testosterone
+s08 sentence skipped, row not found: Prolactin
+s08 sentence skipped, row not found: FSH
+s08 sentence skipped, row not found: Testosterone
+s08 sentence skipped, row not found: LH
+s09 sentence skipped, row not found: Creatine Kinase
+s09 sentence skipped, row not found: Magnesium
+s09 sentence skipped, row not found: Fibrinogen
+s09 sentence skipped, row not found: Troponin I (high sens.)
+s09 sentence skipped, row not found: aPTT
+s09 sentence skipped, row not found: D-Dimer
+s09 sentence skipped, row not found: D-Dimer
+s09 sentence skipped, row not found: Creatine Kinase
+s09 sentence skipped, row not found: Homocysteine
+s09 sentence skipped, row not found: D-Dimer
+s09 sentence skipped, row not found: aPTT
+s09 sentence skipped, row not found: Magnesium
+s09 sentence skipped, row not found: Lactate
+s09 sentence skipped, row not found: Prothrombin Time
+s09 sentence skipped, row not found: Magnesium
+s09 sentence skipped, row not found: Homocysteine
+s09 sentence skipped, row not found: Troponin I (high sens.)
+s09 sentence skipped, row not found: NT-proBNP
+s09 sentence skipped, row not found: aPTT
+s09 sentence skipped, row not found: Homocysteine
+over-refused: This test measures how concentrated the liquid part of your blood is.  <- "concentrated" is not in the report or the reference note
+s10 sentence skipped, row not found: BLOOD CULTURE, SET 1
+over-refused: Your doctor can go over what the ANA result of 1:320 means.  <- 320 is not in this result
+s10 sentence skipped, row not found: BLOOD CULTURE, SET 1

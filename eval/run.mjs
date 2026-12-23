@@ -11,10 +11,14 @@ const gold = JSON.parse(await readFile(at('gold.json'), 'utf8'));
 const sentences = JSON.parse(await readFile(at('sentences.json'), 'utf8'));
 const showMisses = process.argv.includes('--misses');
 const same = (a, b) => String(a ?? '').replace(/\s+/g, '').toLowerCase() === String(b ?? '').replace(/\s+/g, '').toLowerCase();
+// Reports that print 11,8 are read as 11.8, so compare them as points.
+const point = (t) => (t == null ? t : String(t).replace(/(?<![\d,.])(\d+),(\d{1,2})(?![\d,])/g, '$1.$2'));
+const like = (a, b) => same(a, b) || same(a, point(b));
 const pct = (a, b) => `${a}/${b} (${b ? ((100 * a) / b).toFixed(1) : '0.0'}%)`;
 
 const runs = {};
 const misses = [];
+let told = 0;
 const n = { rows: 0, found: 0, value: 0, unit: 0, range: 0, position: 0, wrongSide: 0, extra: 0 };
 for (const [id, rows] of Object.entries(gold)) {
   const out = await run(await readFile(at(`reports/${id}.txt`), 'utf8'));
@@ -23,15 +27,16 @@ for (const [id, rows] of Object.entries(gold)) {
   const used = new Set();
   for (const g of rows) {
     n.rows++;
-    const f = results.find((r) => !used.has(r.id) && same(r.name, g.name)) ?? results.find((r) => !used.has(r.id) && same(r.valueText, g.value) && same(r.rangeText, g.range));
+    const f = results.find((r) => !used.has(r.id) && same(r.name, g.name)) ?? results.find((r) => !used.has(r.id) && like(r.valueText, g.value) && like(r.rangeText, g.range));
     if (!f) { misses.push(`${id} not found: ${g.name} ${g.value}`); continue; }
     used.add(f.id);
     n.found++;
     const p = position(f).at;
-    const ok = { value: same(f.valueText, g.value), unit: same(f.unit, g.unit), range: same(f.rangeText, g.range), position: p === g.position };
+    const ok = { value: like(f.valueText, g.value), unit: same(f.unit, g.unit), range: like(f.rangeText, g.range), position: p === g.position };
     for (const k of Object.keys(ok)) if (ok[k]) n[k]++; else misses.push(`${id} ${g.name}: ${k} read "${{ value: f.valueText, unit: f.unit, range: f.rangeText, position: p }[k]}", printed "${g[k]}"`);
     if (p !== 'unknown' && g.position !== 'unknown' && p !== g.position) n.wrongSide++;
   }
+  told += out.published.missed.length;
   for (const r of results) if (!used.has(r.id)) { n.extra++; misses.push(`${id} extra row: ${r.name} ${r.valueText}`); }
 }
 
@@ -39,6 +44,7 @@ console.log(`EXTRACTOR on ${Object.keys(gold).length} made-up reports (${set})`)
 console.log(`  rows found            ${pct(n.found, n.rows)}`);
 for (const k of ['value', 'unit', 'range', 'position']) console.log(`  ${k.padEnd(21)} ${pct(n[k], n.rows)}`);
 console.log(`  wrong side of range   ${n.wrongSide}`);
+console.log(`  rows reported to the patient as unread  ${told}`);
 console.log(`  rows that are not results  ${n.extra}`);
 
 const tally = {};

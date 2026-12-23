@@ -23,7 +23,7 @@ const TREATMENT = /\b(?:take|taking|stop|start|avoid|eat|eating|drink|diet|exerc
 const REASSURE = /\b(?:nothing to worry|no need to|don'?t worry|do not worry|worr(?:y|ied|ying)|concern\w*|healthy|fine|good|great|excellent|bad|poor|perfect\w*|safe|dangerous|serious|alarming|reassuring|working well|as (?:it should|expected)|normal|abnormal|risks?|risky)\b/i;
 
 // Connecting words that carry no medical claim. Anything else must be traced.
-const PLAIN = new Set(`a about above added additional another anything asking begins bottom circulates carried context cut-off expects expected figures fits give idea interval mainly make margin matching maximum minimum numbered person per prints put roughly said sample sat sense situation stands stays talk team time window word worth above after against agree agrees all also although amount an and any are around as ask at average back be been before being below beneath beside better between body both but by came can cannot check checks clear clinic comes compared contact count counted currently describe describes discuss do doctor does down each either end ends every exactly explain explains fall falls far figure for found from gave general given gives go goes going had has have help helps here high higher how i if in inside is it its itself just lab laboratory larger last least less level levels limit limits line lines list listed lists little look looks low lower lowest mark marked marks matters me mean means measure measured measures measuring meant more most much my near next no not note number numbers of on one only or other our out outside over page part paper people please point present print printed prints question questions range ranges reading reads recorded refer reference report reported reports result results right row said same say says see seen set show showed shown shows side simply sits slightly small smaller so some something space standard stated states still taken tell tells test tested tests than that the their them then there these they this those through to today together top two under unit units up upper us use used uses using value values was way we well were what when where whether which while who will with within without would you your yours`.split(/\s+/));
+const PLAIN = new Set(`a about above added additional another anything asking begins bottom circulates carried context cut-off expects expected figures fits give idea interval mainly make margin matching maximum minimum numbered person per prints put roughly said sample sat sense situation stands stays talk team time window word worth above after against agree agrees all also although amount an and any are around as ask at average back be been before being below blood beneath beside better between body both but by came can cannot check checks clear clinic comes compared compares contact count counted currently describe describes discuss do doctor does down each either end ends every exactly explain explains fall falls far figure for found from gave general given gives go had has have help helps here high higher how i if in inside is it its itself just lab laboratory larger last latest least less level levels limit limits line lines list listed lists little look looks low lower lowest mark marked marks matters me mean means measure measured measures measuring meant more most much my near next no not note number numbers of on one only or other our out outside over page part paper people please point present print printed prints question questions range ranges reading reads recorded refer reference report reported reports result results right row said same say says see seen set show showed shown shows side simply sits slightly small smaller so some something space standard starts stated states still taken tell tells test tested tests than that the their them then there these they this those through to today together top two under unit units up upper us use used uses using value values was we well were what when where whether which while who will with within without would you your yours`.split(/\s+/));
 const QUESTION_EXTRA = new Set(`again anything change changed compare could different do follow follow-up go health look medicines need needs plain recent repeat repeated should soon supplements time watch words written affected like over`.split(/\s+/));
 
 const DIRECTION = {
@@ -116,11 +116,13 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
   }
 
   // Other tests
+  // "Your iron is 455" about another test is wrong even if its note mentions iron.
+  const hasNumber = /\d/.test(bare.replace(/\b[A-Za-z]+\d+\w*/g, ''));
   let names = ` ${bare.toLowerCase()} `;
   for (const n of notes) names = replaceAll(names, n.name, ' ');
   for (const p of PHRASES) {
     if (p.id === f?.testId) continue;
-    if (new RegExp(`(?<![\\w-])${escape(p.text)}(?![\\w-])`).test(names) && !notes.some((n) => n.about.toLowerCase().includes(p.text))) {
+    if (new RegExp(`(?<![\\w-])${escape(p.text)}(?![\\w-])`).test(names) && (hasNumber || !notes.some((n) => n.about.toLowerCase().includes(p.text)))) {
       no('other test', `"${p.text}" is not this result`);
       break;
     }
@@ -156,6 +158,14 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
     break;
   }
 
+  // A sentence built only from connecting words can still imply something
+  // ("This is only going one way"). It must say something that can be checked.
+  if (!question) {
+    const anchored = /\d/.test(rest) || bare !== rest || /\b(?:doctor|lab|laboratory|clinic)\b/i.test(rest)
+      || Object.values(DIRECTION).some((re) => re.test(rest)) || words(rest).some((w) => !PLAIN.has(w)) || rest.trim().length < text.length * 0.6;
+    if (!anchored) no('unanchored', 'says nothing that can be checked against the report');
+  }
+
   if (question && !/\?$/.test(text)) no('question', 'does not end as a question');
   return { ok: reasons.length === 0, reasons };
 }
@@ -171,7 +181,7 @@ export const explainReasons = (reasons) => reasons.map((r) => `${r.rule}: ${r.de
 // --- 3. Publishing ---------------------------------------------------------
 
 /** One last pass over everything about to be shown, from scratch. */
-export function publish(board, { explanations, questions }) {
+export function publish(board, { explanations, questions, missed = [] }) {
   const text = board.read('report').text;
   const findings = board.read('findings');
   const notes = board.read('background');
@@ -194,7 +204,7 @@ export function publish(board, { explanations, questions }) {
   const count = (at) => findings.filter((f) => f.kind === 'result' && position(f).at === at).length;
   const results = findings.filter((f) => f.kind === 'result').length;
   board.write('verifier', 'published', {
-    cards, questions: asks, held,
+    cards, questions: asks, held, missed,
     counts: { results, outside: count('below') + count('above'), inside: count('inside'), unknown: count('unknown'), sentences: findings.length - results },
   });
   board.log('verifier', 'published', { cards: cards.length, questions: asks.length, heldAtFinalCheck: held });

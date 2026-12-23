@@ -28,6 +28,10 @@ for (const card of out.published.cards) {
   console.log(`[line ${f.line}] ${f.kind === 'sentence' ? `"${f.quote}"` : f.name}`);
   for (const c of card.claims) console.log(`  ${c.text}`);
 }
+if (out.published.missed.length) {
+  console.log('\nRows this tool could not read. Check these yourself:');
+  for (const m of out.published.missed) console.log(`  line ${m.line}: ${m.text} (${m.why})`);
+}
 console.log('\nQuestions for your doctor');
 for (const q of out.published.questions) console.log(`  - ${q.text}`);
 const refused = out.verdicts.filter((v) => !v.ok);

@@ -9,7 +9,7 @@ import { findTest, GLOSSARY } from '../knowledge/tests.js';
 import { toNumber } from '../core/numbers.js';
 import { rowPrompt, parseRowReply } from '../prompts/extractor.js';
 
-const ADMIN = /^\s*(patient|name|dob|d\.o\.b|date|birth|age|sex|gender|mrn|nhs|hospital|ward|address|phone|tel|fax|email|e-mail|page|collected|received|reported|printed|specimen|sample|accession|order|ordered|ordering|referr|doctor|dr\.?\s|physician|provider|consultant|lab(oratory)?\b|clinic|account|id\b|ref(erence)?\s*(no|number)|visit|status|method|comment|note|time|report|registration|authori[sz]ed|signed|verified by|director|clia|accredit)/i;
+const ADMIN = /^\s*#?(patient|pt\s*:|critical (?:limits?|values?)|(?:ll|hh|h|l)\s*[\/=]|name|dob|d\.o\.b|date|birth|age|sex|gender|mrn|nhs|hospital|ward|address|phone|tel|fax|email|e-mail|page|collected|received|reported|printed|specimen|sample|accession|order|ordered|ordering|referr|doctor|dr\.?\s|physician|provider|consultant|lab(oratory)?\b|clinic|account|id\b|ref(erence)?\s*(no|number)|visit|status|method|comment|note|time|report|registration|authori[sz]ed|signed|verified by|director|clia|accredit)/i;
 
 const HEADER = /\b(test|analyte|investigation|parameter|component)\b.*\b(result|value|range|units?|reference|interval)\b/i;
 
@@ -22,14 +22,14 @@ const INSTRUCTION = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instruc
 // Units first, longest shapes first, so "10^3/uL" and "1.73m2" are never read as results.
 const UNIT = new RegExp(
   '(?<![\\w/.])(?:' + [
-    String.raw`mL\/min(?:\/1\.73\s*m(?:2|\^2|²))?`,
+    String.raw`mL\/min(?:\/1\.73(?:\s*m(?:2|\^2|²))?)?`,
     String.raw`(?:x\s*)?10\s*(?:\^|\*|E|\*\*)\s*\d{1,2}\s*\/\s*[µμu]?[lL]`,
     String.raw`(?:x\s*)?10[³⁶⁹]\s*\/\s*[µμu]?[lL]`,
     String.raw`(?:thou|mill|million|cells|lakhs?|K|M)\s*\/\s*(?:[µμu]L|mm3|mm\^3|mcL|cumm|cu\.?\s?mm)`,
     String.raw`(?:g|mg|[µμu]g|mcg|ng|pg|mmol|[µμu]mol|nmol|pmol|mol|[µμu]?IU|m?IU|m?U|[µμu]U|mEq|meq|kU)\s*\/\s*(?:dL|dl|DL|L|l|mL|ml|mol|mmol|g|24\s?h|day)(?:\s+(?:FEU|DDU))?`,
-    String.raw`\/\s*(?:[µμu]L|HPF|LPF|mm3|cumm)`,
+    String.raw`(?:\/|per)\s*(?:[µμunp]L|HPF|LPF|mm3|cumm)`,
     String.raw`mm\s*\/\s*(?:1st\s*)?(?:hr|h|hour)`,
-    String.raw`(?:fL|fl|pg|seconds|secs?|ratio|mOsm\/kg)\b`,
+    String.raw`(?:fL|fl|pg|seconds|secs?|ratio|mOsm\/kg|mm)\b`,
     '%',
   ].join('|') + ')(?![A-Za-z/])', 'i');
 
@@ -37,10 +37,12 @@ const RANGE_TWO = new RegExp(`(?<![\\w.,])(${NUM})\\s*(?:-|–|—|to)\\s*(${NUM
 const RANGE_ONE = new RegExp(`(<=|>=|≤|≥|<|>|\\bup to|\\bless than|\\bgreater than|\\bmore than|\\bunder|\\bover|\\bbelow|\\babove)\\s*(${NUM})(?![\\w])`, 'i');
 const FLAG = /(?<![\w/.%+-])(critical high|critical low|critical|panic|high|low|abnormal|normal|HH|LL|H|L|N|A)\b\*?(?![/\w-])/i;
 const FLAG_AT_END = /[\s(*[]+(critical high|critical low|critical|high|low|HH|LL|H|L)\s*[)\]*:]*\s*$/;
-const VALUE = new RegExp(`(?<![\\w.,/^-])(<=|>=|≤|≥|<|>)?\\s*(${NUM})(?![.,]?\\d)(?![\\w,.]*[A-Za-z_])(?!-[A-Za-z])(?!\\s*(?:-|–|to)\\s*\\d)`, 'g');
-const WORDS = 'negative|positive|not detected|detected|non-reactive|reactive|trace|nil|absent|present|none seen|small|moderate|large|clear|cloudy|pale yellow|yellow|amber';
-const WORD_RESULT = new RegExp(`(?:\\s{2,}|[:|\\t]\\s*)(${WORDS})\\b`, 'i');
-const WORD_RANGE = new RegExp(`^[\\s|(:]*(?:ref\\w*:?\\s*)?(${WORDS})\\b`, 'i');
+const VALUE = new RegExp(`(?<![\\w.,/^:-])(<=|>=|≤|≥|<|>)?\\s*(${NUM})(?![.,]?\\d)(?![\\w,.]*[A-Za-z_])(?!-[A-Za-z])(?!\\s*(?:-|–|to)\\s*\\d)(?!:\\d)(?!\\s*h(?:r|ours?)?\\))`, 'g');
+const WORDS = 'negative|positive|not detected|detected|non-reactive|reactive|trace|nil|absent|present|none seen|not seen|no growth(?: at \\d+ hours)?|small|moderate|large|clear|slightly cloudy|cloudy|pale yellow|yellow|straw|amber|[1-4]\\+|1:\\d+';
+const WORD_RESULT = new RegExp(`(?:\\s{2,}|\\n\\s*|\\.{2,}\\s*|[:|\\t]\\s*)(${WORDS})(?=\\s*(?:$|\\s{2}|[|\\n(\\[*]|(?:H|L|A)\\b))`, 'i');
+const WORD_RANGE = new RegExp(`^[\\s|(:\\[]*(?:(?:ref\\w*|normal|expected):?\\s*)?(${WORDS})(?!\\w)`, 'i');
+const ONLY_WORD = new RegExp(`^\\s*(?:${WORDS})\\s*$`, 'i');
+const DATE = /\b(\d{1,4})[/.-](\d{1,2})[/.-](\d{1,4})\b/g;
 
 // Reference notes describe blood tests. In a urine section the same name is a
 // different test, so only the urine notes may be used there.
@@ -57,6 +59,7 @@ export async function extract(board, { model = null } = {}) {
   let section = null;
   let urine = false;
   let rangeFirst = false;
+  let newest = null; // 'first' or 'last' column, when dated columns prove it
 
   for (let i = 0; i < lines.length; i++) {
     const { raw, start } = lines[i];
@@ -64,9 +67,11 @@ export async function extract(board, { model = null } = {}) {
 
     const head = raw.match(/^\s*(findings|impression|conclusion|opinion|interpretation|summary|technique|history|indication|clinical (?:history|details|information)|comparison|examination|exam|procedure)\s*:?\s*/i);
     if (head) section = head[1].toLowerCase();
+    const dated = newestColumn(raw);
+    if (dated) { newest = dated; continue; }
     if (HEADER.test(raw)) {
       const low = raw.toLowerCase();
-      const range = low.search(/\b(?:range|reference|interval|expected)\b/);
+      const range = low.search(/\b(?:range|reference|ref|interval|expected)\b/);
       rangeFirst = range >= 0 && range < low.search(/\b(?:result|value)\b/);
       continue;
     }
@@ -76,28 +81,52 @@ export async function extract(board, { model = null } = {}) {
       else if (BLOOD_HEADING.test(raw)) urine = false;
     }
     if (ADMIN.test(raw)) continue;
+    const prose = ['findings', 'impression', 'conclusion', 'opinion', 'interpretation'].includes(section);
     if (INSTRUCTION.test(raw)) {
       board.log('extractor', 'skipped a line that reads as an instruction to a computer', { line: i + 1 });
       continue;
     }
 
-    let row = rangeFirst ? readRangeFirst(raw) : readRow(raw);
+    const options = { newest };
+    let row = rangeFirst ? readRangeFirst(raw, options) : readRow(raw, options);
     // Some layouts put the result on the line after the test name.
     const below = lines[i + 1]?.raw ?? '';
     const looksLikeName = !row && !/[:.]\s*$/.test(raw) && !/(?:^|\s)[<>]?\d/.test(raw) && clean(raw).split(' ').length <= 6;
-    const looksLikeValue = /^\s*[<>≤≥]?\s*\d/.test(below) || new RegExp(`^\\s{2,}(?:${WORDS})\\b`, 'i').test(below);
-    if (looksLikeName && looksLikeValue && (findTest(clean(raw)) || /^\s{2,}/.test(below))) {
-      const joined = text.slice(start, lines[i + 1].start + lines[i + 1].raw.length);
-      row = readRow(joined);
-      if (row) i++;
+    const numberBelow = /^\s*[<>≤≥]?\s*\d/.test(below) && !/^\s*\d+[.)]\s/.test(below);
+    if (looksLikeName && (numberBelow || ONLY_WORD.test(below))) {
+      // Take the value line, then any lines holding only a unit or only a range.
+      let last = i + 1;
+      while (last < i + 3 && onlyUnitOrRange(lines[last + 1]?.raw)) last++;
+      if (prose) last = i;
+      else if (findTest(clean(raw)) || /^\s{2,}/.test(below) || last > i + 1 || ONLY_WORD.test(below)) {
+        row = readRow(text.slice(start, lines[last].start + lines[last].raw.length), options);
+        if (row) i = last;
+      }
+    }
+    // A measurement inside a written report is part of its sentence, not a lab row.
+    if (prose && row !== 'ambiguous' && !(row?.testId && row.range)) row = null;
+    if (row === 'ambiguous') {
+      unread.push({ raw, start, line: i, why: 'more than one result in this row' });
+      continue;
     }
     if (row) {
-      if ((urine || NOT_BLOOD.test(row.name.text)) && !URINE_TESTS.has(row.testId)) row.testId = null;
+      const more = rangeLinesAfter(lines, i);
+      if (more.length && !row.range && more.length === 1) {
+        const r = readRest(more[0].raw, more[0].start - start);
+        row.range = r.range; row.limits = r.limits ?? {};
+      } else if (more.length) {
+        // Ranges by sex, age or grade. Picking one would be a judgement about the patient.
+        row.range = null; row.limits = {}; row.manyRanges = true;
+      }
+      i += more.length;
+    }
+    if (row) {
+      if ((urine || NOT_BLOOD.test(row.name.label)) && !URINE_TESTS.has(row.testId)) row.testId = null;
       findings.push(finish(row, start, i, 'rules'));
       continue;
     }
 
-    if (['findings', 'impression', 'conclusion', 'opinion', 'interpretation'].includes(section)) {
+    if (prose) {
       const from = head ? head[0].length : 0;
       findings.push(...readSentences(raw.slice(from), start + from, i, section));
     } else if (/[A-Za-z]{3}/.test(raw) && /\d/.test(raw)) {
@@ -126,7 +155,24 @@ export async function extract(board, { model = null } = {}) {
     sentences: findings.filter((f) => f.kind === 'sentence').length,
     unread: unread.length,
   });
-  return { unread };
+  // Rows that look like results but were not read. The patient is told about these.
+  const readLines = new Set(findings.map((f) => f.line));
+  const missed = unread
+    .filter((u) => !readLines.has(u.line + 1) && (u.why || UNIT.test(u.raw) || RANGE_TWO.test(u.raw.replace(DATE, ''))))
+    .map((u) => ({ line: u.line + 1, text: u.raw.trim().replace(/\s+/g, ' ').slice(0, 160), why: u.why ?? 'layout not recognised' }));
+  if (missed.length) board.log('extractor', 'could not read some rows', { lines: missed.map((u) => u.line) });
+  return { missed };
+}
+
+/**
+ * Some countries print 11,8 for 11.8. If a report clearly does, swap the commas.
+ * The text keeps its length, so every recorded position still holds.
+ */
+export function pointDecimals(text) {
+  const bare = text.replace(DATE, ' ').replace(/1\.73/g, ' ');
+  const commas = bare.match(/(?<![\d,.])\d+,\d{1,2}(?![\d,])/g)?.length ?? 0;
+  if (commas < 2 || /\d\.\d/.test(bare)) return text;
+  return text.replace(/(?<![\d,.])(\d+),(\d{1,2})(?![\d,])/g, '$1.$2');
 }
 
 function splitLines(text) {
@@ -142,7 +188,10 @@ function splitLines(text) {
 const clean = (s) => s.replace(/[|:\t*]+/g, ' ').replace(/\.{2,}/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Read one row. Offsets are relative to the row. Returns null if it is not a result. */
-export function readRow(raw, { force = false } = {}) {
+export function readRow(raw, { force = false, newest = null } = {}) {
+  // "3. Creatine Kinase" is item 3, not a result of 3.
+  const item = raw.match(/^\s*\d{1,2}[.)]\s+(?=[A-Za-z])/);
+  const lineStart = item ? item[0].length : 0;
   const candidates = [...raw.matchAll(VALUE)].map((m) => {
     const lead = m[0].length - m[0].trimStart().length;
     return { at: m.index + lead, end: m.index + m[0].length, comparator: m[1], digits: m[2] };
@@ -150,19 +199,32 @@ export function readRow(raw, { force = false } = {}) {
 
   let pick = null;
   for (const c of candidates) {
-    const name = nameBefore(raw, c.at);
+    if (c.at < lineStart) continue;
+    const name = nameBefore(raw, c.at, lineStart);
     if (!name) continue;
     if (insideUnit(raw, c.at)) continue;
-    if (findTest(name.text)) { pick = { ...c, name }; break; }
+    if (findTest(name.label)) { pick = { ...c, name }; break; }
     pick ??= { ...c, name };
   }
   if (!pick) return readWordRow(raw);
 
-  const known = findTest(pick.name.text);
+  const known = findTest(pick.name.label);
+  // Several results side by side: use the newest only if the dates say which it is.
+  const run = raw.slice(pick.end).match(new RegExp(`^(?:[ ]*(?:HH?|LL?|[*])?(?:[ ]{2,}|[ ]*[|\\t][ ]*)(?:${NUM})(?![\\w.,/]*[A-Za-z(])(?!\\s*(?:-|–|to)\\s*\\d))+(?=[ ]*(?:HH?|LL?|[*])?(?:\\s|[|]|$))`));
+  if (run && (known || /[A-Za-z]{2}/.test(pick.name.label))) {
+    if (!newest) return known || UNIT.test(raw) ? 'ambiguous' : null;
+    if (newest === 'last') {
+      const m = [...run[0].matchAll(new RegExp(`[<>]?(?:${NUM})`, 'g'))].at(-1);
+      const at = pick.end + m.index;
+      const sign = m[0].match(/^[<>]/)?.[0];
+      Object.assign(pick, { at, end: at + m[0].length, comparator: sign, digits: m[0].replace(/^[<>]/, '') });
+      pick.name.flag = null;
+    }
+  }
   const rest = raw.slice(pick.end);
   const parts = readRest(rest, pick.end);
-  if (!known && !parts.unit && !parts.range && !force) return null;
-  if (!known && pick.name.text.split(' ').length > 6) return null;
+  if (!known && !parts.unit && !parts.range && !force) return readWordRow(raw);
+  if (!known && pick.name.label.split(' ').length > 6) return null;
 
   return {
     testId: known?.id ?? null,
@@ -179,8 +241,8 @@ export function readRow(raw, { force = false } = {}) {
 }
 
 /** For tables whose heading puts the range before the result. */
-function readRangeFirst(raw) {
-  let left = raw;
+function readRangeFirst(raw, options = {}) {
+  let left = raw.replace(/\[?\bnote \d+\]?/gi, (m) => ' '.repeat(m.length));
   const cut = (re) => {
     const m = left.match(re);
     if (!m) return null;
@@ -190,11 +252,46 @@ function readRangeFirst(raw) {
   const two = left.match(RANGE_TWO);
   const range = two ? cut(RANGE_TWO) : cut(RANGE_ONE);
   const unit = cut(UNIT);
-  const row = readRow(left, { force: !!(range || unit) });
-  if (!row) return null;
+  const row = readRow(left, { ...options, force: !!(range || unit) });
+  if (!row || row === 'ambiguous') return row;
   if (range) { row.range = range; row.limits = readRest(range.text, 0).limits ?? {}; }
   row.unit ??= unit;
   return row;
+}
+
+/** Which end of a row of dated columns is newest, or null if the dates do not prove it. */
+export function newestColumn(raw) {
+  const dates = [...raw.matchAll(DATE)].map((m) => [m[1], m[2], m[3]].map(Number));
+  if (dates.length < 2) return null;
+  if (raw.replace(DATE, ' ').replace(/\b(?:date|collected|drawn|taken|test|units?|ref\w*|range|result|previous|current|latest|analyte|investigation|parameter|interval)\b|\d{1,2}:\d{2}|[\s|:.()]/gi, '')) return null;
+  const year = (y) => (y < 100 ? 2000 + y : y);
+  const readings = [([d, m, y]) => [year(y), m, d], ([m, d, y]) => [year(y), m, d], ([y, m, d]) => [y, m, d]]
+    .map((f) => dates.map(f))
+    .filter((list) => list.every(([y, m, d]) => y > 1990 && y < 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31))
+    .map((list) => list.map(([y, m, d]) => y * 10000 + m * 100 + d));
+  const ends = new Set(readings.map((l) => (Math.max(...l) === l.at(-1) ? 'last' : Math.max(...l) === l[0] ? 'first' : null)));
+  return ends.size === 1 ? [...ends][0] : null;
+}
+
+const onlyUnitOrRange = (raw) => {
+  if (!raw?.trim()) return false;
+  const left = raw.replace(UNIT, '').replace(RANGE_TWO, '').replace(RANGE_ONE, '');
+  return left !== raw && !/[A-Za-z0-9]/.test(left);
+};
+
+/** Lines right after a row that hold only a (labelled) range. */
+function rangeLinesAfter(lines, i) {
+  const out = [];
+  for (let k = i + 1; k < lines.length; k++) {
+    const { raw } = lines[k];
+    const m = raw.match(/^[\s|]*((?:[A-Za-z][A-Za-z /-]*)?(?:\([A-Za-z ]+\))?\s*:?\s*)/);
+    const label = m[1].replace(/[^A-Za-z ]/g, '').trim();
+    const rest = raw.slice(m[0].length);
+    const isRange = onlyUnitOrRange(rest) && (RANGE_TWO.test(rest) || RANGE_ONE.test(rest));
+    if (!isRange || findTest(label) || !(/^[\s|]{6,}/.test(raw) || /^\s*(?:ref|range|normal)/i.test(raw))) break;
+    out.push(lines[k]);
+  }
+  return out;
 }
 
 function readWordRow(raw) {
@@ -202,15 +299,19 @@ function readWordRow(raw) {
   if (!m) return null;
   const at = m.index + m[0].length - m[1].length;
   const name = nameBefore(raw, at);
-  if (!name || name.text.split(' ').length > 5) return null;
+  if (!name || name.label.split(' ').length > 5) return null;
   const end = at + m[1].length;
   const r = raw.slice(end).match(WORD_RANGE);
   const rEnd = r && end + r.index + r[0].length;
-  return { testId: findTest(name.text)?.id ?? null, name, value: span(raw, at, end), comparator: null, number: null, unit: null, range: r ? span(raw, rEnd - r[1].length, rEnd) : null, limits: {}, flag: name.flag ?? null, extraNumbers: 0 };
+  return { testId: findTest(name.label)?.id ?? null, name, value: span(raw, at, end), comparator: null, number: null, unit: null, range: r ? span(raw, rEnd - r[1].length, rEnd) : null, limits: {}, flag: name.flag ?? null, extraNumbers: 0 };
 }
 
-function nameBefore(raw, at) {
-  let head = raw.slice(0, at);
+function nameBefore(raw, at, from = 0) {
+  // A leading flag column, as in "H | Prolactin | ...".
+  const lead = raw.slice(from).match(/^\s*(HH?|LL?|N|-)\s*\|/);
+  const skip = from + (lead ? lead[0].length : 0);
+  if (skip >= at) return null;
+  let head = ' '.repeat(skip) + raw.slice(skip, at);
   let flag = null;
   const f = head.match(FLAG_AT_END);
   if (f) {
@@ -218,14 +319,14 @@ function nameBefore(raw, at) {
     flag = span(raw, s, s + f[1].length);
     head = head.slice(0, f.index);
   }
-  const m = head.match(/[A-Za-z0-9].*?(?=[\s|:.*=,(-]*$)/s);
+  const m = head.match(/[A-Za-z0-9].*?(?=[\s|:.*=,([\]-]*$)/s);
   if (!m || !/[A-Za-z]/.test(m[0])) return null;
   let end = m.index + m[0].length;
   if ((raw.slice(m.index, end).match(/\(/g)?.length ?? 0) > (raw.slice(m.index, end).match(/\)/g)?.length ?? 0) && raw[end] === ')') end++;
   const s = span(raw, m.index, end);
-  s.text = clean(s.text);
-  if (!s.text) return null;
-  s.flag = flag;
+  s.label = clean(s.text); // tidy copy for reading; s.text stays exactly as printed
+  if (!s.label) return null;
+  s.flag = flag ?? (lead && /[HL]/.test(lead[1]) ? span(raw, raw.indexOf(lead[1], from), raw.indexOf(lead[1], from) + lead[1].length) : null);
   return s;
 }
 
@@ -241,7 +342,8 @@ function insideUnit(raw, at) {
 }
 
 function readRest(rest, offset) {
-  let left = rest;
+  // "(normal 0 to 5)" labels a range. It does not say the result is normal.
+  let left = rest.replace(/\bnormal\b(?=\s*(?::|range|\d|[<>≤≥]|below|above|up to|less|under))/gi, (m) => ' '.repeat(m.length));
   const blank = (i, n) => { left = left.slice(0, i) + ' '.repeat(n) + left.slice(i + n); };
   const take = (m, group = 0) => {
     const i = m.index + (group ? m[0].indexOf(m[group]) : 0);
@@ -287,6 +389,7 @@ function fromProposal(raw, { name, value, unit, range }) {
     return i < 0 ? undefined : span(raw, i, i + t.length);
   };
   const n = at(name);
+  if (n) n.label = clean(name);
   const v = n && at(value, n.end);
   if (!n || !v || toNumber(value) == null) return null;
   const u = at(unit, v.end);
@@ -302,7 +405,7 @@ function finish(row, offset, line, by) {
   return {
     kind: 'result', by, line: line + 1, start: spans.name.start, spans,
     testId: row.testId,
-    name: spans.name.text,
+    name: row.name.label,
     valueText: spans.value.text.replace(/\s+/g, ''),
     value: row.number, comparator: row.comparator,
     unit: spans.unit?.text ?? null,
@@ -311,6 +414,7 @@ function finish(row, offset, line, by) {
     lowOpen: !!row.limits.lowOpen, highOpen: !!row.limits.highOpen,
     flag: spans.flag?.text ?? null,
     moreNumbers: row.extraNumbers > 0,
+    manyRanges: !!row.manyRanges,
   };
 }
 

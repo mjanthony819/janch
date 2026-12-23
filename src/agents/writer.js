@@ -32,11 +32,13 @@ export function templateFor(f, notes = []) {
   else if (f.rangeText && f.value == null) s += `, and prints "${f.rangeText}" as the range.`;
   else if (f.rangeText) s += `, with a printed range of ${f.rangeText}.`;
   else if (f.value == null) s += '.';
+  else if (f.manyRanges) s += '.';
   else s += '. No range is printed beside it, so this page cannot say where it sits.';
   // Two sentences are two claims, each checked separately.
   for (const text of splitSentences(s)) out.push({ role: 'result', text });
   if (isCritical(f.flag)) out.push({ role: 'handover', text: `Your report marks this result "${f.flag}", so contact your doctor or the lab about it today.` });
-  if (f.moreNumbers) out.push({ role: 'handover', text: 'This row has more than one number, so check it against your report.' });
+  if (f.manyRanges) out.push({ role: 'handover', text: 'Your report prints more than one range for this test, so ask your doctor which one is for you.' });
+  else if (f.moreNumbers) out.push({ role: 'handover', text: 'This row has more than one number, so check it against your report.' });
   return out;
 }
 

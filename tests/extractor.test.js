@@ -5,7 +5,7 @@ import { Board } from '../src/core/board.js';
 
 const row = (raw) => {
   const r = readRow(raw);
-  return r && [r.name.text, r.value.text, r.unit?.text ?? null, r.range?.text ?? null, r.flag?.text ?? null];
+  return r && [r.name.label, r.value.text, r.unit?.text ?? null, r.range?.text ?? null, r.flag?.text ?? null];
 };
 const cases = [
   ['Hemoglobin    10.4   L   g/dL   12.0 - 15.5', ['Hemoglobin', '10.4', 'g/dL', '12.0 - 15.5', 'L']],
@@ -71,4 +71,28 @@ test('reads tables that print the range before the result', async () => {
 test('blood notes are never attached to urine results', async () => {
   const { findings } = await extractFrom('Specimen: Urine\nGlucose     Negative    Negative\nSpecific Gravity   1.020   1.005 - 1.030\n\nCHEMISTRY\nGlucose   90  mg/dL  70-99\nCreatinine, Urine  142  mg/dL\n');
   assert.deepEqual(findings.map((f) => f.testId), [null, 'specific-gravity', 'glucose', null]);
+});
+
+const TWO = 'Potassium   4.4   5.0   mmol/L   3.5-5.2\n';
+test('side-by-side results: takes the newest when the dates prove it', async () => {
+  const late = await extractFrom(`Date   02/05/25   20/11/26\n${TWO}`);
+  assert.equal(late.findings[0].value, 5.0);
+  const early = await extractFrom(`Date   20/11/26   02/05/25\n${TWO}`);
+  assert.equal(early.findings[0].value, 4.4);
+});
+test('side-by-side results: reports the row as unread when the dates do not prove it', async () => {
+  for (const head of ['', 'Date   03/04/26   04/03/26\n']) {
+    const { b, findings } = await extractFrom(head + TWO);
+    assert.equal(findings.length, 0);
+    assert.ok(b.trace.some((e) => /could not read/.test(e.action)));
+  }
+});
+test('several ranges for one test: none is chosen', async () => {
+  const { findings } = await extractFrom('Uric Acid   7.9  mg/dL  Male: 3.5 - 7.2\n                        Female: 2.6 - 6.0\n');
+  assert.equal(findings[0].low, null);
+  assert.equal(findings[0].manyRanges, true);
+});
+test('reads one cell per line, as copied from some PDFs', async () => {
+  const { findings } = await extractFrom('Albumin\n33 L\ng/L\n35 - 50\nHepatitis C antibody\nNot detected\n');
+  assert.deepEqual([findings[0].value, findings[0].low, findings[0].flag, findings[1].valueText], [33, 35, 'L', 'Notdetected']);
 });

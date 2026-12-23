@@ -65,3 +65,11 @@ test('a number cut in half is refused', () => {
   const f = { kind: 'result', value: 0, spans: { name: { text: 'Free T4', start: 0, end: 7 }, value: { text: '0', start: 10, end: 11 } } };
   assert.match(checkFinding(f, text).reasons.join(), /middle of a number/);
 });
+
+test('a result credited to a different test is refused even if the note mentions that test', () => {
+  const tibc = findings.find((f) => f.name === 'TIBC');
+  assert.equal(check('Your iron level is 455 ug/dL, which is above the printed range of 250-450.', tibc).ok, false);
+});
+test('a sentence with nothing to check is refused', () => {
+  assert.equal(check('This one is for you to look at.').reasons[0].rule, 'unanchored');
+});

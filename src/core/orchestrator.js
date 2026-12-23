@@ -4,7 +4,7 @@
 
 import { Board } from './board.js';
 import { position } from './numbers.js';
-import { extract } from '../agents/extractor.js';
+import { extract, pointDecimals } from '../agents/extractor.js';
 import { lookup } from '../agents/lookup.js';
 import { templateFor, draft } from '../agents/writer.js';
 import { plan, rewrite } from '../agents/questioner.js';
@@ -15,14 +15,17 @@ export const LIMITS = { chars: 40_000, findings: 80, drafts: 2, modelMs: 45_000,
 export async function run(text, { model = null, live = false, fetchFn, onEvent, limits = {} } = {}) {
   const lim = { ...LIMITS, ...limits };
   const board = new Board({ onEvent });
-  const clean = String(text ?? '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
+  const given = String(text ?? '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
+  const clean = pointDecimals(given);
   if (!clean.trim()) throw new Error('The report is empty.');
   if (clean.length > lim.chars) throw new Error(`The report is longer than ${lim.chars.toLocaleString('en')} characters. Paste one report at a time.`);
   board.write('intake', 'report', { text: clean });
   board.log('orchestrator', 'started', { characters: clean.length, model: model?.name ?? 'none', liveLookup: live });
 
+  if (clean !== given) board.log('intake', 'read decimal commas as points');
+
   const guarded = model && guard(model, lim, board);
-  await extract(board, { model: guarded });
+  const { missed } = await extract(board, { model: guarded });
 
   // Findings the verifier cannot find in the text are dropped before anyone uses them.
   const kept = [];
@@ -56,7 +59,7 @@ export async function run(text, { model = null, live = false, fetchFn, onEvent, 
   board.write('questioner', 'questionDrafts', questions);
   board.write('verifier', 'verdicts', verdicts);
 
-  publish(board, { explanations, questions });
+  publish(board, { explanations, questions, missed });
   board.log('orchestrator', 'finished', { checked: verdicts.length, refused: verdicts.filter((v) => !v.ok).length });
 
   return { findings, notes, published: board.read('published'), verdicts, trace: board.trace };
