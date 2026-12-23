@@ -4,13 +4,15 @@
 
 import { Board } from './board.js';
 import { position } from './numbers.js';
-import { extract, pointDecimals } from '../agents/extractor.js';
+import { extract, pointDecimals, tableCount } from '../agents/extractor.js';
 import { lookup } from '../agents/lookup.js';
 import { templateFor, draft } from '../agents/writer.js';
 import { plan, rewrite } from '../agents/questioner.js';
 import { checkOnePatient, checkFinding, checkNote, checkSentence, checkComplete, explainReasons, publish } from '../agents/verifier.js';
 
-export const LIMITS = { chars: 40_000, findings: 80, drafts: 2, modelMs: 45_000, modelFailures: 3 };
+// A report with more tables gets more room, up to a ceiling, so a long multi-page
+// document is not cut off at the point a one-page report would be.
+export const LIMITS = { chars: 40_000, findings: 80, findingsPerTable: 60, maxFindings: 400, drafts: 2, modelMs: 45_000, modelFailures: 3 };
 
 export async function run(text, { model = null, live = false, fetchFn, onEvent, limits = {} } = {}) {
   const lim = { ...LIMITS, ...limits };
@@ -25,6 +27,7 @@ export async function run(text, { model = null, live = false, fetchFn, onEvent, 
 
   if (clean !== given) board.log('intake', 'read decimal commas as points');
 
+  const cap = Math.min(lim.maxFindings, lim.findings + lim.findingsPerTable * Math.max(0, tableCount(clean) - 1));
   const guarded = model && guard(model, lim, board);
   const { missed } = await extract(board, { model: guarded });
 
@@ -39,9 +42,9 @@ export async function run(text, { model = null, live = false, fetchFn, onEvent, 
       leaveOut(f, v.reasons.join('; '));
     }
   }
-  for (const f of kept.slice(lim.findings)) leaveOut(f, 'the report is too long');
-  if (kept.length > lim.findings) board.log('orchestrator', 'too many findings, rest skipped', { kept: lim.findings, of: kept.length });
-  board.write('extractor', 'findings', kept.slice(0, lim.findings));
+  for (const f of kept.slice(cap)) leaveOut(f, 'the report is too long');
+  if (kept.length > cap) board.log('orchestrator', 'too many findings, rest skipped', { kept: cap, of: kept.length, tables: tableCount(clean) });
+  board.write('extractor', 'findings', kept.slice(0, cap));
   board.log('verifier', 'checked findings against the report', { passed: kept.length });
 
   await lookup(board, { live, fetchFn });
