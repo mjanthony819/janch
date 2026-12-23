@@ -45,6 +45,13 @@
     <ol class="agents" id="agents" aria-label="What each agent did"></ol>
 
     <h2 id="summary" tabindex="-1"></h2>
+    <div id="listen" class="listen" role="group" aria-label="Listen to this page">
+      <button type="button" id="listen-all">Listen to all of it</button>
+      <button type="button" id="listen-stop" hidden>Stop</button>
+      <label for="listen-rate">Speed</label>
+      <select id="listen-rate"><option value="0.75">Slow</option><option value="0.95" selected>Normal</option><option value="1.2">Fast</option></select>
+    </div>
+    <p id="listen-note" class="listen-note" role="status"></p>
     <div id="missed" class="missed" hidden>
       <h3 id="missed-h"></h3>
       <ul id="missed-list"></ul>
@@ -60,6 +67,7 @@
     <section class="questions" aria-labelledby="q-h">
       <h2 id="q-h">Questions to ask your doctor</h2>
       <ol id="questions"></ol>
+      <button type="button" id="listen-questions" class="hear">Listen to the questions</button>
       <button id="copy" aria-live="polite">Copy questions</button>
       <button id="print">Print this page</button>
     </section>

@@ -117,7 +117,7 @@ All 50 sentences are now permanent tests. The zeros are not blind, so the 3 in 2
 
 Time per report was 65 to 152 seconds on the processor with two reports running at once. In the browser on a GPU, [one run](eval/results/8-gpu-in-browser.txt) took 25 seconds after the download. In a browser without a GPU, [one run](eval/results/10-no-gpu-in-browser.txt) took 176 seconds. The smaller half-precision GPU file is not used because [it produced broken text](eval/results/9-gpu-half-precision-broken.txt).
 
-Other checks: [82 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Readback links to.
+Other checks: [84 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Readback links to.
 
 ```
 node eval/attack.mjs              # add blind.json for the second set
@@ -138,6 +138,12 @@ npm run check:links               # needs a connection
 - **Urine results get no blood-test notes,** so most of them have no explanation yet.
 - **English only.** Scanned PDFs have no text to read, and there is no character recognition.
 - **Written reports** (scans, X-rays) get word definitions only. It does not summarise what they conclude.
+
+## Reading aloud
+
+The page can be listened to: all of it, one result, or just the questions, at three speeds. It works from the keyboard, and Escape stops it. Only sentences the Verifier has passed are read, along with the report's own words, the headline and the "not a diagnosis" notice. Units and signs are spoken as words, so "<3.0 mg/L" becomes "less than 3.0 milligrams per litre".
+
+It uses the browser's built-in speech and **only voices installed on the device**. Some browsers also offer online voices, which send the text to a server, so those are never used. With no English voice installed, the page says so and hides the buttons.
 
 ## Privacy
 

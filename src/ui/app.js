@@ -2,6 +2,7 @@ import { run } from '../core/orchestrator.js';
 import { position } from '../core/numbers.js';
 import { checkSentence, explainReasons } from '../agents/verifier.js';
 import { resultText } from '../agents/writer.js';
+import { canListen, listening, watch, play, pause, resume, stop, setRate } from './listen.js';
 import { SAMPLES } from '../../samples/index.js';
 
 const $ = (id) => document.getElementById(id);
@@ -19,6 +20,7 @@ let version = 0; // goes up whenever the report text changes
 function changed() {
   version += 1;
   last = null;
+  stop();
   $('output').hidden = true;
 }
 $('report').oninput = () => { changed(); say(''); };
@@ -47,6 +49,7 @@ $('go').onclick = async () => {
   const text = $('report').value;
   if (!text.trim()) return say('Paste a report or pick a made-up one first.', true);
   button.disabled = true;
+  stop();
   $('output').hidden = true;
   const started = version;
   try {
@@ -130,8 +133,9 @@ function show({ findings, notes, published, verdicts, trace }, model) {
   $('c-verdict').textContent = '';
 
   $('trace').textContent = trace.map(({ ms, agent, action, ...rest }) => `${String(ms).padStart(6)} ms  ${agent.padEnd(12)} ${action}${Object.keys(rest).length ? `  ${JSON.stringify(rest)}` : ''}`).join('\n');
+  showListening();
   $('summary').focus({ preventScroll: true });
-  $('output').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  $('output').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
 }
 
 const sentenceCase = (s) => s[0].toUpperCase() + s.slice(1);
@@ -147,7 +151,7 @@ function headline({ results, outside, unknown, sentences }) {
 
 function card(f, c, notes) {
   const on = () => light(f.id);
-  const box = el('article', { className: 'card', tabIndex: 0, onmouseenter: on, onfocus: on });
+  const box = el('article', { className: 'card', onmouseenter: on });
   box.dataset.f = f.id;
   box.setAttribute('aria-label', f.kind === 'result' ? `${f.name}, ${resultText(f)}` : f.quote);
   if (f.kind === 'sentence') box.append(el('blockquote', { textContent: f.quote }));
@@ -158,7 +162,11 @@ function card(f, c, notes) {
   }
   if (f.kind === 'result') box.append(scale(f) ?? '');
   const link = notes.find((n) => n.url);
+  box.addEventListener('focusin', on);
+  const hear = el('button', { type: 'button', className: 'hear', textContent: 'Listen', onclick: () => (listening().source === f.id ? stop() : play(f.id, cardParts(f, c))) });
+  hear.dataset.hear = f.id;
   box.append(el('footer', {},
+    hear,
     el('span', { textContent: `Line ${f.line} of your report` }),
     link ? el('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'About this test on MedlinePlus', ariaLabel: `About this test on MedlinePlus: ${f.name}` }) : null,
     c.writtenBy === 'model' ? el('span', { textContent: 'Written by the local model, checked' }) : null));
@@ -208,6 +216,59 @@ function light(id) {
   const mark = $('paper').querySelector('mark.on');
   if (mark) $('paper').scrollTop = mark.offsetTop - $('paper').offsetTop - $('paper').clientHeight / 2;
 }
+
+// --- Reading aloud. Only published sentences are read, never drafts. ---
+
+const cardParts = (f, c) => [
+  { id: f.id, text: f.kind === 'result' ? `${f.name}, ${resultText(f)}.` : `Your report says: ${f.quote}` },
+  ...c.claims.map((x) => ({ id: f.id, text: x.text })),
+];
+const questionParts = () => [{ text: 'Questions to ask your doctor.' }, ...last.published.questions.map((q) => ({ text: q.text }))];
+
+function everything() {
+  const { cards, missed } = last.published;
+  const byId = Object.fromEntries(last.findings.map((f) => [f.id, f]));
+  return [
+    { text: document.querySelector('.notice').textContent },
+    { text: `${$('summary').textContent.replace(/\.$/, '')}.` },
+    ...(missed.length ? [{ text: $('missed-h').textContent }] : []),
+    ...cards.flatMap((c) => cardParts(byId[c.findingId], c)),
+    ...questionParts(),
+  ];
+}
+
+function showListening(error) {
+  const can = canListen();
+  const { state, source, id } = listening();
+  for (const n of document.querySelectorAll('#listen, .hear')) n.hidden = !can;
+  $('listen-note').textContent = error ?? (can ? '' : 'To listen to this page, install an English voice in this device’s speech settings. Online voices are not used, because they would send your report to another company.');
+  $('listen-all').textContent = source !== 'all' ? 'Listen to all of it' : state === 'paused' ? 'Continue' : 'Pause';
+  $('listen-stop').hidden = state === 'idle';
+  $('listen-questions').textContent = source === 'questions' ? 'Stop' : 'Listen to the questions';
+  for (const b of document.querySelectorAll('[data-hear]')) {
+    const name = b.closest('.card').getAttribute('aria-label');
+    b.textContent = source === b.dataset.hear ? 'Stop' : 'Listen';
+    b.setAttribute('aria-label', `${b.textContent}: ${name}`);
+  }
+  if (id) {
+    light(id);
+    if (source === 'all') document.querySelector(`.card[data-f="${id}"]`)?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+  }
+}
+
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+watch(showListening);
+$('listen-all').onclick = () => {
+  const { state, source } = listening();
+  if (source !== 'all') play('all', everything());
+  else if (state === 'paused') resume();
+  else pause();
+};
+$('listen-stop').onclick = () => { stop(); $('listen-all').focus(); };
+$('listen-questions').onclick = () => (listening().source === 'questions' ? stop() : play('questions', questionParts()));
+$('listen-rate').onchange = (e) => setRate(Number(e.target.value));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') stop(); });
+addEventListener('pagehide', stop);
 
 $('c-go').onclick = () => {
   const f = last?.findings.find((x) => x.id === $('c-finding').value);

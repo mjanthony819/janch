@@ -53,6 +53,11 @@ button.primary:disabled { background: #56607a; border-color: #56607a; cursor: wa
 .agents li:first-child { border-left: 0; }
 .agents b { display: block; color: var(--ink); font-size: 1rem; }
 
+.listen { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1.25rem; }
+.listen label { margin-left: .5rem; }
+.listen select { width: auto; min-height: 2.75rem; }
+.listen-note { margin: 0 0 1rem; color: var(--soft); max-width: 44rem; }
+.listen-note:empty { display: none; }
 .missed { border: 2px solid var(--refuse); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; background: var(--sheet); }
 .missed ul { margin: 0; padding-left: 1.2rem; font: .85rem/1.7 var(--mono); }
 .spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
@@ -68,7 +73,7 @@ aside { position: sticky; top: 4.5rem; }
 .card p { margin: .3rem 0; }
 .card blockquote { margin: 0 0 .5rem; font: .92rem/1.5 var(--mono); }
 .card .urgent { border: 2px solid var(--refuse); border-radius: 6px; padding: .5rem .75rem; font-weight: 600; }
-.card footer { max-width: none; margin: .5rem 0 0; padding: 0; font-size: .9rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: .1rem 1rem; }
+.card footer { align-items: center; max-width: none; margin: .5rem 0 0; padding: 0; font-size: .9rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: .1rem 1rem; }
 a { color: var(--pen); }
 .scale { position: relative; height: 2.6rem; margin: .7rem 0 .2rem; }
 .scale i { position: absolute; top: .35rem; height: .6rem; }
@@ -111,7 +116,7 @@ body > footer { padding-top: 3rem; padding-bottom: 3rem; color: var(--soft); fon
 }
 @media print {
   .notice { position: static; background: none; color: #000; border: 1px solid #000; }
-  .intake, .agents, aside, .refused, .challenge, details, button, body > footer { display: none; }
+  .intake, .agents, .listen, .listen-note, aside, .refused, .challenge, details, button, body > footer { display: none; }
   .spread { display: block; }
   .card { break-inside: avoid; }
 }

@@ -22,7 +22,7 @@ You paste a report or open a PDF. Five agents work on it:
 4. The **Writer** explains each result in plain words.
 5. The **Questioner** turns the results into questions for the doctor.
 
-The page shows the explanation beside the report, lists rows it could not read, and shows what the Verifier refused. You can also type your own sentence and see if it gets past the Verifier.
+The page shows the explanation beside the report, lists rows it could not read, and shows what the Verifier refused. You can also type your own sentence and see if it gets past the Verifier. The page can be read aloud, using only voices installed on the device so the report is not sent anywhere.
 
 **It is not a diagnosis,** and the page says so at the top at all times. The Verifier refuses sentences that state or hint at a diagnosis, a cause, a treatment or a verdict.
 
