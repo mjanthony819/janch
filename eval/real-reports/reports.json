@@ -1,0 +1,182 @@
+[
+ {
+  "id": "accessmedlab",
+  "lab": "Access Medical Laboratories",
+  "source": "https://amlcdn.accessmedlab.com/prod/client/assets/pdf/5954_Sample_Report.pdf",
+  "file": "accessmedlab.pdf"
+ },
+ {
+  "id": "apollo-cbc",
+  "lab": "Apollo Health & Lifestyle (NRL Hyderabad)",
+  "source": "https://www.apolloclinic.com/assets/sample-report/COMPLETE%20BLOOD%20COUNT%20(CBC).pdf",
+  "file": "apollo-cbc.pdf"
+ },
+ {
+  "id": "apollo-electrolytes",
+  "lab": "Apollo Health & Lifestyle (NRL Hyderabad)",
+  "source": "https://www.apolloclinic.com/assets/sample-report/ELECTROLYTES%20-%20SERUM.pdf",
+  "file": "apollo-electrolytes.pdf"
+ },
+ {
+  "id": "apollo-glucose-f",
+  "lab": "Apollo Health & Lifestyle (NRL Hyderabad)",
+  "source": "https://www.apolloclinic.com/assets/sample-report/GLUCOSE,%20FASTING.pdf",
+  "file": "apollo-glucose-f.pdf"
+ },
+ {
+  "id": "apollo-hba1c",
+  "lab": "Apollo Health & Lifestyle (NRL Hyderabad)",
+  "source": "https://www.apolloclinic.com/assets/sample-report/HBA1C%20(GLYCATED%20HEMOGLOBIN).pdf",
+  "file": "apollo-hba1c.pdf"
+ },
+ {
+  "id": "apollo-lipid",
+  "lab": "Apollo Health & Lifestyle (NRL Hyderabad)",
+  "source": "https://www.apolloclinic.com/assets/sample-report/LIPID%20PROFILE.pdf",
+  "file": "apollo-lipid.pdf"
+ },
+ {
+  "id": "apollo-thyroid-total",
+  "lab": "Apollo Health & Lifestyle (NRL Hyderabad)",
+  "source": "https://www.apolloclinic.com/assets/sample-report/THYROID%20PROFILE%20TOTAL%20(T3,%20T4,%20TSH).pdf",
+  "file": "apollo-thyroid-total.pdf"
+ },
+ {
+  "id": "apollo-tsh",
+  "lab": "Apollo Health & Lifestyle (NRL Hyderabad)",
+  "source": "https://www.apolloclinic.com/assets/sample-report/THYROID%20STIMULATING%20HORMONE%20(TSH).pdf",
+  "file": "apollo-tsh.pdf"
+ },
+ {
+  "id": "apollo-urine",
+  "lab": "Apollo Health & Lifestyle (NRL Hyderabad)",
+  "source": "https://www.apolloclinic.com/assets/sample-report/COMPLETE%20URINE%20EXAMINATION%20(CUE).pdf",
+  "file": "apollo-urine.pdf"
+ },
+ {
+  "id": "ccpmd-healthy-male",
+  "lab": "Cleveland Clinic (CCPMD) sample report",
+  "source": "https://www.ccpmd.com/uploads/1/3/0/0/130027131/apparently_healthy_male_-_chl_coe_sample_report__1_.pdf",
+  "file": "ccpmd-healthy-male.pdf"
+ },
+ {
+  "id": "hod-care",
+  "lab": "HOD Care",
+  "source": "https://images.hod.care/web/sample-report/PK0002.pdf",
+  "file": "hod-care.pdf"
+ },
+ {
+  "id": "labcorp-096206",
+  "lab": "LabCorp",
+  "source": "https://files.labcorp.com/testmenu-d8/sample_reports/096206.pdf",
+  "file": "labcorp-096206.pdf"
+ },
+ {
+  "id": "labcorp-164897",
+  "lab": "LabCorp",
+  "source": "https://files.labcorp.com/testmenu-d8/sample_reports/164897.pdf",
+  "file": "labcorp-164897.pdf"
+ },
+ {
+  "id": "labsmartlis",
+  "lab": "LabSmart LIS sample",
+  "source": "https://www.labsmartlis.com/assets/pdfs/sample_report_1_without_letterhead.pdf",
+  "file": "labsmartlis.pdf"
+ },
+ {
+  "id": "lpl-G125",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/G125.pdf",
+  "file": "lpl-G125.pdf"
+ },
+ {
+  "id": "lpl-H102",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/H102.pdf",
+  "file": "lpl-H102.pdf"
+ },
+ {
+  "id": "lpl-H206",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/H206.pdf",
+  "file": "lpl-H206.pdf"
+ },
+ {
+  "id": "lpl-H254",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/H254.pdf",
+  "file": "lpl-H254.pdf"
+ },
+ {
+  "id": "lpl-N031",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/N031.pdf",
+  "file": "lpl-N031.pdf"
+ },
+ {
+  "id": "lpl-N041",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/N041.pdf",
+  "file": "lpl-N041.pdf"
+ },
+ {
+  "id": "lpl-N133",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/N133.pdf",
+  "file": "lpl-N133.pdf"
+ },
+ {
+  "id": "lpl-S045",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/S045.pdf",
+  "file": "lpl-S045.pdf"
+ },
+ {
+  "id": "lpl-WM17S",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/WM17S.pdf",
+  "file": "lpl-WM17S.pdf"
+ },
+ {
+  "id": "lpl-Z005",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/Z005.pdf",
+  "file": "lpl-Z005.pdf"
+ },
+ {
+  "id": "lpl-Z007",
+  "lab": "Dr Lal PathLabs",
+  "source": "https://cdn1.lalpathlabs.com/live/reports/Z007.pdf",
+  "file": "lpl-Z007.pdf"
+ },
+ {
+  "id": "quest-accesa-bariatric",
+  "lab": "Quest Diagnostics (via Accesa Labs)",
+  "source": "https://www.accesalabs.com/downloads/quest-lab-test-sample-report/Bariatric-Surgery-Post-Op-Lab-Panel-Results.pdf",
+  "file": "quest-accesa-bariatric.pdf"
+ },
+ {
+  "id": "quest-drpws",
+  "lab": "Quest Diagnostics",
+  "source": "https://www.questdiagnostics.com/content/dam/corporate/unrestricted/documents/other/drpws_sample_report/DRPwS_sample_report.pdf",
+  "file": "quest-drpws.pdf"
+ },
+ {
+  "id": "testing-com-cbc",
+  "lab": "testing.com annotated sample report",
+  "source": "https://www.testing.com/wp-content/uploads/2021/07/CBC-sample-report-with-notes_0.pdf",
+  "file": "testing-com-cbc.pdf"
+ },
+ {
+  "id": "thyrocare-kft",
+  "lab": "Thyrocare",
+  "source": "https://healthcareoffers.in/wp-content/uploads/2026/05/Sample-Reprt-of-KFT-Profile.pdf",
+  "file": "thyrocare-kft.pdf"
+ },
+ {
+  "id": "thyrocare-thyroid",
+  "lab": "Thyrocare",
+  "source": "https://healthcareoffers.in/wp-content/uploads/2026/05/Sample-Report-of-Thyroid-Tests.pdf",
+  "file": "thyrocare-thyroid.pdf"
+ }
+]

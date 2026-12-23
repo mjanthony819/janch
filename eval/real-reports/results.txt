@@ -1,0 +1,364 @@
+REAL SPECIMEN REPORTS, read with the same PDF reader and agents as the page
+  reports                          30
+  result rows the reports print    465
+  rows Janch read                  389/465 (83.7%)
+  rows Janch missed                76
+  rows with a field read wrong     73  (value 41, unit 28, range 20)
+  on the wrong side of the range   28 of 327 rows where both print a range
+  rows shown that are not results  86
+
+  accessmedlab              43/44  miss  1 side  0 field  0 extra  8 
+  apollo-cbc                21/21  miss  0 side  1 field  1 extra  0 
+  apollo-electrolytes        3/3   miss  0 side  0 field  0 extra  0 
+  apollo-glucose-f           1/1   miss  0 side  0 field  0 extra  2 
+  apollo-hba1c               2/2   miss  0 side  0 field  0 extra  8 
+  apollo-lipid               8/8   miss  0 side  0 field  0 extra  8 
+  apollo-thyroid-total       3/3   miss  0 side  0 field  0 extra  0 
+  apollo-tsh                 1/1   miss  0 side  0 field  0 extra  0 
+  apollo-urine              14/17  miss  3 side  0 field  7 extra  0 
+  ccpmd-healthy-male        35/36  miss  1 side  0 field 12 extra 26 
+  hod-care                  57/59  miss  2 side  0 field  3 extra  5 
+  labcorp-096206             2/2   miss  0 side  0 field  2 extra  0 
+  labcorp-164897             0/2   miss  2 side  0 field  0 extra  0 
+  labsmartlis               52/59  miss  7 side  0 field  6 extra  4 
+  lpl-G125                   0/1   miss  1 side  0 field  0 extra  0 
+  lpl-H102                   1/1   miss  0 side  0 field  0 extra  0 
+  lpl-H206                   0/2   miss  2 side  0 field  0 extra  0 
+  lpl-H254                   5/7   miss  2 side  0 field  1 extra  0 
+  lpl-N031                   0/1   miss  1 side  0 field  0 extra  0 
+  lpl-N041                   2/3   miss  1 side  0 field  0 extra  0 
+  lpl-N133                   1/1   miss  0 side  0 field  0 extra  0 
+  lpl-S045                   1/1   miss  0 side  0 field  0 extra  1 
+  lpl-WM17S                 32/56  miss 24 side  0 field  4 extra  7 
+  lpl-Z005                  11/11  miss  0 side  0 field  0 extra  0 
+  lpl-Z007                  14/15  miss  1 side  0 field  0 extra  1 
+  quest-accesa-bariatric    42/69  miss 27 side 27 field 52 extra 14 
+  quest-drpws                8/8   miss  0 side  0 field  0 extra  2 
+  testing-com-cbc           19/20  miss  1 side  0 field  0 extra  0 
+  thyrocare-kft              8/8   miss  0 side  0 field  1 extra  0 
+  thyrocare-thyroid          3/3   miss  0 side  0 field  0 extra  0 
+
+== accessmedlab (Access Medical Laboratories)
+  MISSED BUN/CREAT RATIO = N/A
+  EXTRA  5151 CORPORATE WAY JUPITER, FL 33458-3101 = 866 [720-8386]
+  EXTRA  Phys SARA, ALAN = 561 [745-1233]
+  EXTRA  5151 CORPORATE WAY JUPITER, FL 33458-3101 = 866 [720-8386]
+  EXTRA  Phys SARA, ALAN = 561 [745-1233]
+  EXTRA  Stage = 2 [60 to 89]
+  EXTRA  Stage = 3 [30 to 59]
+  EXTRA  Stage = 4 [15 to 29]
+  EXTRA  Stage = 5 [< 15]
+
+== apollo-cbc (Apollo Health & Lifestyle (NRL Hyderabad))
+  SIDE   BASOPHILS: Janch normal (00 vs <1), report low (00 vs <1-2)
+  FIELD  range: read "<1" printed "<1-2" (BASOPHILS)
+
+== apollo-glucose-f (Apollo Health & Lifestyle (NRL Hyderabad))
+  EXTRA  or = 200 []
+  EXTRA  Very high glucose levels = >450 []
+
+== apollo-hba1c (Apollo Health & Lifestyle (NRL Hyderabad))
+  EXTRA  Non-Diabetic = <5.7 [<38.8]
+  EXTRA  Prediabetes 5.7 – = 6.4 [38.8 – 46.5]
+  EXTRA  Diabetes = ≥6.5 [≥47.5]
+  EXTRA  Excellent control 6 – = 7 [42.1 – 53.0]
+  EXTRA  Fair to good control 7 – = 8 [53.0 – 63.9]
+  EXTRA  Unsatisfactory control 8 – = 10 [63.9 – 85.8]
+  EXTRA  Poor control = >10 [>85.8]
+  EXTRA  Falsely low HbA1c (below = 4 []
+
+== apollo-lipid (Apollo Health & Lifestyle (NRL Hyderabad))
+  EXTRA  Total Cholesterol = <200 [< 200]
+  EXTRA  Triglycerides = <150 [< 150]
+  EXTRA  LDL = <100 [100 – 129]
+  EXTRA  Risk = <70 [< 50]
+  EXTRA  HDL = ≥60 [≥ 60]
+  EXTRA  Non-HDL Cholesterol = <130 [130 – 159]
+  EXTRA  Risk = <100 [< 80]
+  EXTRA  Category A- CAD with = >1 [>1]
+
+== apollo-urine (Apollo Health & Lifestyle (NRL Hyderabad))
+  MISSED UROBILINOGEN = Normal
+  MISSED Pus Cells = 3-4
+  MISSED EPITHELIAL CELLS = 1-2
+  FIELD  value: read "POSITIVE" printed "POSITIVE (TRACE)" (URINE PROTEIN)
+  FIELD  range: read "TRACE" printed "NEGATIVE" (URINE PROTEIN)
+  FIELD  value: read "POSITIVE" printed "POSITIVE (++)" (GLUCOSE)
+  FIELD  range: read "null" printed "NEGATIVE" (GLUCOSE)
+  FIELD  unit: read "null" printed "/hpf" (RBC)
+  FIELD  range: read "null" printed "0-2" (RBC)
+  FIELD  range: read "null" printed "0-2 Hyaline Cast" (CASTS)
+
+== ccpmd-healthy-male (Cleveland Clinic (CCPMD) sample report)
+  MISSED ApoE Genotype = 3/4
+  FIELD  unit: read "null" printed "nmol/min/mL" (Lp-PLA2 Activity)
+  FIELD  unit: read "null" printed "ng/mg" (F2-Isoprostane/Creatinine)
+  FIELD  unit: read "null" printed "nm" (LDL Size)
+  FIELD  unit: read "null" printed "nm" (HDL Size)
+  FIELD  unit: read "null" printed "nm" (VLDL Size)
+  FIELD  unit: read "%" printed "% by wt" (Omega-3 total)
+  FIELD  unit: read "%" printed "% by wt" (EPA)
+  FIELD  unit: read "%" printed "% by wt" (DPA)
+  FIELD  unit: read "%" printed "% by wt" (DHA)
+  FIELD  unit: read "%" printed "% by wt" (Omega-6 total)
+  FIELD  unit: read "%" printed "% by wt" (Arachidonic Acid)
+  FIELD  unit: read "%" printed "% by wt" (Linoleic Acid)
+  EXTRA  Optimal = Moderate []
+  EXTRA  Creatinine, Urine, Random = 157.4 [20.0-300.0]
+  EXTRA  Optimal = Moderate []
+  EXTRA  Whole Blood EPA+DPA = 4.3 [≥5.5]
+  EXTRA  Optimal = Moderate []
+  EXTRA  angiography = 1 [<470]
+  EXTRA  Relative Risk Optimal = <=123 [>123]
+  EXTRA  7.5 mg/g cr for women = 1 [>30]
+  EXTRA  reference range study using = 180 [<100]
+  EXTRA  and = >123 []
+  EXTRA  Desirable range = <100 [<70]
+  EXTRA  For patients with diabetes plus = 1 [<100]
+  EXTRA  Relative risk Optimal = <935 [935-1816]
+  EXTRA  Relative risk Optimal = <467 [467-820]
+  EXTRA  Relative risk Optimal = >20.5 [<20.6]
+  EXTRA  Relative risk Optimal = >32.8 [29.2-32.8]
+  EXTRA  Relative risk Optimal = >7.2 [5.3-7.2]
+  EXTRA  Relative risk Optimal = >9.0 [8.7-9.0]
+  EXTRA  Relative risk Optimal = <3.7 [3.7-6.1]
+  EXTRA  Relative risk Optimal = <47.1 [47.1-49.0]
+  EXTRA  A cut-off of = <6.2 [6.2-9.9]
+  EXTRA  Population reference range 0.36 to = 1.59 [> 2.0]
+  EXTRA  literature supporting any hs-TnT = >=6 [66-73]
+  EXTRA  platform exceed = 99.9 []
+  EXTRA  years = <1.0 [1.0-3.0]
+  EXTRA  exceed = 99.9 []
+
+== hod-care (HOD Care)
+  MISSED Mean Platelet Volume (MPV) = 14.8
+  MISSED Mentzer Index = 28.14
+  FIELD  unit: read "null" printed "gm/dL" (Hemoglobin)
+  FIELD  range: read "150 - 410" printed "150 - 410 x 10³/μL" (Platelet Count)
+  FIELD  unit: read "null" printed "gm/dL" (Globulin)
+  EXTRA  Total Cholesterol = <200 [200-239]
+  EXTRA  LDL Cholesterol = <100 [100-129]
+  EXTRA  Non HDL Cholesterol = <130 [130 - 159]
+  EXTRA  above = 220 []
+  EXTRA  eGFR (ml/min/1.73 m2) GFR Category Significance = >90 []
+
+== labcorp-096206 (LabCorp)
+  FIELD  range: read "Non Reactive" printed "" (Varicella Zoster IgG)
+  FIELD  range: read "Non Reactive" printed "" (Varicella Zoster IgG)
+
+== labcorp-164897 (LabCorp)
+  MISSED HSV 1 IgG, Type Spec = Non Reactive
+  MISSED HSV 1 IgG, Type Spec = Reactive
+
+== labsmartlis (LabSmart LIS sample)
+  MISSED Urea / Creatinine Ratio = 40.00
+  MISSED BUN / Creatinine Ratio = 18.68
+  MISSED TG / HDL = 3.39
+  MISSED Non-HDL cholesterol = 74.00
+  MISSED Sluggish Progressive = 30
+  MISSED Serum Triiodothyronine, T3 = 2.10
+  MISSED Serum thyroxine, T4 = 59
+  FIELD  unit: read "null" printed "cumm" (Total Leukocyte Count)
+  FIELD  unit: read "null" printed "U/I" (SGPT (ALT))
+  FIELD  unit: read "null" printed "U/I" (SGOT (AST))
+  FIELD  unit: read "null" printed "U/I" (Serum Alkaline Phosphatase)
+  FIELD  unit: read "null" printed "ml" (Quantity)
+  FIELD  unit: read "%" printed "min" (Liquefaction Time)
+  EXTRA  Desirable = <200 [<40]
+  EXTRA  200-239 High = >60 [100-129]
+  EXTRA  High = >240 [130-159]
+  EXTRA  Semen Fructose = POSITIVE []
+
+== lpl-G125 (Dr Lal PathLabs)
+  MISSED Patient Value (beta glucocerebrosidase) = 23.00
+
+== lpl-H206 (Dr Lal PathLabs)
+  MISSED ABO Group = A
+  MISSED Rh Factor = Positive
+
+== lpl-H254 (Dr Lal PathLabs)
+  MISSED CD4+ CD25+ foxp3 + CD45RA+ (Nn Tregs) = 33.00
+  MISSED Absolute CD4+CD25+foxp3+CD45RA+(NnTregs) = 22.00
+  FIELD  range: read "2.3 - 54" printed "20 - 126" (Absolute CD4+ CD25+ foxp3 (T regulatory cells))
+
+== lpl-N031 (Dr Lal PathLabs)
+  MISSED Cytomegalovirus (CMV) DNA = Target Not Detected
+
+== lpl-N041 (Dr Lal PathLabs)
+  MISSED Genotype = Genotype B
+
+== lpl-S045 (Dr Lal PathLabs)
+  EXTRA  Biliary Cirrhosis = 20 []
+
+== lpl-WM17S (Dr Lal PathLabs)
+  MISSED BUN/Creatinine Ratio = 19
+  MISSED T3, Total = 1.00
+  MISSED T4, Total = 7.00
+  MISSED Estimated average glucose (eAG) = 240
+  MISSED Hemoglobin = 15.00
+  MISSED Packed Cell Volume (PCV) = 45.00
+  MISSED RBC Count = 5.00
+  MISSED MCV = 100.00
+  MISSED MCH = 30.00
+  MISSED MCHC = 33.00
+  MISSED Red Cell Distribution Width (RDW) = 12.00
+  MISSED Total Leukocyte Count (TLC) = 5.00
+  MISSED Segmented Neutrophils = 50.00
+  MISSED Lymphocytes = 40.00
+  MISSED Monocytes = 5.00
+  MISSED Eosinophils = 4.00
+  MISSED Basophils = 1.00
+  MISSED Neutrophils = 2.50
+  MISSED Lymphocytes = 2.00
+  MISSED Monocytes = 0.25
+  MISSED Eosinophils = 0.20
+  MISSED Basophils = 0.05
+  MISSED Platelet Count = 151
+  MISSED Mean Platelet Volume = 6.5
+  FIELD  unit: read "null" printed "gm/dL" (Globulin(Calculated))
+  FIELD  value: read "25" printed "150.00" (Vitamin D, 25 Hydroxy)
+  FIELD  unit: read "null" printed "nmol/L" (Vitamin D, 25 Hydroxy)
+  FIELD  range: read "null" printed "75.00 - 250.00" (Vitamin D, 25 Hydroxy)
+  EXTRA  Extreme = <50 [<80]
+  EXTRA  Risk Group (Optional goal = ≤30 [≤60]
+  EXTRA  Risk Group = ≤30 [≤60]
+  EXTRA  Very = <50 [<80]
+  EXTRA  High = <70 [<100]
+  EXTRA  Moderate = <100 [<130]
+  EXTRA  Low = <100 [<130]
+
+== lpl-Z007 (Dr Lal PathLabs)
+  MISSED BUN/Creatinine Ratio = 6
+  EXTRA  Estimated GFR (eGFR) calculated using the = 2021 []
+
+== quest-accesa-bariatric (Quest Diagnostics (via Accesa Labs))
+  MISSED CHOL/HDLC RATIO = 2.6
+  MISSED CALCIUM = 9.1
+  MISSED MAGNESIUM = 2.2
+  MISSED CREATININE = 0.81
+  MISSED BUN/CREATININE RATIO = N/A
+  MISSED POTASSIUM = 4.1
+  MISSED CALCIUM = 9.1
+  MISSED PROTEIN, TOTAL = 7.0
+  MISSED ALBUMIN = 4.0
+  MISSED GLOBULIN = 3.0
+  MISSED ALBUMIN/GLOBULIN RATIO = 1.3
+  MISSED WHITE BLOOD CELL COUNT = 4.4
+  MISSED RED BLOOD CELL COUNT = 3.90
+  MISSED HEMATOCRIT = 32.8
+  MISSED MCV = 84.1
+  MISSED MCH = 26.7
+  MISSED MCHC = 31.7
+  MISSED RDW = 14.6
+  MISSED MPV = 10.5
+  MISSED NEUTROPHILS = 53.7
+  MISSED LYMPHOCYTES = 36.0
+  MISSED MONOCYTES = 7.5
+  MISSED EOSINOPHILS = 2.1
+  MISSED BASOPHILS = 0.7
+  MISSED T4 (THYROXINE), TOTAL = 6.8
+  MISSED TSH = 1.45
+  MISSED VITAMIN D, 25-OH, D3 = 29
+  SIDE   CHOLESTEROL, TOTAL: Janch high (138138 vs <200), report normal (138 vs <200)
+  SIDE   TRIGLYCERIDES: Janch high (7878 vs <150), report normal (78 vs <150)
+  SIDE   NON HDL CHOLESTEROL: Janch high (8585 vs <130), report normal (85 vs <130)
+  SIDE   PARATHYROID HORMONE, INTACT: Janch high (3939 vs 14-64), report normal (39 vs 14-64)
+  SIDE   IRON, TOTAL: Janch high (4141 vs 40-190), report normal (41 vs 40-190)
+  SIDE   IRON BINDING CAPACITY: Janch high (419419 vs 250-450), report normal (419 vs 250-450)
+  SIDE   % SATURATION: Janch high (1010 vs 11-50), report low (10 vs 11-50)
+  SIDE   GLUCOSE: Janch high (8888 vs 65-99), report normal (88 vs 65-99)
+  SIDE   UREA NITROGEN (BUN): Janch high (1313 vs 7-25), report normal (13 vs 7-25)
+  SIDE   SODIUM: Janch high (137137 vs 135-146), report normal (137 vs 135-146)
+  SIDE   CHLORIDE: Janch high (103103 vs 98-110), report normal (103 vs 98-110)
+  SIDE   CARBON DIOXIDE: Janch high (2828 vs 20-31), report normal (28 vs 20-31)
+  SIDE   AST: Janch high (1919 vs 10-30), report normal (19 vs 10-30)
+  SIDE   ALT: Janch high (2424 vs 6-29), report normal (24 vs 6-29)
+  SIDE   VITAMIN K: Janch normal (<72 vs <72), report low (<72 vs 80-1160)
+  SIDE   PLATELET COUNT: Janch high (247247 vs 140-400), report normal (247 vs 140-400)
+  SIDE   ABSOLUTE NEUTROPHILS: Janch high (23632363 vs 1500-7800), report normal (2363 vs 1500-7800)
+  SIDE   ABSOLUTE LYMPHOCYTES: Janch high (15841584 vs 850-3900), report normal (1584 vs 850-3900)
+  SIDE   ABSOLUTE MONOCYTES: Janch high (330330 vs 200-950), report normal (330 vs 200-950)
+  SIDE   ABSOLUTE EOSINOPHILS: Janch high (9292 vs 15-500), report normal (92 vs 15-500)
+  SIDE   ABSOLUTE BASOPHILS: Janch high (3131 vs 0-200), report normal (31 vs 0-200)
+  SIDE   T3, TOTAL: Janch high (9090 vs 76-181), report normal (90 vs 76-181)
+  SIDE   VITAMIN B12: Janch high (290290 vs 200-1100), report normal (290 vs 200-1100)
+  SIDE   VITAMIN A (RETINOL): Janch high (4141 vs 38-98), report normal (41 vs 38-98)
+  SIDE   VITAMIN B1 (THIAMINE), BLOOD: Janch high (117117 vs 78-185), report normal (117 vs 78-185)
+  SIDE   VITAMIN D, 25-OH, TOTAL: Janch high (2929 vs 30-100), report low (29 vs 30-100)
+  SIDE   ZINC: Janch high (7676 vs 60-130), report normal (76 vs 60-130)
+  FIELD  value: read "138138" printed "138" (CHOLESTEROL, TOTAL)
+  FIELD  value: read "5353" printed "53" (HDL CHOLESTEROL)
+  FIELD  value: read "7878" printed "78" (TRIGLYCERIDES)
+  FIELD  value: read "6969" printed "69" (LDL-CHOLESTEROL)
+  FIELD  value: read "8585" printed "85" (NON HDL CHOLESTEROL)
+  FIELD  value: read "3939" printed "39" (PARATHYROID HORMONE, INTACT)
+  FIELD  value: read "01" printed "3.9" (PHOSPHATE (AS PHOSPHORUS))
+  FIELD  unit: read "null" printed "mg/dL" (PHOSPHATE (AS PHOSPHORUS))
+  FIELD  range: read "null" printed "2.5-4.5" (PHOSPHATE (AS PHOSPHORUS))
+  FIELD  value: read "4141" printed "41" (IRON, TOTAL)
+  FIELD  value: read "419419" printed "419" (IRON BINDING CAPACITY)
+  FIELD  value: read "1010" printed "10" (% SATURATION)
+  FIELD  value: read "8888" printed "88" (GLUCOSE)
+  FIELD  value: read "1313" printed "13" (UREA NITROGEN (BUN))
+  FIELD  value: read "9090" printed "90" (eGFR NON-AFR. AMERICAN)
+  FIELD  value: read "105105" printed "105" (eGFR AFRICAN AMERICAN)
+  FIELD  value: read "137137" printed "137" (SODIUM)
+  FIELD  value: read "103103" printed "103" (CHLORIDE)
+  FIELD  value: read "2828" printed "28" (CARBON DIOXIDE)
+  FIELD  value: read "01" printed "0.4" (BILIRUBIN, TOTAL)
+  FIELD  unit: read "null" printed "mg/dL" (BILIRUBIN, TOTAL)
+  FIELD  range: read "null" printed "0.2-1.2" (BILIRUBIN, TOTAL)
+  FIELD  value: read "128128" printed "128" (ALKALINE PHOSPHATASE)
+  FIELD  value: read "1919" printed "19" (AST)
+  FIELD  value: read "2424" printed "24" (ALT)
+  FIELD  range: read "<72" printed "80-1160" (VITAMIN K)
+  FIELD  value: read "<5.7" printed "10.4" (HEMOGLOBIN)
+  FIELD  unit: read "%" printed "g/dL" (HEMOGLOBIN)
+  FIELD  range: read "null" printed "11.7-15.5" (HEMOGLOBIN)
+  FIELD  value: read "247247" printed "247" (PLATELET COUNT)
+  FIELD  unit: read "null" printed "Thousand/uL" (PLATELET COUNT)
+  FIELD  value: read "23632363" printed "2363" (ABSOLUTE NEUTROPHILS)
+  FIELD  value: read "15841584" printed "1584" (ABSOLUTE LYMPHOCYTES)
+  FIELD  value: read "330330" printed "330" (ABSOLUTE MONOCYTES)
+  FIELD  value: read "9292" printed "92" (ABSOLUTE EOSINOPHILS)
+  FIELD  value: read "3131" printed "31" (ABSOLUTE BASOPHILS)
+  FIELD  range: read "null" printed "0" (ABSOLUTE NUCLEATED RBC)
+  FIELD  value: read "01" printed "16.3" (FOLATE, SERUM)
+  FIELD  unit: read "null" printed "ng/mL" (FOLATE, SERUM)
+  FIELD  value: read "9090" printed "90" (T3, TOTAL)
+  FIELD  value: read "290290" printed "290" (VITAMIN B12)
+  FIELD  value: read "<7.0" printed "5.4" (HEMOGLOBIN A1c)
+  FIELD  range: read "null" printed "<5.7" (HEMOGLOBIN A1c)
+  FIELD  value: read "4141" printed "41" (VITAMIN A (RETINOL))
+  FIELD  value: read "<5" printed "8.3" (ALPHA-TOCOPHEROL)
+  FIELD  range: read "null" printed "5.7-19.9" (ALPHA-TOCOPHEROL)
+  FIELD  value: read "<4.3" printed "1.0" (BETA-GAMMA-TOCOPHEROL)
+  FIELD  range: read "null" printed "< 4.3" (BETA-GAMMA-TOCOPHEROL)
+  FIELD  value: read "117117" printed "117" (VITAMIN B1 (THIAMINE), BLOOD)
+  FIELD  value: read "2929" printed "29" (VITAMIN D, 25-OH, TOTAL)
+  FIELD  range: read "<4" printed "" (VITAMIN D, 25-OH, D2)
+  FIELD  value: read "7676" printed "76" (ZINC)
+  EXTRA  Desirable range = <100 []
+  EXTRA  diabetes and = <70 []
+  EXTRA  LDL-C of = <70 []
+  EXTRA  ABSOLUTE MYELOCYTES DNRDNR = 0 []
+  EXTRA  ABSOLUTE PROMYELOCYTES DNRDNR = 0 []
+  EXTRA  ABSOLUTE BLASTS DNRDNR = 0 []
+  EXTRA  or = 20 [0.40-4.50]
+  EXTRA  5 and = 10 []
+  EXTRA  of patients with values above = 400 []
+  EXTRA  or = 6.5 []
+  EXTRA  Pediatric Term Infants (Cord Blood) 1.8 = 5.8 []
+  EXTRA  of Total 25-OHD, with levels = <20 []
+  EXTRA  deficiency, while levels between = 20 []
+  EXTRA  insufficiency. Optimal levels are > or = 30 []
+
+== quest-drpws (Quest Diagnostics)
+  EXTRA  or = 6.5 []
+  EXTRA  diabetes and = <70 []
+
+== testing-com-cbc (testing.com annotated sample report)
+  MISSED Monocyte (Mono) = 8
+
+== thyrocare-kft (Thyrocare)
+  FIELD  range: read "1-23" printed "9:1-23:1" (BUN / SR.CREATININE RATIO)
