@@ -5,20 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Readback: understand your medical report</title>
 <meta name="description" content="Five agents explain a medical report in plain words, check every sentence against it, and suggest questions for your doctor. Not a diagnosis.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co https://*.huggingface.co https://connect.medlineplus.gov; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co https://*.huggingface.co https://connect.medlineplus.gov; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<p class="notice" role="region" aria-label="Not a diagnosis"><strong>This is not a diagnosis.</strong> Readback explains the words and numbers on your report. Only your doctor can tell you what they mean for you. If you feel unwell, get medical help now.</p>
-
-<header>
-  <h1>Readback</h1>
-  <p>Paste a medical report. Get it back in plain words, with every sentence checked against what the report says.</p>
+<header class="bar">
+  <a class="mark" href="#top">Readback</a>
+  <p class="notice"><strong>This is not a diagnosis.</strong> <span>Only your doctor can tell you what your report means for you.</span></p>
 </header>
 
-<main>
-  <section class="intake" aria-labelledby="intake-h">
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-h">Your medical report, in plain words</h1>
+        <p class="lede">Paste a report. Every sentence you get back has been checked against what the report says.</p>
+        <a class="cta" href="#intake">Open your report</a>
+        <p class="urgent-help">If you feel unwell, get medical help now.</p>
+      </div>
+      <figure>
+        <figcaption>From a made-up report</figcaption>
+        <p class="line">Ferritin &nbsp;7 ng/mL &nbsp;15 - 150</p>
+        <p class="kept">Your ferritin is 7 ng/mL, below the printed range.<small>Passed. It is on the report.</small></p>
+        <p class="cut"><s>You probably need iron tablets.</s><small>Refused. The report does not say that.</small></p>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+  <section class="intake" id="intake" aria-labelledby="intake-h">
     <h2 id="intake-h">Your report</h2>
     <div class="samples" role="group" aria-labelledby="samples-h">
       <span id="samples-h">Try a made-up report:</span>
@@ -97,6 +115,7 @@
       <pre id="trace" tabindex="0" role="region" aria-label="Run log"></pre>
     </details>
   </section>
+  </div>
 </main>
 
 <footer>

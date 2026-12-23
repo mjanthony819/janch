@@ -229,7 +229,7 @@ function everything() {
   const { cards, missed } = last.published;
   const byId = Object.fromEntries(last.findings.map((f) => [f.id, f]));
   return [
-    { text: document.querySelector('.notice').textContent },
+    { text: `${document.querySelector('.notice').textContent} ${document.querySelector('.urgent-help').textContent}` },
     { text: `${$('summary').textContent.replace(/\.$/, '')}.` },
     ...(missed.length ? [{ text: $('missed-h').textContent }] : []),
     ...cards.flatMap((c) => cardParts(byId[c.findingId], c)),

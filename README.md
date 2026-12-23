@@ -157,6 +157,7 @@ All code, prompts, notes, samples and graphics here were written in December 202
 |---|---|---|
 | Optional model | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) by the Qwen team, Alibaba Cloud, in the [ONNX conversion](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) by onnx-community | Apache-2.0 |
 | Running the model | [Transformers.js](https://github.com/huggingface/transformers.js) 4.3.2 by Hugging Face, which uses [ONNX Runtime](https://github.com/microsoft/onnxruntime) by Microsoft | Apache-2.0, MIT |
+| Headline font | [Playfair Display](https://github.com/clauseggers/Playfair-Display) by The Playfair Display Project Authors, from the [Fontsource](https://fontsource.org) package 5.3.1, served from this site ([licence](fonts/OFL.txt)) | OFL-1.1 |
 | Reading PDFs | [PDF.js](https://github.com/mozilla/pdf.js) 6.5.438 by Mozilla | Apache-2.0 |
 | Reference pages and live lookup | [MedlinePlus](https://medlineplus.gov) and [MedlinePlus Connect](https://medlineplus.gov/medlineplus-connect/), U.S. National Library of Medicine. The notes were written for this project and compared with these pages. MedlinePlus does not endorse Readback. | Public service |
 | Test codes | [LOINC](https://loinc.org), © Regenstrief Institute, Inc. and the LOINC Committee, available at no cost under the [LOINC licence](https://loinc.org/license) | LOINC licence |

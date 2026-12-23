@@ -64,6 +64,7 @@ Review by clinicians and testing with patients, more tests and languages, and te
 
 - **Optional model:** Qwen2.5-0.5B-Instruct by the Qwen team, Alibaba Cloud (Apache-2.0), ONNX conversion by onnx-community
 - **Running the model:** Transformers.js 4.3.2 by Hugging Face (Apache-2.0), with ONNX Runtime by Microsoft (MIT)
+- **Headline font:** Playfair Display by The Playfair Display Project Authors, from the Fontsource package 5.3.1 (SIL Open Font License 1.1)
 - **Reading PDFs:** PDF.js 6.5.438 by Mozilla (Apache-2.0)
 - **Reference:** MedlinePlus and MedlinePlus Connect, U.S. National Library of Medicine, which does not endorse Readback
 - **Test codes:** LOINC, © Regenstrief Institute, Inc. and the LOINC Committee
