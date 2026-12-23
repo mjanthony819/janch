@@ -1,0 +1,31 @@
+VAN TONDER, MOKOENA & PARTNERS                       Pathologists / Patoloë
+Practice No. 0000000          Tel 010 555 0163
+Patient:  Ms N. DLAMINI-ROUX             Age/Sex: 34 Y / F
+Req No:   VM5520917                      Med Aid: PRIVATE
+Referring Dr: Dr J. ADENDORFF            Coll: 2026/12/10 11:20
+                                         Print: 2026/12/10 18:47
+================================================================================
+TEST                         RESULT        UNITS       REF RANGE
+================================================================================
+HAEMATOLOGY
+FULL BLOOD COUNT
+Haemoglobin                  13.4          g/dL        11.6 - 16.4
+Leucocytes                   13.60   H     x10^9/L     3.92 - 10.40
+Neutrophils Abs              10.20   H     x10^9/L     1.60 - 6.98
+Lymphocytes Abs              2.10          x10^9/L     1.40 - 4.20
+Platelets                    398           x10^9/L     186 - 454
+ESR (Westergren)             41      H     mm/hr       0 - 20
+
+CHEMISTRY
+S-C-Reactive Protein         38      H     mg/L        <10
+S-Urea                       4.9           mmol/L      2.1 - 7.1
+S-Uric Acid                  0.28          mmol/L      0.16 - 0.36
+S-Albumin                    36            g/L         35 - 52
+
+IMMUNOLOGY
+S-Rheumatoid Factor          <10           IU/mL       <14
+S-Anti Nuclear Antibody      Negative
+   Screening method: indirect immunofluorescence on HEp-2 cells.
+
+ICD10: Z00.0     Tariff codes: 3755, 3743, 3947, 4151
+Authorised by: Dr L. Mokoena (electronically)          ** END OF REPORT **

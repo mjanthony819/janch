@@ -1,0 +1,30 @@
+NORTHBRIDGE DIAGNOSTICS                                         FINAL REPORT
+Patient: MERCADO, ELLIOT J            Specimen: NB604418K
+DOB: 07/19/1968   Age: 58             Collected: 11/30/2026 07:52
+Sex: M   Fasting: Y                   Received:  11/30/2026 21:10
+Phone: 555.0142                       Reported:  12/01/2026 06:34
+Client #: 40071882                    Ordering: PARRISH, DANA MD
+
+Test Name                     In Range     Out Of Range   Reference Range         Lab
+
+LIPID PANEL, STANDARD
+  CHOLESTEROL, TOTAL                       228 H          <200 mg/dL              TP
+  HDL CHOLESTEROL             47                          > OR = 40 mg/dL         TP
+  TRIGLYCERIDES               132                         <150 mg/dL              TP
+  LDL-CHOLESTEROL                          156 H          <100 mg/dL (calc)       TP
+     Desirable range <100 mg/dL for primary prevention. LDL-C is
+     calculated using a validated equation; see lab directory.
+  CHOL/HDLC RATIO             4.9                         <5.0 (calc)             TP
+  NON HDL CHOLESTEROL                      181 H          <130 mg/dL (calc)       TP
+GLUCOSE                       91                          65-99 mg/dL             TP
+                 Fasting reference interval
+CREATININE                                 1.42 H         0.70-1.30 mg/dL         TP
+EGFR                                       58 L           > OR = 60 mL/min/1.73m2 TP
+HEMOGLOBIN A1c                5.5                         <5.7 % of total Hgb     TP
+TSH                           2.14                        0.40-4.50 mIU/L         TP
+VITAMIN D,25-OH,TOTAL,IA                   22 L           30-100 ng/mL            TP
+
+PERFORMING SITE:
+TP  NORTHBRIDGE DIAGNOSTICS-TAMARACK, 4100 QUARRY RD, TAMARACK, OH 45999
+    Laboratory Director: S. OKONJO, MD    CLIA: 00D0000000
+PAGE 1 OF 1

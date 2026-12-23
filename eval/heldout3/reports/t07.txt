@@ -1,0 +1,33 @@
+PRAIRIE CREST MEDICAL LABORATORIES                    Phone: 1-800-555-0177
+Patient: TREMBLAY-FOSS, Gordon        Health No: 0000 000 000
+Date of Birth: 1971-01-28  Sex: M     Requisition: 88-2047713
+Ordering Provider: Dr. Aisling Whitecloud
+Collected: 2026-12-03 07:30           Final Report: 2026-12-04 11:02
+
+Test                           Flag   Result         Reference Range    Units
+
+HEMATOLOGY
+Hemoglobin                            171            135 - 175          g/L
+Hematocrit                     H      0.51           0.40 - 0.50        L/L
+
+LIPIDS                                               (Fasting: 12 hours)
+Cholesterol                    H      5.62           <5.20              mmol/L
+Triglycerides                  H      1.83           <1.70              mmol/L
+HDL Cholesterol                       1.08           >=1.00             mmol/L
+LDL Cholesterol                H      3.71           <3.50              mmol/L
+Non HDL Cholesterol            H      4.54           <4.20              mmol/L
+   Targets depend on overall risk; see provincial guideline.
+
+GENERAL CHEMISTRY
+ALT                                   29             <50                U/L
+Testosterone Total             L      7.9            8.4 - 28.8         nmol/L
+Prostate Specific Ag                  2.70           <4.00              ug/L
+
+URINE CHEMISTRY
+Albumin/Creatinine Ratio              <0.3           <2.0               mg/mmol
+
+SEROLOGY
+Hepatitis C Antibody                  Non-Reactive
+
+This report contains confidential information intended for the ordering provider.
+View results online at the patient portal.                       Page 1 / 1

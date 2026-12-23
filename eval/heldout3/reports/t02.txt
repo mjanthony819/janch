@@ -1,0 +1,28 @@
+CoreLine Laboratories                                      Patient Report
+Specimen ID: 334-771-0928-0                 Acct #: 20915530
+Patient: Haldane, Priscilla
+DOB: 02/11/1987    Age(y/m/d): 039/09/24    Gender: F
+Date collected: 12/05/2026 1014 Local       Date reported: 12/07/2026 0506 ET
+Ordered Items
+CBC With Differential/Platelet; Iron; Ferritin; C-Reactive Protein, Quant; Occult Blood, Fecal, IA
+
+TESTS                        RESULT    FLAG    UNITS       REFERENCE INTERVAL   LAB
+CBC With Differential/Platelet
+  WBC                        6.8               x10E3/uL    3.4 - 10.8           01
+  RBC                        4.02              x10E6/uL    3.77 - 5.28          01
+  Hemoglobin                 10.9      Low     g/dL        11.1 - 15.9          01
+  Hematocrit                 34.1              %           34.0 - 46.6          01
+  MCV                        85                fL          79 - 97              01
+  MCH                        27.1              pg          26.6 - 33.0          01
+  MCHC                       32.0              g/dL        31.5 - 35.7          01
+  RDW                        15.8      High    %           11.7 - 15.4          01
+  Platelets                  412               x10E3/uL    150 - 450            01
+Iron                         31                ug/dL       27 - 159             01
+Ferritin                     9         Low     ng/mL       15 - 150             01
+C-Reactive Protein, Quant    <1                mg/L        0 - 10               01
+Occult Blood, Fecal, IA      Negative                      Negative             02
+
+01  BN   CoreLine Burlow      880 Tannery Way, Burlow, NC 27999    Dir: Amit Rosen, MD
+02  RD   CoreLine Redfern     12 Depot St, Redfern, NC 27998       Dir: Lucia Farr, PhD
+For inquiries, the physician may contact Branch: 555-0119
+FINAL REPORT                                                         Page 1 of 1

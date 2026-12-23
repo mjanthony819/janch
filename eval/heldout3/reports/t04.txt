@@ -1,0 +1,32 @@
+The Millrace Surgery
+8 Weir Lane, Ottercombe, OT4 2ZZ    Tel: 01632 960118
+
+Patient: Mrs Beryl ANSTRUTHER     DOB: 23-Aug-1961 (65y)    NHS No: 999 000 1234
+Usual GP: Dr K. Pemberley
+Printed: 11-Dec-2026 14:05 by reception
+
+Investigations
+------------------------------------------------------------------
+07-Dec-2026  Thyroid function test     (Dr K. Pemberley)
+  Serum TSH level                            6.82 mU/L   [0.27 - 4.2]    Above range
+  Serum free T4 level                        13.1 pmol/L [12.0 - 22.0]
+  Serum thyroid peroxidase antibody level    212 IU/mL   [<34]           Above range
+
+07-Dec-2026  Full blood count
+  Haemoglobin concentration                  128 g/L     [115 - 165]
+  Total white cell count                     5.9 10*9/L  [4.0 - 11.0]
+  Platelet count                             241 10*9/L  [150 - 400]
+
+07-Dec-2026  Haematinics
+  Serum vitamin B12 level                    168 ng/L    [197 - 771]     Below range
+  Serum folate level                         4.6 ug/L    [3.9 - 26.8]
+
+07-Dec-2026  Other
+  Haemoglobin A1c level - IFCC standardised  44 mmol/mol [20 - 41]       Above range
+  Serum C reactive protein level             <4 mg/L     [<5]
+  GFR calculated abbreviated MDRD            72 mL/min/1.73m*2
+     If Afro-Caribbean origin, no adjustment is now applied.
+
+Doctor's comment: Abnormal - make routine appointment
+------------------------------------------------------------------
+Page 1 of 1                                   CONFIDENTIAL: PERSONAL DATA

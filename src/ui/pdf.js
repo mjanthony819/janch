@@ -1,7 +1,12 @@
 // Reads the text layer of a PDF on this device. Scanned pages have no text layer.
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build';
 
-export async function pdfToText(file) {
+export function pdfToText(file) {
+  const late = new Promise((_, no) => { setTimeout(() => no(new Error('The PDF reader did not load. Check your connection, or paste the text instead.')), 45_000); });
+  return Promise.race([read(file), late]);
+}
+
+async function read(file) {
   const pdfjs = await import(`${PDFJS}/pdf.min.mjs`);
   // A worker script from another site has to be wrapped to start.
   const wrapper = new Blob([`import "${PDFJS}/pdf.worker.min.mjs";`], { type: 'text/javascript' });

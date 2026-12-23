@@ -1,0 +1,29 @@
+St. Finnbarr's Quay Hospital, Department of Pathology, Rathcoill, Co. Cork
+INAB Reg. No. 000MT                         Lab enquiries: 021 000 0000
+Surname: Ó LAOIRE     Forename: Cathal      DOB: 14/10/1957     Sex: M
+MRN: Q227190          Location: GP          Consultant/GP: Dr. S. Brannigan
+Specimen: Blood 26C551084     Taken: 08/12/2026 10:15   Rec'd: 08/12/2026 14:50
+
+BIOCHEMISTRY
+Liver Profile
+  Total Bilirubin        27     umol/L   ( 0 - 21 )       HIGH
+  ALT                    58     IU/L     ( 0 - 41 )       HIGH
+  Alkaline Phosphatase   148    IU/L     ( 40 - 129 )     HIGH
+  Gamma GT               203    IU/L     ( 10 - 71 )      HIGH
+  Total Protein          70     g/L      ( 60 - 80 )
+  Albumin                39     g/L      ( 35 - 52 )
+  Globulin               31     g/L
+Bone
+  Adjusted Calcium       2.17   mmol/L   ( 2.20 - 2.60 )  LOW
+Amylase                  51     IU/L     ( 28 - 100 )
+
+COAGULATION
+  Prothrombin Time       12.3   secs     ( 9.6 - 11.8 )   HIGH
+  INR                    1.1
+  INR therapeutic target applies only to patients on warfarin.
+
+VIROLOGY
+  Hepatitis B Surface Antigen    Not detected
+
+Comment: Suggest repeat LFTs. Sample icteric index 2.
+Validated by: M. Twomey, Senior Medical Scientist   09/12/2026 09:31

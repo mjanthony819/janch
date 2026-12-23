@@ -96,3 +96,15 @@ test('reads one cell per line, as copied from some PDFs', async () => {
   const { findings } = await extractFrom('Albumin\n33 L\ng/L\n35 - 50\nHepatitis C antibody\nNot detected\n');
   assert.deepEqual([findings[0].value, findings[0].low, findings[0].flag, findings[1].valueText], [33, 35, 'L', 'Notdetected']);
 });
+
+test('a starred newer result is never hidden behind an older one', async () => {
+  const row = 'Potassium               4.3        *5.4      mmol/L          (3.5-5.2)\n';
+  assert.equal((await extractFrom(row)).findings.length, 0);
+  assert.equal((await extractFrom(`Date   11/03/26   02/12/26\n${row}`)).findings.length, 0);
+  const told = await extractFrom(`${row}Latest result is in the right-hand column.\n`);
+  assert.equal(told.findings[0].value, 5.4);
+});
+test('reads the patient portal layout', async () => {
+  const { findings } = await extractFrom('Sodium\nStandard range: 136 - 145 mmol/L\nYour value: 133 mmol/L   Low\n\nChloride\nStandard range: 98 - 107 mmol/L\nYour value: 99 mmol/L\n');
+  assert.deepEqual(findings.map((f) => [f.name, f.value, f.low, f.high, f.unit, f.flag]), [['Sodium', 133, 136, 145, 'mmol/L', 'Low'], ['Chloride', 99, 98, 107, 'mmol/L', null]]);
+});

@@ -1,0 +1,37 @@
+                     SANJEEVANI PATH LABS PVT. LTD.
+          NABL Accredited | ISO 9001:2015 | Home Collection: 1800-000-0000
+--------------------------------------------------------------------------------
+Name        : Mr. RAGHAV DESHMANE            Lab No.     : 0926110457
+Age / Gender: 46 Years / Male                Collected   : 08/Dec/2026 07:41AM
+Ref. By     : Dr. NANDITA KULSHRE            Reported    : 08/Dec/2026 04:22PM
+Sample      : Serum / Fluoride / EDTA        Status      : Final
+--------------------------------------------------------------------------------
+Test Name                          Result       Unit      Bio. Ref. Interval
+
+                       BIOCHEMISTRY - DIABETES PROFILE
+Glucose - Fasting                  118    H     mg/dL     70 - 100
+ Method: Hexokinase
+Glucose - Post Prandial (2 hrs)    171    H     mg/dL     70 - 140
+ Method: Hexokinase
+HbA1c (Glycosylated Hb)            6.3    H     %         4.0 - 5.6
+ Method: HPLC
+
+                       LIVER FUNCTION TEST (LFT)
+Bilirubin Total                    0.80         mg/dL     0.30 - 1.20
+Bilirubin Direct                   0.20         mg/dL     0.00 - 0.30
+SGOT (AST)                         38           U/L       5 - 40
+ Method: IFCC without P5P
+SGPT (ALT)                         67     H     U/L       Up to 45
+ Method: IFCC without P5P
+Alkaline Phosphatase               94           U/L       40 - 129
+Gamma GT (GGT)                     52           U/L       10 - 71
+Total Protein                      7.30         g/dL      6.40 - 8.30
+Albumin                            4.40         g/dL      3.50 - 5.20
+
+                       MISCELLANEOUS
+Uric Acid                          7.9    H     mg/dL     3.4 - 7.0
+HBsAg (Rapid)                      Non Reactive           Non Reactive
+
+Note: Results relate only to the sample tested. Kindly correlate clinically.
+                         *** End Of Report ***
+Dr. Farida Contractor, MD (Path)                                   Page 1 of 1

@@ -1,0 +1,26 @@
+Juniper Flats Womens Health
+Lab Results Report Page 1 of 2
+Patient Name: Rosalind Achterberg DOB: 09/27/1992 Sex: F
+Accession: JF-26-118403 Collection Date: 12/02/2026 09:05 AM
+Provider: Imani Feldstrom, NP Status: Final
+Test Result Flag Reference Range Units
+URINALYSIS, COMPLETE
+Color Yellow Yellow
+Specific Gravity 1.032 H 1.005-1.030
+pH 5.5 5.0-8.0
+Protein, Urine 1+ A Negative
+Ketones, Urine Trace A Negative
+Leukocyte Esterase Negative Negative
+WBC, Urine 8 H 0-5 /hpf
+HORMONES
+Prolactin 31.8 H 4.8-23.3 ng/mL
+Estradiol <5.0 L 12.5-166.0 pg/mL
+FSH 7.4 mIU/mL
+Lab Results Report Page 2 of 2
+Patient Name: Rosalind Achterberg DOB: 09/27/1992 Sex: F
+Test Result Flag Reference Range Units
+Cortisol - AM 14.2 6.2-19.4 ug/dL
+DHEA-Sulfate 188.0 84.8-378.0 ug/dL
+Note: Flag key H = High, L = Low, A = Abnormal
+Performed at: Juniper Flats Reference Lab, 77 Sagebrush Ct, Juniper Flats, NM
+Electronically signed by Imani Feldstrom, NP 12/04/2026

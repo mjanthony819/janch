@@ -1,0 +1,56 @@
+MyLakeshoreHealth
+Test Results > BASIC METABOLIC PANEL and others
+Name: Winifred Osei-Blake | DOB: 3/2/1949 | MRN: 00718825
+Collected on December 9, 2026 5:40 AM
+Ordered by: Tobias Renn, DO     Result status: Final result
+
+Results
+
+Sodium
+Standard range: 136 - 145 mmol/L
+Your value: 133 mmol/L   Low
+
+Potassium
+Standard range: 3.5 - 5.1 mmol/L
+Your value: 4.4 mmol/L
+
+Chloride
+Standard range: 98 - 107 mmol/L
+Your value: 99 mmol/L
+
+CO2
+Standard range: 21 - 32 mmol/L
+Your value: 25 mmol/L
+
+Anion Gap
+Standard range: 5 - 15 mmol/L
+Your value: 9 mmol/L
+
+BUN
+Standard range: 7 - 18 mg/dL
+Your value: 24 mg/dL   High
+
+Creatinine
+Standard range: 0.60 - 1.10 mg/dL
+Your value: 0.98 mg/dL
+
+Glucose
+Standard range: 74 - 106 mg/dL
+Your value: 143 mg/dL   High
+
+Calcium
+Standard range: 8.5 - 10.1 mg/dL
+Your value: 9.3 mg/dL
+
+Magnesium
+Your value: 1.9 mg/dL
+
+NT-proBNP
+Standard range: <=125 pg/mL
+Your value: 318 pg/mL   High
+
+Comments from the Care Team
+Released automatically. Your care team may not have seen these results yet.
+
+Performing lab: Lakeshore Regional Hospital Laboratory, 1 Harbor Loop, Pell Point, MI
+MyLakeshoreHealth (c) 2026. Printed 12/10/2026 8:17 AM

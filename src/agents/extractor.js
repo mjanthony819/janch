@@ -22,23 +22,24 @@ const INSTRUCTION = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instruc
 // Units first, longest shapes first, so "10^3/uL" and "1.73m2" are never read as results.
 const UNIT = new RegExp(
   '(?<![\\w/.])(?:' + [
-    String.raw`mL\/min(?:\/1\.73(?:\s*m(?:2|\^2|²))?)?`,
+    String.raw`mL\/min(?:\/1\.73(?:\s*m(?:2|\^2|\*2|²))?)?`,
     String.raw`(?:x\s*)?10\s*(?:\^|\*|E|\*\*)\s*\d{1,2}\s*\/\s*[µμu]?[lL]`,
     String.raw`(?:x\s*)?10[³⁶⁹]\s*\/\s*[µμu]?[lL]`,
     String.raw`(?:thou|mill|million|cells|lakhs?|K|M)\s*\/\s*(?:[µμu]L|mm3|mm\^3|mcL|cumm|cu\.?\s?mm)`,
     String.raw`(?:g|mg|[µμu]g|mcg|ng|pg|mmol|[µμu]mol|nmol|pmol|mol|[µμu]?IU|m?IU|m?U|[µμu]U|mEq|meq|kU)\s*\/\s*(?:dL|dl|DL|L|l|mL|ml|mol|mmol|g|24\s?h|day)(?:\s+(?:FEU|DDU))?`,
     String.raw`(?:\/|per)\s*(?:[µμunp]L|HPF|LPF|mm3|cumm)`,
+    String.raw`L\/L\b`,
     String.raw`mm\s*\/\s*(?:1st\s*)?(?:hr|h|hour)`,
     String.raw`(?:fL|fl|pg|seconds|secs?|ratio|mOsm\/kg|mm)\b`,
     '%',
   ].join('|') + ')(?![A-Za-z/])', 'i');
 
 const RANGE_TWO = new RegExp(`(?<![\\w.,])(${NUM})\\s*(?:-|–|—|to)\\s*(${NUM})(?![\\w])`, 'i');
-const RANGE_ONE = new RegExp(`(<=|>=|≤|≥|<|>|\\bup to|\\bless than|\\bgreater than|\\bmore than|\\bunder|\\bover|\\bbelow|\\babove)\\s*(${NUM})(?![\\w])`, 'i');
+const RANGE_ONE = new RegExp(`([<>]\\s*or\\s*=|<=|>=|≤|≥|<|>|\\bup to|\\bless than|\\bgreater than|\\bmore than|\\bunder|\\bover|\\bbelow|\\babove)\\s*(${NUM})(?![\\w])`, 'i');
 const FLAG = /(?<![\w/.%+-])(critical high|critical low|critical|panic|high|low|abnormal|normal|HH|LL|H|L|N|A)\b\*?(?![/\w-])/i;
 const FLAG_AT_END = /[\s(*[]+(critical high|critical low|critical|high|low|HH|LL|H|L)\s*[)\]*:]*\s*$/;
-const VALUE = new RegExp(`(?<![\\w.,/^:-])(<=|>=|≤|≥|<|>)?\\s*(${NUM})(?![.,]?\\d)(?![\\w,.]*[A-Za-z_])(?!-[A-Za-z])(?!\\s*(?:-|–|to)\\s*\\d)(?!:\\d)(?!\\s*h(?:r|ours?)?\\))`, 'g');
-const WORDS = 'negative|positive|not detected|detected|non-reactive|reactive|trace|nil|absent|present|none seen|not seen|no growth(?: at \\d+ hours)?|small|moderate|large|clear|slightly cloudy|cloudy|pale yellow|yellow|straw|amber|[1-4]\\+|1:\\d+';
+const VALUE = new RegExp(`(?<![\\w.,/^:-])(<=|>=|≤|≥|<|>)?\\s*(${NUM})(?![.,]?\\d)(?![\\w,.]*[A-Za-z_])(?!-[A-Za-z])(?!\\s*(?:-|–|to)\\s*\\d)(?!:\\d)(?!\\s*h(?:rs?|ours?)?\\))`, 'g');
+const WORDS = 'negative|positive|not detected|detected|non[- ]reactive|reactive|trace|nil|absent|present|none seen|not seen|no growth(?: at \\d+ hours)?|small|moderate|large|clear|slightly cloudy|cloudy|pale yellow|yellow|straw|amber|[1-4]\\+|1:\\d+';
 const WORD_RESULT = new RegExp(`(?:\\s{2,}|\\n\\s*|\\.{2,}\\s*|[:|\\t]\\s*)(${WORDS})(?=\\s*(?:$|\\s{2}|[|\\n(\\[*]|(?:H|L|A)\\b))`, 'i');
 const WORD_RANGE = new RegExp(`^[\\s|(:\\[]*(?:(?:ref\\w*|normal|expected):?\\s*)?(${WORDS})(?!\\w)`, 'i');
 const ONLY_WORD = new RegExp(`^\\s*(?:${WORDS})\\s*$`, 'i');
@@ -59,7 +60,7 @@ export async function extract(board, { model = null } = {}) {
   let section = null;
   let urine = false;
   let rangeFirst = false;
-  let newest = null; // 'first' or 'last' column, when dated columns prove it
+  let newest = newestStated(text); // 'first' or 'last' column, when dated columns prove it
 
   for (let i = 0; i < lines.length; i++) {
     const { raw, start } = lines[i];
@@ -68,7 +69,9 @@ export async function extract(board, { model = null } = {}) {
     const head = raw.match(/^\s*(findings|impression|conclusion|opinion|interpretation|summary|technique|history|indication|clinical (?:history|details|information)|comparison|examination|exam|procedure)\s*:?\s*/i);
     if (head) section = head[1].toLowerCase();
     const dated = newestColumn(raw);
-    if (dated) { newest = dated; continue; }
+    if (dated) { if (dated !== 'unclear') newest = dated; continue; }
+    const side = raw.match(/\b(?:latest|newest|most recent|current)\b.{0,30}\b(right|left)(?:-hand)?\b/i);
+    if (side) continue; // already used, see newestStated
     if (HEADER.test(raw)) {
       const low = raw.toLowerCase();
       const range = low.search(/\b(?:range|reference|ref|interval|expected)\b/);
@@ -92,8 +95,14 @@ export async function extract(board, { model = null } = {}) {
     // Some layouts put the result on the line after the test name.
     const below = lines[i + 1]?.raw ?? '';
     const looksLikeName = !row && !/[:.]\s*$/.test(raw) && !/(?:^|\s)[<>]?\d/.test(raw) && clean(raw).split(' ').length <= 6;
+    if (!row && !FIELD.test(raw) && FIELD.test(below)) {
+      let last = i + 1;
+      while (last < i + 4 && FIELD.test(lines[last + 1]?.raw ?? '')) last++;
+      row = readFields(text.slice(start, lines[last].start + lines[last].raw.length), options);
+      if (row) i = last;
+    }
     const numberBelow = /^\s*[<>≤≥]?\s*\d/.test(below) && !/^\s*\d+[.)]\s/.test(below);
-    if (looksLikeName && (numberBelow || ONLY_WORD.test(below))) {
+    if (!row && looksLikeName && (numberBelow || ONLY_WORD.test(below))) {
       // Take the value line, then any lines holding only a unit or only a range.
       let last = i + 1;
       while (last < i + 3 && onlyUnitOrRange(lines[last + 1]?.raw)) last++;
@@ -209,15 +218,15 @@ export function readRow(raw, { force = false, newest = null } = {}) {
   if (!pick) return readWordRow(raw);
 
   const known = findTest(pick.name.label);
-  // Several results side by side: use the newest only if the dates say which it is.
-  const run = raw.slice(pick.end).match(new RegExp(`^(?:[ ]*(?:HH?|LL?|[*])?(?:[ ]{2,}|[ ]*[|\\t][ ]*)(?:${NUM})(?![\\w.,/]*[A-Za-z(])(?!\\s*(?:-|–|to)\\s*\\d))+(?=[ ]*(?:HH?|LL?|[*])?(?:\\s|[|]|$))`));
-  if (run && (known || /[A-Za-z]{2}/.test(pick.name.label))) {
+  // Several results side by side: use the newest only if the report says which it
+  // is. Any other number between the result and its unit or range means the row
+  // is reported as unread. Guessing could show the patient an old result.
+  const others = moreResults(raw, pick.end);
+  if (others.length) {
     if (!newest) return known || UNIT.test(raw) ? 'ambiguous' : null;
     if (newest === 'last') {
-      const m = [...run[0].matchAll(new RegExp(`[<>]?(?:${NUM})`, 'g'))].at(-1);
-      const at = pick.end + m.index;
-      const sign = m[0].match(/^[<>]/)?.[0];
-      Object.assign(pick, { at, end: at + m[0].length, comparator: sign, digits: m[0].replace(/^[<>]/, '') });
+      const o = others.at(-1);
+      Object.assign(pick, o);
       pick.name.flag = null;
     }
   }
@@ -270,7 +279,13 @@ export function newestColumn(raw) {
     .filter((list) => list.every(([y, m, d]) => y > 1990 && y < 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31))
     .map((list) => list.map(([y, m, d]) => y * 10000 + m * 100 + d));
   const ends = new Set(readings.map((l) => (Math.max(...l) === l.at(-1) ? 'last' : Math.max(...l) === l[0] ? 'first' : null)));
-  return ends.size === 1 ? [...ends][0] : null;
+  return ends.size === 1 && !ends.has(null) ? [...ends][0] : 'unclear';
+}
+
+/** "Latest result is in the right-hand column." */
+function newestStated(text) {
+  const m = text.match(/\b(?:latest|newest|most recent|current)\b[^.\n]{0,30}\b(right|left)(?:-hand)?\b/i);
+  return m ? (m[1].toLowerCase() === 'right' ? 'last' : 'first') : null;
 }
 
 const onlyUnitOrRange = (raw) => {
@@ -287,15 +302,39 @@ function rangeLinesAfter(lines, i) {
     const m = raw.match(/^[\s|]*((?:[A-Za-z][A-Za-z /-]*)?(?:\([A-Za-z ]+\))?\s*:?\s*)/);
     const label = m[1].replace(/[^A-Za-z ]/g, '').trim();
     const rest = raw.slice(m[0].length);
-    const isRange = onlyUnitOrRange(rest) && (RANGE_TWO.test(rest) || RANGE_ONE.test(rest));
+    const isRange = !FIELD.test(raw) && onlyUnitOrRange(rest) && (RANGE_TWO.test(rest) || RANGE_ONE.test(rest));
     if (!isRange || findTest(label) || !(/^[\s|]{6,}/.test(raw) || /^\s*(?:ref|range|normal)/i.test(raw))) break;
     out.push(lines[k]);
   }
   return out;
 }
 
+/** "Ketones, Urine Trace A Negative": single spaces, so it must be a complete result and range. */
+function tightWordRow(raw) {
+  const m = raw.match(new RegExp(`^(\\s*\\D+?)( (${WORDS}))(?: [HLA*])? (?:${WORDS})\\s*$`, 'i'));
+  if (!m) return null;
+  const hit = [m[2], m[3]];
+  hit.index = m[1].length;
+  return hit;
+}
+
+function moreResults(raw, from) {
+  const rest = raw.slice(from);
+  const stops = [UNIT, RANGE_TWO, RANGE_ONE].map((re) => rest.search(re)).filter((n) => n >= 0);
+  const gap = stops.length ? rest.slice(0, Math.min(...stops)) : /^[ *HL]*(?:\s{2,}|[|\t])/.test(rest) ? rest : '';
+  return [...gap.matchAll(new RegExp(`(?<![\\w.,/(-])(${NUM})(?![\\w.,/)-])`, 'g'))]
+    .map((m) => ({ at: from + m.index, end: from + m.index + m[0].length, comparator: undefined, digits: m[1] }));
+}
+
+/** "Standard range: 136 - 145" then "Your value: 133", as patient portals print it. */
+const FIELD = /^\s*(?:(?:standard|reference|normal|ref\.?)\s+(?:range|interval)|your\s+(?:value|result)|value|result|units?|flag)\s*:/i;
+function readFields(raw, options) {
+  const masked = raw.replace(new RegExp(FIELD.source, 'gim'), (m) => m.replace(/[^\n]/g, ' '));
+  return readRangeFirst(masked, options);
+}
+
 function readWordRow(raw) {
-  const m = raw.match(WORD_RESULT);
+  const m = raw.match(WORD_RESULT) ?? tightWordRow(raw);
   if (!m) return null;
   const at = m.index + m[0].length - m[1].length;
   const name = nameBefore(raw, at);
@@ -365,7 +404,7 @@ function readRest(rest, offset) {
     out.range = take(two);
   } else if (one) {
     const n = toNumber(one[2]);
-    const sign = one[1].toLowerCase();
+    const sign = one[1].toLowerCase().replace(/\s*or\s*/, '');
     out.limits = /^(<|less than|under|below)$/.test(sign) ? { high: n, highOpen: true }
       : /^(<=|≤|up to)$/.test(sign) ? { high: n }
       : /^(>|greater than|more than|over|above)$/.test(sign) ? { low: n, lowOpen: true }

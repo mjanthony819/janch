@@ -1,0 +1,29 @@
+WATTLEBROOK PATHOLOGY           ABN 00 000 000 000    NATA/RCPA Accredited No 0000
+Patient: KOWALCZYK, Imogen      DOB: 05/06/1984   Sex: F    UR: WB338120
+Referred by: Dr P Nguyen-Hart, Banksia St Medical Centre, Yarralong VIC
+Copy to: --                     Requested: 01/12/26   Collected: 02/12/26 08:25
+
+CUMULATIVE SERUM CHEMISTRY AND IRON STUDIES
+
+Date               11/03/26    02/12/26
+Time                  09:10       08:25
+Lab No.            26-41877    26-90352      Units           Reference
+
+Sodium                  139         140      mmol/L          (135-145)
+Potassium               4.3        *5.4      mmol/L          (3.5-5.2)
+Urea                    5.1         5.6      mmol/L          (3.0-8.0)
+Creatinine               70          73      umol/L          (45-90)
+eGFR                    >90          88      mL/min/1.73m2   (>59)
+Urate                  0.31        0.29      mmol/L          (0.15-0.40)
+
+Iron                     *8          19      umol/L          (10-30)
+Transferrin             3.4         2.9      g/L             (2.0-3.6)
+Transferrin Sat.         *9          26      %               (15-45)
+Ferritin                *18          64      ug/L            (30-300)
+
+Vitamin D (25-OH)       *38         *46      nmol/L          (>49)
+
+Comment on Lab No. 26-90352: Specimen slightly haemolysed.
+* denotes result outside reference limits. Latest result is in the right-hand column.
+Tests completed: E/LFT, IS, VITD    Tests pending: nil
+Reported: 02/12/26 19:44
