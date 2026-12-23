@@ -8,7 +8,7 @@ page uses.**
 **First run: 389 of the 465 rows were read (83.7%). Of the rows it showed, 73 had at least one
 field read wrong, 28 sat on the wrong side of the printed range, and 86 were not results at all.
 After fixing the two cheapest causes: 417 of 465 (89.7%), 35 rows with a field wrong, 1 on the wrong
-side. Both numbers are below.**
+side. After the third: 437 of 465 (94.0%), same 35 and 1. All three numbers are below.**
 
 Measured 24 December 2026. The run, the hand-checked rows and the scoring script are in
 [eval/real-reports](eval/real-reports). Nothing in the code was changed before the numbers were
@@ -107,14 +107,14 @@ wrong range counts twice; 73 rows had at least one.
 Two of the faults below were fixed on 24 December, and nothing else was touched. The same 30
 reports went through again against the same hand-checked rows.
 
-| | First run | After the two fixes |
-|---|---|---|
-| Rows read | 389/465 (83.7%) | **417/465 (89.7%)** |
-| Rows missed | 76 | **48** |
-| Rows with a field read wrong | 73 | **35** |
-| Wrong value / unit / range | 41 / 28 / 20 | **3 / 25 / 12** |
-| On the wrong side of the range | 28 of 327 | **1 of 355** |
-| Rows shown that are not results | 86 | **88** |
+| | First run | After two fixes | After three |
+|---|---|---|---|
+| Rows read | 389/465 (83.7%) | 417/465 (89.7%) | **437/465 (94.0%)** |
+| Rows missed | 76 | 48 | **28** |
+| Rows with a field read wrong | 73 | 35 | **35** |
+| Wrong value / unit / range | 41 / 28 / 20 | 3 / 25 / 12 | **3 / 25 / 12** |
+| On the wrong side of the range | 28 of 327 | 1 of 355 | **1 of 375** |
+| Rows shown that are not results | 86 | 88 | **88** |
 
 What was changed:
 
@@ -131,13 +131,23 @@ What that did, report by report: the Quest bariatric panel went from 42 of 69 ro
 from 27 wrong-side rows to 1. The LabSmart report went from 52 to 54. The seven-page Dr Lal report
 went from 32 to 35.
 
-**A third cause is now the largest one, and it was not touched this round.** The run keeps at most
-80 findings per report, and every line of a written section counts as a finding. On the seven-page
-Dr Lal report the blood count sits behind 80 findings, so 21 of its rows are still dropped even
-though the extractor now reads them. The remaining 48 misses are mostly this, plus rows with no
-printed range, the PDF whose text layer is broken, and one scanned file.
+### The third run: the finding cap
 
-The output of this run is in [results-after-fixes.txt](eval/real-reports/results-after-fixes.txt).
+The run used to keep at most 80 findings per report, and every line of a written section counts as
+a finding, so a long report could be cut off before its later tables were reached. The limit now
+grows with the number of results tables in the document, 60 more findings per table after the
+first, up to a hard ceiling of 400. A one-page report still gets 80.
+
+On the same 30 reports and the same hand-checked rows that gives **437 of 465 rows read (94.0%)**,
+28 missed, 35 rows with a field wrong and 1 on the wrong side. The seven-page Dr Lal report went
+from 35 of 56 rows to 55 of 56. The count of rows that are not results did not move: 88 before and
+88 after, so the extra room did not let comment tables in. The output is in
+[results-after-cap.txt](eval/real-reports/results-after-cap.txt).
+
+What is left in the 28 misses: rows that print a result with no range beside them (most of the
+rest), the PDF whose text layer is broken, and one scanned file.
+
+The output of the second run is in [results-after-fixes.txt](eval/real-reports/results-after-fixes.txt).
 The first run's output stays in [results.txt](eval/real-reports/results.txt).
 
 ## What broke, in order of how much it cost
