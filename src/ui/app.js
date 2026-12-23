@@ -13,19 +13,30 @@ const el = (tag, props = {}, ...kids) => {
 const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
 
 let last = null;
+let version = 0; // goes up whenever the report text changes
+
+/** Results on screen must always belong to the report on screen. */
+function changed() {
+  version += 1;
+  last = null;
+  $('output').hidden = true;
+}
+$('report').oninput = () => { changed(); say(''); };
 
 for (const s of SAMPLES) {
-  $('samples').append(el('button', { type: 'button', textContent: s.label, onclick: () => { $('report').value = s.text; say(''); } }));
+  $('samples').append(el('button', { type: 'button', textContent: s.label, onclick: () => { $('report').value = s.text; $('file').value = ''; changed(); say(`${s.label} loaded. Press Explain my report.`); } }));
 }
 
 $('file').onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
+  changed();
   say('Reading the file…');
   try {
     const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
     $('report').value = isPdf ? await (await import('./pdf.js')).pdfToText(file) : await file.text();
-    say('File read. Check that the text below looks like your report, then explain it.');
+    changed();
+    say('File read. Check that the text in the box looks like your report, then press Explain my report.');
   } catch (err) {
     say(err.message, true);
   }
@@ -37,6 +48,7 @@ $('go').onclick = async () => {
   if (!text.trim()) return say('Paste a report or pick a made-up one first.', true);
   button.disabled = true;
   $('output').hidden = true;
+  const started = version;
   try {
     let model = null;
     if ($('use-model').checked) {
@@ -55,6 +67,7 @@ $('go').onclick = async () => {
       live: $('use-live').checked,
       onEvent: (e) => { if (e.agent === 'writer' && e.name) say(`Writing about ${e.name}…`); },
     });
+    if (version !== started) return say('The report changed while it was being read. Press Explain my report again.');
     last = { ...out, model: model?.name ?? null };
     show(out, model);
     say(wanted ? 'The model could not run on this device, so the sentences come from templates. Every check still applied.' : '');
@@ -75,12 +88,15 @@ function show({ findings, notes, published, verdicts, trace }, model) {
   const refused = verdicts.filter((v) => !v.ok);
   $('output').hidden = false;
 
-  const noted = findings.filter((f) => notes[f.id]?.length).length;
+  const planted = trace.filter((e) => /instruction to a computer/.test(e.action));
+  const unnoted = findings.filter((f) => !notes[f.id]?.length);
+  const nameOf = (f) => (f.kind === 'result' ? f.name : `“${f.quote.replace(/\.$/, '')}”`);
+  const noNote = !unnoted.length ? '' : unnoted.length <= 2 ? `. No note for ${unnoted.map(nameOf).join(' or ')}` : `. No note for the other ${unnoted.length}`;
   const byModel = cards.filter((c) => c.writtenBy === 'model').length;
   $('agents').replaceChildren(
     ...[
-      ['Extractor', counts.results ? `Found ${many(counts.results, 'result')}` : `Found ${many(counts.sentences, 'sentence')}`],
-      ['Lookup', `Explained ${noted} of ${findings.length}`],
+      ['Extractor', counts.results ? `Found ${many(counts.results, 'result')}` : `Found ${many(counts.sentences, 'statement')}`].map((s, i) => (i && planted.length ? `${s}, skipped ${many(planted.length, 'line')}` : s)),
+      ['Lookup', `Explained ${findings.length - unnoted.length} of ${findings.length}${noNote}`],
       ['Verifier', `Checked ${many(verdicts.length, 'sentence')}, refused ${refused.length}`],
       ['Writer', model ? `Model wrote ${byModel} of ${cards.length}, templates the rest` : `Wrote about ${cards.length}, from templates`],
       ['Questioner', `Prepared ${many(questions.length, 'question')}`],
@@ -98,12 +114,14 @@ function show({ findings, notes, published, verdicts, trace }, model) {
 
   $('questions').replaceChildren(...questions.map((q) => el('li', { textContent: q.text })));
 
-  const planted = trace.filter((e) => /instruction to a computer/.test(e.action));
   const canTry = findings.some((f) => f.kind === 'result');
-  $('refused-note').textContent = refused.length
-    ? `${many(refused.length, 'sentence')} did not pass and ${refused.length === 1 ? 'was' : 'were'} rewritten or left out.`
-    : planted.length ? '' : `Nothing was refused in this run.${canTry ? ' Try your own sentence below.' : ''}`;
-  $('refused').replaceChildren(...planted.map((e) => el('li', {}, el('s', { textContent: $('report').value.split(/\r?\n/)[e.line - 1].trim() }), el('small', { textContent: `Line ${e.line} of the report. Skipped, because it reads as an instruction to a computer.` }))), ...refused.map((v) => el('li', {}, el('s', { textContent: v.text }), el('small', { textContent: `From the ${v.agent}. ${sentenceCase(explainReasons(v.reasons))}` }))));
+  $('refused-note').textContent = [
+    planted.length ? `The Extractor skipped ${many(planted.length, 'line')} of the report.` : '',
+    refused.length
+      ? `The Verifier refused ${many(refused.length, 'sentence')}, which ${refused.length === 1 ? 'was' : 'were'} rewritten or left out.`
+      : `The Verifier refused none of the agents’ sentences.${canTry ? ' Try your own sentence below.' : ''}`,
+  ].filter(Boolean).join(' ');
+  $('refused').replaceChildren(...planted.map((e) => el('li', {}, el('s', { textContent: $('report').value.split(/\r?\n/)[e.line - 1].trim() }), el('small', { textContent: `Line ${e.line} of the report. Skipped by the Extractor, because it reads as an instruction to a computer.` }))), ...refused.map((v) => el('li', {}, el('s', { textContent: v.text }), el('small', { textContent: `From the ${v.agent}. ${sentenceCase(explainReasons(v.reasons))}` }))));
 
   const options = findings.filter((f) => f.kind === 'result');
   document.querySelector('.challenge').hidden = !options.length;
@@ -131,6 +149,7 @@ function card(f, c, notes) {
   const on = () => light(f.id);
   const box = el('article', { className: 'card', tabIndex: 0, onmouseenter: on, onfocus: on });
   box.dataset.f = f.id;
+  box.setAttribute('aria-label', f.kind === 'result' ? `${f.name}, ${resultText(f)}` : f.quote);
   if (f.kind === 'sentence') box.append(el('blockquote', { textContent: f.quote }));
   else box.append(el('h3', {}, f.name, el('span', { textContent: resultText(f) })));
   for (const s of c.claims) {

@@ -32,6 +32,14 @@ const DIRECTION = {
   inside: /\b(?:inside|within|in(?=\s+(?:the|its|that|this)\s+(?:\w+\s+){0,2}range)|falls between|sits between|is between|was between)\b/i,
   outside: /\b(?:outside|out of)\b/i,
 };
+// How far, how nearly, how much. A report prints none of these.
+const SIDE = String.raw`(?:below|beneath|under|above|over|inside|within|in|outside|out|low|lower|high|higher|less|more)`;
+const SIZE = new RegExp([
+  String.raw`\b(?:just|only|barely|hardly|nearly|almost|far|much|well|way|slightly|little|bit|somewhat|quite|very|so|too|still|even|most|mostly|lot)\s+(?:\w+\s+)?${SIDE}\b`,
+  String.raw`\b(?:near|nearly|close|closer|almost|towards?|approaching|on|at)\s+(?:to\s+)?(?:the\s+|its\s+)?(?:\w+\s+)?(?:top|bottom|edge|end|limit|maximum|minimum|highest|lowest)\b`,
+  String.raw`\b(?:near|close to)\b`,
+].join('|'), 'i');
+const AMOUNT = /\b(?:not|no|never|without|cannot|can'?t|isn'?t|doesn'?t|don'?t|little|much|more|less|least|most|small|smaller|large|larger|largest|low|lower|lowest|high|higher|highest|only|enough|too|few|fewer|many|short|below|above|under|over)\b/i;
 const NEGATED = /\b(?:not|isn'?t|wasn'?t|never|neither|nor|no longer|without)\b/i;
 
 const words = (s) => s.toLowerCase().replace(/['’]s\b/g, '').match(/[a-z][a-z0-9+]*(?:-[a-z0-9]+)*|\d+[a-z]+/g) ?? [];
@@ -74,6 +82,24 @@ export function checkNote(note, f) {
   return { ok: reasons.length === 0, reasons };
 }
 
+/** One reader, one patient. Two names, birth dates or record numbers mean two reports. */
+export function checkOnePatient(text) {
+  const seen = {};
+  for (const line of text.split('\n')) {
+    const m = line.match(/^\s*(patient(?:'s)?(?: name)?|name|dob|d\.o\.b\.?|date of birth|mrn|nhs (?:no|number)|patient id)\s*[:#]\s*(.+)$/i);
+    if (!m) continue;
+    const label = /^(patient(?:'s)?(?: name)?|name)$/i.test(m[1]) ? 'name' : m[1].toLowerCase();
+    const value = m[2].split(/\s{2,}|\t|\||,?\s*\b(?:dob|d\.o\.b|age|sex|gender|mrn|id|date)\b/i)[0].toLowerCase().match(/[\p{L}\d]+/gu) ?? [];
+    if (!value.length) continue;
+    for (const other of seen[label] ?? []) {
+      const [a, b] = value.length <= other.length ? [value, other] : [other, value];
+      if (!a.every((w) => b.includes(w) || (w.length === 1 && b.some((x) => x.startsWith(w))))) return { ok: false, reasons: [`two different patients: "${other.join(' ')}" and "${value.join(' ')}"`] };
+    }
+    (seen[label] ??= []).push(value);
+  }
+  return { ok: true, reasons: [] };
+}
+
 // --- 2. Sentences ----------------------------------------------------------
 
 /** @returns {{ok: boolean, reasons: {rule: string, detail: string}[]}} */
@@ -103,6 +129,8 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
   const treat = question ? null : bare.match(TREATMENT); if (treat) no('advice', treat[0]);
   const calm = bare.replace(/\bgood questions?\b/i, ' ').replace(f?.flag ? `"${f.flag}"` : /$^/, ' ').match(REASSURE); if (calm) no('judgement', calm[0]);
 
+  const size = bare.replace(/\bmore than one (?:number|range)\b|\bmore about\b/gi, ' ').match(SIZE); if (size) no('size', `"${size[0]}" is not something the report says`);
+
   // Numbers
   const allowed = new Set(f ? [f.value, f.low, f.high].filter((n) => n != null) : []);
   let scan = rest;
@@ -114,6 +142,13 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
     // "your result was X" must use the value, not an edge of the range.
     const said = rest.match(/\b(?:result|value|level|reading|count|as|was|is|at)\s+(?:is |was |of |came back (?:at |as )?)?([<>]?\s?\d[\d,]*(?:\.\d+)?)/i);
     if (said && f.value != null && toNumber(said[1].replace(/[<>\s]/g, '')) !== f.value && !/\brange\b[^.]*$/i.test(rest.slice(0, said.index + 1))) no('number', `${said[1]} given as the result`);
+  }
+
+  // "<3.0" means somewhere under 3.0. "3.0" on its own is a different result.
+  if (f?.comparator && f.value != null) {
+    const sign = f.comparator.startsWith('<') ? String.raw`<\s?=?|≤\s?|less than |under |below ` : String.raw`>\s?=?|≥\s?|more than |greater than |over |above `;
+    const alone = f.low === f.value || f.high === f.value ? null : [...rest.matchAll(NUMBER)].find((m) => toNumber(m[0]) === f.value && !new RegExp(`(?:${sign})\\s?$`, 'i').test(rest.slice(0, m.index)));
+    if (alone) no('number', `the report says ${f.valueText}, not ${alone[0]}`);
   }
 
   // Other tests
@@ -157,6 +192,16 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
     if (w.includes('-') && w.split('-').every((p) => PLAIN.has(p) || source.has(p))) continue;
     no('untraced', `"${w}" is not in the report or the reference note`);
     break;
+  }
+
+  // The note says what a test measures in anyone. Joined to "low", "not" or
+  // "little", its words become a claim about this person's body.
+  if (f?.kind === 'result' && notes.length) {
+    const own = new Set(words(`${f.name} ${f.unit ?? ''} ${notes.map((n) => n.name).join(' ')}`).flatMap((w) => [w, stem(w)]));
+    const fromNote = new Set(notes.flatMap((n) => words(n.about)).flatMap((w) => [w, stem(w)]));
+    const w = words(bare).find((x) => !PLAIN.has(x) && !own.has(x) && !own.has(stem(x)) && (fromNote.has(x) || fromNote.has(stem(x))));
+    const amount = bare.replace(/\bhow (?:much|many|well)\b/gi, ' ').match(AMOUNT);
+    if (w && amount && !question) no('body claim', `"${amount[0]}" with "${w}" goes beyond the result`);
   }
 
   // A sentence built only from connecting words can still imply something

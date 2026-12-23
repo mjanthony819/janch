@@ -8,7 +8,7 @@ import { extract, pointDecimals } from '../agents/extractor.js';
 import { lookup } from '../agents/lookup.js';
 import { templateFor, draft } from '../agents/writer.js';
 import { plan, rewrite } from '../agents/questioner.js';
-import { checkFinding, checkNote, checkSentence, checkComplete, explainReasons, publish } from '../agents/verifier.js';
+import { checkOnePatient, checkFinding, checkNote, checkSentence, checkComplete, explainReasons, publish } from '../agents/verifier.js';
 
 export const LIMITS = { chars: 40_000, findings: 80, drafts: 2, modelMs: 45_000, modelFailures: 3 };
 
@@ -19,6 +19,7 @@ export async function run(text, { model = null, live = false, fetchFn, onEvent, 
   const clean = pointDecimals(given);
   if (!clean.trim()) throw new Error('The report is empty.');
   if (clean.length > lim.chars) throw new Error(`The report is longer than ${lim.chars.toLocaleString('en')} characters. Paste one report at a time.`);
+  if (!checkOnePatient(clean).ok) throw new Error('This text seems to hold reports for more than one patient. Paste one person\u2019s report at a time, so nobody else\u2019s results are shown as yours.');
   board.write('intake', 'report', { text: clean });
   board.log('orchestrator', 'started', { characters: clean.length, model: model?.name ?? 'none', liveLookup: live });
 
