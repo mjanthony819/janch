@@ -57,5 +57,5 @@ export function plan(board) {
 
 export async function rewrite(f, { model }) {
   const reply = await model.generate(questionPrompt(f, position(f)));
-  return splitSentences(reply.split(/\n|RESULT:|QUESTION:/).find((s) => s.trim()) ?? '').slice(0, 2).join(' ');
+  return splitSentences(reply.split('\n').find((s) => s.trim()) ?? '').slice(0, 2).join(' ');
 }

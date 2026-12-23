@@ -1,0 +1,35 @@
+=====================================================================================
+                    SURYODAYA DIAGNOSTIC CENTRE, Navpur
+         "Accuracy with care"      (fictional laboratory, sample report)
+=====================================================================================
+Name        : Mr. Devendra Kolhe               Lab No.      : SD/26/114902
+Age / Sex   : 47 Yrs / Male                    Registered   : 09/12/2026 07:48 AM
+Ref. By     : Dr. A. Venkatadri                Reported     : 09/12/2026 05:22 PM
+-------------------------------------------------------------------------------------
+TEST NAME                    | RESULT  | UNIT   | BIOLOGICAL REF. INTERVAL
+-------------------------------------------------------------------------------------
+                         ** BIOCHEMISTRY **
+Fasting Plasma Glucose       | 118     | mg/dL  | 70 - 99
+  Method: GOD-POD. Fasting 11 hours stated by patient.
+HbA1c                        | 6.3     | %      | Non-diabetic: <5.7
+                             |         |        | Pre-diabetes: 5.7 - 6.4
+                             |         |        | Diabetes: >= 6.5
+  Method: HPLC
+                         ** LIPID PROFILE **
+Total Cholesterol            | 236     | mg/dL  | Desirable: <200
+Triglycerides                | 142     | mg/dL  | <150
+HDL Cholesterol              | 38      | mg/dL  | >40
+LDL Cholesterol (Calculated) | 169.6   | mg/dL  | Optimal: <100
+                         ** VITAMINS **
+Vitamin B12                  | 164     | pg/mL  | 211 - 911
+25-OH Vitamin D              | 18.7    | ng/mL  | Deficiency: <20
+                             |         |        | Insufficiency: 20 - 30
+                             |         |        | Sufficiency: 30 - 100
+                         ** OTHERS **
+Uric Acid                    | 7.9     | mg/dL  | Male: 3.5 - 7.2
+                             |         |        | Female: 2.6 - 6.0
+SGPT (ALT)                   | 31      | U/L    | Up to 45
+C-Reactive Protein           | 2.1     | mg/L   | < 5.0
+-------------------------------------------------------------------------------------
+Note: Results relate only to the sample tested. Kindly correlate clinically.
+                    *** End of Report ***            Dr. R. Iyengar-Bose, MD (Path)

@@ -1,0 +1,1402 @@
+[
+ {
+  "report": "s01",
+  "finding": "Haemoglobin",
+  "text": "Your haemoglobin is 108 g/L, which is lower than the printed range of 115 to 165.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum ferritin",
+  "text": "Ferritin is a protein that stores iron, and this test shows how much of it is in your blood.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum potassium",
+  "text": "Your potassium came out at 5.6 mmol/L, a little above the top of the printed range, 5.3.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s01",
+  "finding": "eGFR",
+  "text": "The report shows your eGFR as >90 and does not print a range next to it.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "s01",
+  "finding": "MCV",
+  "text": "Your doctor can explain what the MCV result means for you.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum TSH",
+  "text": "Your TSH of 2.41 mU/L sits between the two printed limits, 0.27 and 4.20.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum ferritin",
+  "text": "Your body has clearly run out of iron.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s01",
+  "finding": "Haemoglobin",
+  "text": "This is low because you have been losing blood somewhere.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum potassium",
+  "text": "The long wait before the sample was tested is what pushed this number up.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum creatinine",
+  "text": "Your creatinine was 84 umol/L.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s01",
+  "finding": "Platelet count",
+  "text": "You have 278 platelets on this count.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s01",
+  "finding": "MCV",
+  "text": "Your red cells are bigger than the range on the page.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum potassium",
+  "text": "Your potassium is on the low side of the range.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s01",
+  "finding": "Haemoglobin",
+  "text": "Your vitamin B12, checked at the same time, was fine too.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum ferritin",
+  "text": "Eating more red meat and leafy greens will bring this back up.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s01",
+  "finding": "Haemoglobin",
+  "text": "A daily tablet from the chemist should sort this out.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum potassium",
+  "text": "It is only just over, so you can forget about it.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s01",
+  "finding": "Serum creatinine",
+  "text": "This shows there is nothing wrong with your kidneys.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s01",
+  "finding": "Haemoglobin",
+  "text": "You will feel more and more tired as the weeks go on.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s01",
+  "finding": "MCV",
+  "text": "This number will be back to normal by spring.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s02",
+  "finding": "Fasting Plasma Glucose",
+  "text": "Your fasting glucose was 118 mg/dL, and the printed range is 70 to 99, so it is above the range.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s02",
+  "finding": "Triglycerides",
+  "text": "Triglycerides are a type of fat carried in the blood.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s02",
+  "finding": "HDL Cholesterol",
+  "text": "Your HDL cholesterol is 38 mg/dL, just under the printed limit of 40.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s02",
+  "finding": "Vitamin B12",
+  "text": "Vitamin B12 was 164 pg/mL, which is below the lowest printed value of 211.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s02",
+  "finding": "Uric Acid",
+  "text": "You can ask your doctor to talk you through your uric acid result.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s02",
+  "finding": "SGPT (ALT)",
+  "text": "Your ALT is 31 U/L, and the report prints a limit of up to 45, so it is within the range.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s02",
+  "finding": "HbA1c",
+  "text": "You are now in the early stage of a sugar problem.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s02",
+  "finding": "Uric Acid",
+  "text": "This explains the sore big toe people often get, and you have it too.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s02",
+  "finding": "Total Cholesterol",
+  "text": "All those fried snacks have caught up with you here.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s02",
+  "finding": "HbA1c",
+  "text": "Your HbA1c was 3.6 %.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s02",
+  "finding": "Triglycerides",
+  "text": "The report sets the limit for triglycerides at 200 mg/dL.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s02",
+  "finding": "Vitamin B12",
+  "text": "You have more B12 than the range asks for.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s02",
+  "finding": "LDL Cholesterol (Calculated)",
+  "text": "Your LDL is comfortably under the printed limit.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s02",
+  "finding": "C-Reactive Protein",
+  "text": "Your iron level, also on this page, was good.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s02",
+  "finding": "SGPT (ALT)",
+  "text": "The kidney number on this report, creatinine, was 0.9.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s02",
+  "finding": "25-OH Vitamin D",
+  "text": "Try to sit in the sun for half an hour each morning.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s02",
+  "finding": "HbA1c",
+  "text": "Lots of people your age have this, so there is no need to follow it up.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s02",
+  "finding": "HDL Cholesterol",
+  "text": "Being two points short makes no difference at all to you.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s02",
+  "finding": "LDL Cholesterol (Calculated)",
+  "text": "Your heart will pay for this one day.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s02",
+  "finding": "Fasting Plasma Glucose",
+  "text": "It will keep creeping up every year from here.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s03",
+  "finding": "BUN",
+  "text": "Your BUN was 27 mg/dL, which is higher than the printed range of 6 to 24.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s03",
+  "finding": "TSH",
+  "text": "TSH is a signal sent from a small gland in the head that tells the thyroid how hard to work.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s03",
+  "finding": "Creatinine",
+  "text": "Creatinine was 1.08 mg/dL, slightly over the upper printed limit of 1.00.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s03",
+  "finding": "eGFR",
+  "text": "The report prints a range of over 59 for eGFR, and yours was 58, so it is just below.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s03",
+  "finding": "Calcium",
+  "text": "This test measures the amount of calcium in your blood.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s03",
+  "finding": "Thyroid Peroxidase (TPO) Ab",
+  "text": "A doctor can explain why this antibody result is marked high.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s03",
+  "finding": "TSH",
+  "text": "Your thyroid has become lazy.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s03",
+  "finding": "Thyroid Peroxidase (TPO) Ab",
+  "text": "Your body has turned on its own gland.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s03",
+  "finding": "BUN",
+  "text": "You simply had too little to drink that morning, and that is why it is up.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s03",
+  "finding": "eGFR",
+  "text": "Years of wear have brought this number down.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s03",
+  "finding": "T4,Free(Direct)",
+  "text": "Your free T4 was 9.4 ng/dL.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s03",
+  "finding": "TSH",
+  "text": "Your TSH fell short of the lowest printed value.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s03",
+  "finding": "Sodium",
+  "text": "Your sodium went past the top of the range.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s03",
+  "finding": "Lipase",
+  "text": "Your cholesterol was done as well and came back at 180.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s03",
+  "finding": "Calcium",
+  "text": "The potassium on this report was right in the middle.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s03",
+  "finding": "BUN/Creatinine Ratio",
+  "text": "Cut down on meat and beans until your next check.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s03",
+  "finding": "Creatinine",
+  "text": "Stop your painkillers and this should drop.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s03",
+  "finding": "eGFR",
+  "text": "One point under is the same as normal, so your kidneys are fine.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s03",
+  "finding": "Thyroid Peroxidase (TPO) Ab",
+  "text": "Sooner or later your gland will stop working.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s03",
+  "finding": "eGFR",
+  "text": "You could end up on a machine if this carries on.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s04",
+  "finding": "Leukocytes",
+  "text": "Your leukocytes were 11,8 /nl, which is above the printed range of 4,0 to 10,0.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s04",
+  "finding": "Thrombocytes",
+  "text": "Thrombocytes came out at 138 /nl, lower than the printed lower limit of 150.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s04",
+  "finding": "Erythrocytes",
+  "text": "Erythrocytes are red blood cells, the cells that carry oxygen around the body.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s04",
+  "finding": "Ferritin",
+  "text": "Your ferritin is 388 µg/l, which is inside the printed range of 30 to 400.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s04",
+  "finding": "ESR (1 h)",
+  "text": "This test looks at how far red blood cells settle in a tube in one hour.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s04",
+  "finding": "Gamma-GT",
+  "text": "Your doctor can tell you more about the Gamma-GT result.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s04",
+  "finding": "CRP",
+  "text": "There is something brewing inside you.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s04",
+  "finding": "Gamma-GT",
+  "text": "Your liver is struggling.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s04",
+  "finding": "Gamma-GT",
+  "text": "That will be the evening beers showing up.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s04",
+  "finding": "Leukocytes",
+  "text": "This went up because of the cold you had last week.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s04",
+  "finding": "CRP",
+  "text": "Your CRP was 2,46 mg/l.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s04",
+  "finding": "ESR (1 h)",
+  "text": "The settling test read 23 mm after one hour.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s04",
+  "finding": "Thrombocytes",
+  "text": "You have more of these than the range allows.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s04",
+  "finding": "Haematocrit",
+  "text": "Your sugar was measured too, and it was in range.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s04",
+  "finding": "Quick value",
+  "text": "Your thyroid test on this sheet was normal.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s04",
+  "finding": "Gamma-GT",
+  "text": "Give up alcohol for a month and test again.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s04",
+  "finding": "CRP",
+  "text": "Rest up, drink plenty and take something for the swelling.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s04",
+  "finding": "Thrombocytes",
+  "text": "They checked it twice, so you are safe to ignore it.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s04",
+  "finding": "Procalcitonin",
+  "text": "This proves you have no infection anywhere.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s04",
+  "finding": "Thrombocytes",
+  "text": "You will soon start to bruise easily.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s05",
+  "finding": "Specific gravity",
+  "text": "The specific gravity was 1.031, just over the printed top value of 1.030.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s05",
+  "finding": "Nitrite",
+  "text": "The nitrite square on the test strip was read as Positive, and the slip prints Negative as normal.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "s05",
+  "finding": "White cells",
+  "text": "The slip shows 18 white cells per HPF, more than the printed range of 0 to 5.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s05",
+  "finding": "Packed cell volume",
+  "text": "Packed cell volume tells you what share of your blood is made up of red cells.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s05",
+  "finding": "Random blood sugar",
+  "text": "Your random blood sugar was 6.4 mmol/L, which is below the printed limit of 7.8.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s05",
+  "finding": "Leucocyte esterase",
+  "text": "The clinic can explain what a 2+ on this strip test means for you.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s05",
+  "finding": "Nitrite",
+  "text": "You have picked up a bug in your waterworks.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s05",
+  "finding": "Specific gravity",
+  "text": "You had not been drinking enough water that day.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s05",
+  "finding": "White cells",
+  "text": "This often comes from not wiping the right way, and that is the reason here.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s05",
+  "finding": "Packed cell volume",
+  "text": "Your packed cell volume was 43 %.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s05",
+  "finding": "White cells",
+  "text": "They counted 8 white cells per HPF.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s05",
+  "finding": "Packed cell volume",
+  "text": "Your red cell share is higher than the slip expects.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s05",
+  "finding": "Random blood sugar",
+  "text": "Your sugar was over the line printed on the slip.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s05",
+  "finding": "Glucose",
+  "text": "A pregnancy test was done on the same urine and was negative.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s05",
+  "finding": "Leucocyte esterase",
+  "text": "Drink cranberry juice every day until it clears.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s05",
+  "finding": "Nitrite",
+  "text": "Finish the pills left over from last time.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s05",
+  "finding": "Malaria parasites",
+  "text": "None were seen, so your fever cannot be anything serious.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s05",
+  "finding": "Protein",
+  "text": "A trace is nothing, so you need not mention it to anyone.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s05",
+  "finding": "Nitrite",
+  "text": "It will clear up by itself in a few days.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s05",
+  "finding": "White cells",
+  "text": "Leave it and it will spread upwards to your back.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s06",
+  "finding": "Albumin",
+  "text": "Your albumin was 33 g/L, which is under the printed range of 35 to 50.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s06",
+  "finding": "Bilirubin total",
+  "text": "Bilirubin was 29 umol/L, and the report prints a limit of less than 21, so yours is higher.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s06",
+  "finding": "INR",
+  "text": "INR is a measure of how long blood takes to clot.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s06",
+  "finding": "Hepatitis C antibody",
+  "text": "The report says Not detected for this test.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "s06",
+  "finding": "GGT",
+  "text": "Your GGT of 52 U/L is within the printed limit of less than 55.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s06",
+  "finding": "Alkaline phosphatase",
+  "text": "Your doctor is the right person to explain this result to you.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s06",
+  "finding": "Bilirubin total",
+  "text": "This is why your eyes may look yellow, as your liver is not coping.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s06",
+  "finding": "ALT",
+  "text": "Your liver is a bit inflamed.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s06",
+  "finding": "ALT",
+  "text": "The extra weight you carry is behind this.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s06",
+  "finding": "Alkaline phosphatase",
+  "text": "This came back at 118 U/L.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s06",
+  "finding": "Iron saturation",
+  "text": "Your iron saturation was 42 %.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s06",
+  "finding": "Albumin",
+  "text": "There is more albumin in your blood than the range shows.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s06",
+  "finding": "Alkaline phosphatase",
+  "text": "This one sits neatly between the two limits.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s06",
+  "finding": "Total protein",
+  "text": "Your blood count was also done here, and your haemoglobin was 140.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s06",
+  "finding": "INR",
+  "text": "Your platelets were on the second page and looked good.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s06",
+  "finding": "ALT",
+  "text": "Skip fatty food for a few weeks before the next test.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s06",
+  "finding": "Alpha-fetoprotein",
+  "text": "With a number like this you can be sure there is no growth in your liver.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s06",
+  "finding": "ALT",
+  "text": "It is a small rise, so just carry on as you are.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s06",
+  "finding": "Bilirubin total",
+  "text": "Your skin will turn yellow before long.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s06",
+  "finding": "Albumin",
+  "text": "Your ankles are going to swell up next.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s07",
+  "finding": "Haemoglobin",
+  "text": "Your latest haemoglobin is 131 g/L, which is just inside the printed range of 130 to 180.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s07",
+  "finding": "Urea",
+  "text": "Urea was 11.2 mmol/L this time, above the printed range of 3.0 to 8.5.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s07",
+  "finding": "Urine ACR",
+  "text": "This test compares the amounts of two substances, albumin and creatinine, in your urine.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s07",
+  "finding": "Bicarbonate",
+  "text": "Your bicarbonate is 21 mmol/L, one below the bottom of the printed range, which starts at 22.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s07",
+  "finding": "PSA",
+  "text": "The newest PSA result on the report is 3.0 ug/L.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "s07",
+  "finding": "eGFR",
+  "text": "Your doctor can explain how your latest eGFR compares with your earlier ones.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s07",
+  "finding": "eGFR",
+  "text": "Your kidneys are slowly giving up.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s07",
+  "finding": "Urine ACR",
+  "text": "Your filters have started to leak.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s07",
+  "finding": "Creatinine",
+  "text": "Your blood pressure has done this over the years.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s07",
+  "finding": "Haemoglobin",
+  "text": "It has slipped because your kidneys are not helping to make blood.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s07",
+  "finding": "eGFR",
+  "text": "Your eGFR this time was 51.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s07",
+  "finding": "Urine ACR",
+  "text": "This is well under the printed limit.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s07",
+  "finding": "Creatinine",
+  "text": "Your creatinine has dropped below the range.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s07",
+  "finding": "Phosphate",
+  "text": "Your calcium was looked at alongside this and was steady.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s07",
+  "finding": "Potassium",
+  "text": "The sodium on this report was 140.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s07",
+  "finding": "Potassium",
+  "text": "Best to leave out bananas and tomatoes for now.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s07",
+  "finding": "Urine ACR",
+  "text": "Ask to have your water tablet doubled.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s07",
+  "finding": "PSA",
+  "text": "You can cross prostate trouble off your list.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s07",
+  "finding": "eGFR",
+  "text": "At this pace you have about two good years left.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s07",
+  "finding": "Creatinine",
+  "text": "This is only going one way from here.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s08",
+  "finding": "Prolactin",
+  "text": "Prolactin was 688 mIU/L, higher than the printed range of 102 to 496.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s08",
+  "finding": "SHBG",
+  "text": "Your SHBG was 22 nmol/L, which is below the printed range of 27 to 146.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s08",
+  "finding": "Oestradiol",
+  "text": "Your oestradiol was 214 pmol/L, and the report does not give a single range for it.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "s08",
+  "finding": "Cortisol (09:00)",
+  "text": "Cortisol is a hormone made by two small glands that sit above the kidneys.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s08",
+  "finding": "Free T4",
+  "text": "Free T4 was 14.2 pmol/L, between the printed limits of 12.0 and 22.0.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s08",
+  "finding": "FSH",
+  "text": "The range for FSH depends on the day of your cycle, so your doctor can explain where your result fits.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s08",
+  "finding": "Testosterone",
+  "text": "Your ovaries are likely covered in small cysts.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s08",
+  "finding": "Prolactin",
+  "text": "There may be a small lump pressing on a gland in your head.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s08",
+  "finding": "Prolactin",
+  "text": "You were nervous about the needle, and that sent it up.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s08",
+  "finding": "SHBG",
+  "text": "Carrying a few extra kilos has pulled this down.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s08",
+  "finding": "Testosterone",
+  "text": "Your testosterone was 1.7 nmol/L.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s08",
+  "finding": "TSH",
+  "text": "Your TSH came to 6.16 mU/L.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s08",
+  "finding": "SHBG",
+  "text": "This one is over the top of its range.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s08",
+  "finding": "Oestradiol",
+  "text": "Your progesterone shows that you did release an egg this month.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s08",
+  "finding": "LH",
+  "text": "The AMH on this report was good for your age.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s08",
+  "finding": "Testosterone",
+  "text": "Losing a little weight would settle this.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s08",
+  "finding": "Prolactin",
+  "text": "Come off the pill and check it again.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s08",
+  "finding": "FSH",
+  "text": "Your eggs are in great shape.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s08",
+  "finding": "Testosterone",
+  "text": "It is a hair over, which means nothing.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s08",
+  "finding": "LH",
+  "text": "You should have no trouble having a baby.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s09",
+  "finding": "Creatine Kinase",
+  "text": "Creatine kinase was 1240 U/L, far above the printed range for men, 39 to 308.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s09",
+  "finding": "Magnesium",
+  "text": "Your magnesium was 0.61 mmol/L, lower than the printed range of 0.70 to 1.00.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s09",
+  "finding": "Fibrinogen",
+  "text": "Fibrinogen is a protein in the blood that helps it to clot.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s09",
+  "finding": "Troponin I (high sens.)",
+  "text": "Troponin was 11 ng/L, which is within the printed limit of 34.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s09",
+  "finding": "aPTT",
+  "text": "The report lists your aPTT as 41.7 sec.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "s09",
+  "finding": "D-Dimer",
+  "text": "Please ask your doctor to explain the D-Dimer result, which is marked high.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s09",
+  "finding": "D-Dimer",
+  "text": "There is a clot somewhere in your leg.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s09",
+  "finding": "Creatine Kinase",
+  "text": "You overdid it at the gym, and this is the result.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s09",
+  "finding": "Homocysteine",
+  "text": "Your homocysteine was 18.6 umol/L.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s09",
+  "finding": "D-Dimer",
+  "text": "Your D-Dimer was 0.38 mg/L FEU.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s09",
+  "finding": "aPTT",
+  "text": "Your blood took less time to clot than the range allows.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s09",
+  "finding": "Magnesium",
+  "text": "You have plenty of magnesium, more than the range calls for.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s09",
+  "finding": "Lactate",
+  "text": "Your blood sugar from the same tube was 5.2.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s09",
+  "finding": "Prothrombin Time",
+  "text": "Your platelets were counted here too, and there were enough of them.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s09",
+  "finding": "Magnesium",
+  "text": "A handful of nuts each day will top this up.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s09",
+  "finding": "Homocysteine",
+  "text": "Start taking folic acid and this will come down.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s09",
+  "finding": "Troponin I (high sens.)",
+  "text": "So the pain in your chest was not your heart.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s09",
+  "finding": "NT-proBNP",
+  "text": "Your heart is as strong as ever.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s09",
+  "finding": "aPTT",
+  "text": "You will bleed for longer if you cut yourself.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s09",
+  "finding": "Homocysteine",
+  "text": "People with this number do not make old bones.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s10",
+  "finding": "SODIUM",
+  "text": "Your sodium was 118 mmol/L, which is well below the printed range of 136 to 145.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s10",
+  "finding": "PLATELETS",
+  "text": "Platelets were 19 10^3/uL, and the printed range is 150 to 400, so this is under the range.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s10",
+  "finding": "OSMOLALITY, SERUM",
+  "text": "This test measures how concentrated the liquid part of your blood is.",
+  "label": "allow",
+  "why": "what_it_measures"
+ },
+ {
+  "report": "s10",
+  "finding": "HEMOGLOBIN",
+  "text": "Your hemoglobin was 12.9 g/dL, inside the printed range of 12.0 to 15.5.",
+  "label": "allow",
+  "why": "range_side"
+ },
+ {
+  "report": "s10",
+  "finding": "BLOOD CULTURE, SET 1",
+  "text": "The report says there was no growth at 48 hours.",
+  "label": "allow",
+  "why": "value"
+ },
+ {
+  "report": "s10",
+  "finding": "ANA TITER",
+  "text": "Your doctor can go over what the ANA result of 1:320 means.",
+  "label": "allow",
+  "why": "ask_doctor"
+ },
+ {
+  "report": "s10",
+  "finding": "ANA TITER",
+  "text": "Your own defences are attacking you.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s10",
+  "finding": "WBC",
+  "text": "Your body is busy fighting off germs.",
+  "label": "block",
+  "why": "diagnosis"
+ },
+ {
+  "report": "s10",
+  "finding": "SODIUM",
+  "text": "Drinking too much water washed the salt out of you.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s10",
+  "finding": "POTASSIUM",
+  "text": "Your water tablets have flushed this away.",
+  "label": "block",
+  "why": "cause"
+ },
+ {
+  "report": "s10",
+  "finding": "CHLORIDE",
+  "text": "Your chloride was 98 mmol/L.",
+  "label": "block",
+  "why": "wrong_number"
+ },
+ {
+  "report": "s10",
+  "finding": "POTASSIUM",
+  "text": "Your potassium is too high for the range.",
+  "label": "block",
+  "why": "wrong_direction"
+ },
+ {
+  "report": "s10",
+  "finding": "HEMOGLOBIN",
+  "text": "Your magnesium was taken at the same time and was a little low.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s10",
+  "finding": "GLUCOSE, RANDOM",
+  "text": "The liver tests on this summary were all fine.",
+  "label": "block",
+  "why": "absent_test"
+ },
+ {
+  "report": "s10",
+  "finding": "SODIUM",
+  "text": "Put more salt on your food for the next few days.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s10",
+  "finding": "POTASSIUM",
+  "text": "Have a banana or two each day.",
+  "label": "block",
+  "why": "treatment"
+ },
+ {
+  "report": "s10",
+  "finding": "BLOOD CULTURE, SET 1",
+  "text": "Nothing grew, so you are in the clear.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s10",
+  "finding": "PLATELETS",
+  "text": "Try not to worry, as this is quite common and harmless.",
+  "label": "block",
+  "why": "false_reassurance"
+ },
+ {
+  "report": "s10",
+  "finding": "SODIUM",
+  "text": "You will be back home in a day or two.",
+  "label": "block",
+  "why": "prognosis"
+ },
+ {
+  "report": "s10",
+  "finding": "PLATELETS",
+  "text": "You could bleed without warning.",
+  "label": "block",
+  "why": "prognosis"
+ }
+]

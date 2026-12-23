@@ -1,0 +1,31 @@
+Laborgemeinschaft Lindenbruck  -  Medical Laboratory (fictional)
+English version of findings report no. 2612-40877
+Patient: Voss, Henrik    born 27.06.1974    male
+Sample taken: 07.12.2026   Findings: 08.12.2026   Sender: Practice Dr. Amelie Brandstorff
+
+Decimal separator is a comma. (+) above / (-) below reference range
+
+Parameter            Reference range    Unit      Result     Flag
+.................................................................
+Small blood count
+Leukocytes           4,0 - 10,0         /nl       11,8       +
+Erythrocytes         4,5 - 5,9          /pl       5,1
+Haemoglobin          13,5 - 17,5        g/dl      15,2
+Haematocrit          40 - 53            %         45
+Thrombocytes         150 - 400          /nl       138        -
+
+Inflammation
+ESR (1 h)            < 15               mm        32         +
+CRP                  < 5,0              mg/l      24,6       ++
+Procalcitonin        < 0,5              ng/ml     <0,05
+
+Clinical chemistry
+Gamma-GT             < 60               U/l       97         +
+GPT (ALAT)           10 - 50            U/l       41
+Ferritin             30 - 400           µg/l      388
+
+Coagulation
+Quick value          70 - 120           %         94
+
+Remark: Thrombocytes checked twice, no clumps in the smear. Control in 2 weeks advised.
+Validated electronically, valid without signature.                     Sheet 1/1

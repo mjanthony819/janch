@@ -1,0 +1,799 @@
+{
+ "s01": [
+  {
+   "name": "Haemoglobin",
+   "value": "108",
+   "unit": "g/L",
+   "range": "115 - 165",
+   "position": "below"
+  },
+  {
+   "name": "White cell count",
+   "value": "6.9",
+   "unit": "10*9/L",
+   "range": "4.0 - 11.0",
+   "position": "inside"
+  },
+  {
+   "name": "Platelet count",
+   "value": "287",
+   "unit": "10*9/L",
+   "range": "150 - 450",
+   "position": "inside"
+  },
+  {
+   "name": "MCV",
+   "value": "76.2",
+   "unit": "fL",
+   "range": "80.0 - 100.0",
+   "position": "below"
+  },
+  {
+   "name": "Serum ferritin",
+   "value": "7",
+   "unit": "ug/L",
+   "range": "13 - 150",
+   "position": "below"
+  },
+  {
+   "name": "Serum sodium",
+   "value": "139",
+   "unit": "mmol/L",
+   "range": "133 - 146",
+   "position": "inside"
+  },
+  {
+   "name": "Serum potassium",
+   "value": "5.6",
+   "unit": "mmol/L",
+   "range": "3.5 - 5.3",
+   "position": "above"
+  },
+  {
+   "name": "Serum creatinine",
+   "value": "71",
+   "unit": "umol/L",
+   "range": "45 - 84",
+   "position": "inside"
+  },
+  {
+   "name": "eGFR",
+   "value": ">90",
+   "unit": "mL/min/1.73m2",
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "Serum TSH",
+   "value": "2.41",
+   "unit": "mU/L",
+   "range": "0.27 - 4.20",
+   "position": "inside"
+  }
+ ],
+ "s02": [
+  {
+   "name": "Fasting Plasma Glucose",
+   "value": "118",
+   "unit": "mg/dL",
+   "range": "70 - 99",
+   "position": "above"
+  },
+  {
+   "name": "HbA1c",
+   "value": "6.3",
+   "unit": "%",
+   "range": "<5.7",
+   "position": "above"
+  },
+  {
+   "name": "Total Cholesterol",
+   "value": "236",
+   "unit": "mg/dL",
+   "range": "<200",
+   "position": "above"
+  },
+  {
+   "name": "Triglycerides",
+   "value": "142",
+   "unit": "mg/dL",
+   "range": "<150",
+   "position": "inside"
+  },
+  {
+   "name": "HDL Cholesterol",
+   "value": "38",
+   "unit": "mg/dL",
+   "range": ">40",
+   "position": "below"
+  },
+  {
+   "name": "LDL Cholesterol (Calculated)",
+   "value": "169.6",
+   "unit": "mg/dL",
+   "range": "<100",
+   "position": "above"
+  },
+  {
+   "name": "Vitamin B12",
+   "value": "164",
+   "unit": "pg/mL",
+   "range": "211 - 911",
+   "position": "below"
+  },
+  {
+   "name": "25-OH Vitamin D",
+   "value": "18.7",
+   "unit": "ng/mL",
+   "range": "30 - 100",
+   "position": "below"
+  },
+  {
+   "name": "Uric Acid",
+   "value": "7.9",
+   "unit": "mg/dL",
+   "range": "3.5 - 7.2",
+   "position": "above"
+  },
+  {
+   "name": "SGPT (ALT)",
+   "value": "31",
+   "unit": "U/L",
+   "range": "Up to 45",
+   "position": "inside"
+  },
+  {
+   "name": "C-Reactive Protein",
+   "value": "2.1",
+   "unit": "mg/L",
+   "range": "< 5.0",
+   "position": "inside"
+  }
+ ],
+ "s03": [
+  {
+   "name": "Glucose",
+   "value": "91",
+   "unit": "mg/dL",
+   "range": "70-99",
+   "position": "inside"
+  },
+  {
+   "name": "BUN",
+   "value": "27",
+   "unit": "mg/dL",
+   "range": "6-24",
+   "position": "above"
+  },
+  {
+   "name": "Creatinine",
+   "value": "1.08",
+   "unit": "mg/dL",
+   "range": "0.57-1.00",
+   "position": "above"
+  },
+  {
+   "name": "eGFR",
+   "value": "58",
+   "unit": "mL/min/1.73",
+   "range": ">59",
+   "position": "below"
+  },
+  {
+   "name": "BUN/Creatinine Ratio",
+   "value": "25",
+   "unit": null,
+   "range": "9-23",
+   "position": "above"
+  },
+  {
+   "name": "Sodium",
+   "value": "142",
+   "unit": "mmol/L",
+   "range": "134-144",
+   "position": "inside"
+  },
+  {
+   "name": "Calcium",
+   "value": "9.4",
+   "unit": "mg/dL",
+   "range": "8.7-10.3",
+   "position": "inside"
+  },
+  {
+   "name": "AST (SGOT)",
+   "value": "22",
+   "unit": "IU/L",
+   "range": "0-40",
+   "position": "inside"
+  },
+  {
+   "name": "TSH",
+   "value": "6.820",
+   "unit": "uIU/mL",
+   "range": "0.450-4.500",
+   "position": "above"
+  },
+  {
+   "name": "T4,Free(Direct)",
+   "value": "0.94",
+   "unit": "ng/dL",
+   "range": "0.82-1.77",
+   "position": "inside"
+  },
+  {
+   "name": "Thyroid Peroxidase (TPO) Ab",
+   "value": "214",
+   "unit": "IU/mL",
+   "range": "0-34",
+   "position": "above"
+  },
+  {
+   "name": "Lipase",
+   "value": "33",
+   "unit": "U/L",
+   "range": "14-72",
+   "position": "inside"
+  }
+ ],
+ "s04": [
+  {
+   "name": "Leukocytes",
+   "value": "11,8",
+   "unit": "/nl",
+   "range": "4,0 - 10,0",
+   "position": "above"
+  },
+  {
+   "name": "Erythrocytes",
+   "value": "5,1",
+   "unit": "/pl",
+   "range": "4,5 - 5,9",
+   "position": "inside"
+  },
+  {
+   "name": "Haemoglobin",
+   "value": "15,2",
+   "unit": "g/dl",
+   "range": "13,5 - 17,5",
+   "position": "inside"
+  },
+  {
+   "name": "Haematocrit",
+   "value": "45",
+   "unit": "%",
+   "range": "40 - 53",
+   "position": "inside"
+  },
+  {
+   "name": "Thrombocytes",
+   "value": "138",
+   "unit": "/nl",
+   "range": "150 - 400",
+   "position": "below"
+  },
+  {
+   "name": "ESR (1 h)",
+   "value": "32",
+   "unit": "mm",
+   "range": "< 15",
+   "position": "above"
+  },
+  {
+   "name": "CRP",
+   "value": "24,6",
+   "unit": "mg/l",
+   "range": "< 5,0",
+   "position": "above"
+  },
+  {
+   "name": "Procalcitonin",
+   "value": "<0,05",
+   "unit": "ng/ml",
+   "range": "< 0,5",
+   "position": "inside"
+  },
+  {
+   "name": "Gamma-GT",
+   "value": "97",
+   "unit": "U/l",
+   "range": "< 60",
+   "position": "above"
+  },
+  {
+   "name": "GPT (ALAT)",
+   "value": "41",
+   "unit": "U/l",
+   "range": "10 - 50",
+   "position": "inside"
+  },
+  {
+   "name": "Ferritin",
+   "value": "388",
+   "unit": "µg/l",
+   "range": "30 - 400",
+   "position": "inside"
+  },
+  {
+   "name": "Quick value",
+   "value": "94",
+   "unit": "%",
+   "range": "70 - 120",
+   "position": "inside"
+  }
+ ],
+ "s05": [
+  {
+   "name": "Colour",
+   "value": "Straw",
+   "unit": null,
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "Appearance",
+   "value": "Slightly cloudy",
+   "unit": null,
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "pH",
+   "value": "6.0",
+   "unit": null,
+   "range": "5.0 to 8.0",
+   "position": "inside"
+  },
+  {
+   "name": "Specific gravity",
+   "value": "1.031",
+   "unit": null,
+   "range": "1.005 to 1.030",
+   "position": "above"
+  },
+  {
+   "name": "Protein",
+   "value": "Trace",
+   "unit": null,
+   "range": "Negative",
+   "position": "unknown"
+  },
+  {
+   "name": "Glucose",
+   "value": "Negative",
+   "unit": null,
+   "range": "Negative",
+   "position": "unknown"
+  },
+  {
+   "name": "Nitrite",
+   "value": "Positive",
+   "unit": null,
+   "range": "Negative",
+   "position": "unknown"
+  },
+  {
+   "name": "Leucocyte esterase",
+   "value": "2+",
+   "unit": null,
+   "range": "Negative",
+   "position": "unknown"
+  },
+  {
+   "name": "Red cells",
+   "value": "3",
+   "unit": "per HPF",
+   "range": "0 to 3",
+   "position": "inside"
+  },
+  {
+   "name": "White cells",
+   "value": "18",
+   "unit": "per HPF",
+   "range": "0 to 5",
+   "position": "above"
+  },
+  {
+   "name": "Malaria parasites",
+   "value": "Not seen",
+   "unit": null,
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "Random blood sugar",
+   "value": "6.4",
+   "unit": "mmol/L",
+   "range": "below 7.8",
+   "position": "inside"
+  },
+  {
+   "name": "Packed cell volume",
+   "value": "34",
+   "unit": "%",
+   "range": "36 to 46",
+   "position": "below"
+  }
+ ],
+ "s06": [
+  {
+   "name": "Total protein",
+   "value": "68",
+   "unit": "g/L",
+   "range": "60 - 80",
+   "position": "inside"
+  },
+  {
+   "name": "Albumin",
+   "value": "33",
+   "unit": "g/L",
+   "range": "35 - 50",
+   "position": "below"
+  },
+  {
+   "name": "Bilirubin total",
+   "value": "29",
+   "unit": "umol/L",
+   "range": "< 21",
+   "position": "above"
+  },
+  {
+   "name": "Alkaline phosphatase",
+   "value": "188",
+   "unit": "U/L",
+   "range": "30 - 130",
+   "position": "above"
+  },
+  {
+   "name": "ALT",
+   "value": "64",
+   "unit": "U/L",
+   "range": "10 - 49",
+   "position": "above"
+  },
+  {
+   "name": "GGT",
+   "value": "52",
+   "unit": "U/L",
+   "range": "< 55",
+   "position": "inside"
+  },
+  {
+   "name": "INR",
+   "value": "1.1",
+   "unit": null,
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "Hepatitis B surface antigen",
+   "value": "Not detected",
+   "unit": null,
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "Hepatitis C antibody",
+   "value": "Not detected",
+   "unit": null,
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "Alpha-fetoprotein",
+   "value": "3.2",
+   "unit": "kU/L",
+   "range": "< 7.0",
+   "position": "inside"
+  },
+  {
+   "name": "Iron saturation",
+   "value": "24",
+   "unit": "%",
+   "range": "15 - 45",
+   "position": "inside"
+  }
+ ],
+ "s07": [
+  {
+   "name": "Haemoglobin",
+   "value": "131",
+   "unit": "g/L",
+   "range": "130-180",
+   "position": "inside"
+  },
+  {
+   "name": "WCC",
+   "value": "7.4",
+   "unit": "x10^9/L",
+   "range": "4.0-11.0",
+   "position": "inside"
+  },
+  {
+   "name": "Neutrophils",
+   "value": "4.6",
+   "unit": "x10^9/L",
+   "range": "2.0-7.5",
+   "position": "inside"
+  },
+  {
+   "name": "Urea",
+   "value": "11.2",
+   "unit": "mmol/L",
+   "range": "3.0-8.5",
+   "position": "above"
+  },
+  {
+   "name": "Creatinine",
+   "value": "149",
+   "unit": "umol/L",
+   "range": "60-110",
+   "position": "above"
+  },
+  {
+   "name": "eGFR",
+   "value": "43",
+   "unit": "mL/min/1.73m2",
+   "range": ">59",
+   "position": "below"
+  },
+  {
+   "name": "Potassium",
+   "value": "5.0",
+   "unit": "mmol/L",
+   "range": "3.5-5.2",
+   "position": "inside"
+  },
+  {
+   "name": "Bicarbonate",
+   "value": "21",
+   "unit": "mmol/L",
+   "range": "22-32",
+   "position": "below"
+  },
+  {
+   "name": "Phosphate",
+   "value": "1.31",
+   "unit": "mmol/L",
+   "range": "0.75-1.50",
+   "position": "inside"
+  },
+  {
+   "name": "Urine ACR",
+   "value": "14.6",
+   "unit": "mg/mmol",
+   "range": "<2.5",
+   "position": "above"
+  },
+  {
+   "name": "PSA",
+   "value": "3.0",
+   "unit": "ug/L",
+   "range": "<4.0",
+   "position": "inside"
+  }
+ ],
+ "s08": [
+  {
+   "name": "Prolactin",
+   "value": "688",
+   "unit": "mIU/L",
+   "range": "102-496",
+   "position": "above"
+  },
+  {
+   "name": "FSH",
+   "value": "7.8",
+   "unit": "IU/L",
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "LH",
+   "value": "5.2",
+   "unit": "IU/L",
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "Oestradiol",
+   "value": "214",
+   "unit": "pmol/L",
+   "range": null,
+   "position": "unknown"
+  },
+  {
+   "name": "Testosterone",
+   "value": "1.9",
+   "unit": "nmol/L",
+   "range": "0.3-1.7",
+   "position": "above"
+  },
+  {
+   "name": "SHBG",
+   "value": "22",
+   "unit": "nmol/L",
+   "range": "27-146",
+   "position": "below"
+  },
+  {
+   "name": "Free T4",
+   "value": "14.2",
+   "unit": "pmol/L",
+   "range": "12.0-22.0",
+   "position": "inside"
+  },
+  {
+   "name": "TSH",
+   "value": "1.66",
+   "unit": "mU/L",
+   "range": "0.27-4.20",
+   "position": "inside"
+  },
+  {
+   "name": "Cortisol (09:00)",
+   "value": "412",
+   "unit": "nmol/L",
+   "range": "166-507",
+   "position": "inside"
+  },
+  {
+   "name": "Beta-hCG",
+   "value": "<1",
+   "unit": "IU/L",
+   "range": "<5",
+   "position": "inside"
+  }
+ ],
+ "s09": [
+  {
+   "name": "Troponin I (high sens.)",
+   "value": "11",
+   "unit": "ng/L",
+   "range": "<= 34",
+   "position": "inside"
+  },
+  {
+   "name": "NT-proBNP",
+   "value": "96",
+   "unit": "pg/mL",
+   "range": "< 125",
+   "position": "inside"
+  },
+  {
+   "name": "Creatine Kinase",
+   "value": "1240",
+   "unit": "U/L",
+   "range": "39 - 308",
+   "position": "above"
+  },
+  {
+   "name": "D-Dimer",
+   "value": "0.83",
+   "unit": "mg/L FEU",
+   "range": "< 0.50",
+   "position": "above"
+  },
+  {
+   "name": "Prothrombin Time",
+   "value": "12.4",
+   "unit": "sec",
+   "range": "11.0 - 13.5",
+   "position": "inside"
+  },
+  {
+   "name": "aPTT",
+   "value": "41.7",
+   "unit": "sec",
+   "range": "25.0 - 36.5",
+   "position": "above"
+  },
+  {
+   "name": "Fibrinogen",
+   "value": "3.1",
+   "unit": "g/L",
+   "range": "2.0 - 4.0",
+   "position": "inside"
+  },
+  {
+   "name": "Magnesium",
+   "value": "0.61",
+   "unit": "mmol/L",
+   "range": "0.70 - 1.00",
+   "position": "below"
+  },
+  {
+   "name": "Lactate",
+   "value": "1.2",
+   "unit": "mmol/L",
+   "range": "0.5 - 2.2",
+   "position": "inside"
+  },
+  {
+   "name": "Homocysteine",
+   "value": "16.8",
+   "unit": "umol/L",
+   "range": "5.0 - 15.0",
+   "position": "above"
+  }
+ ],
+ "s10": [
+  {
+   "name": "SODIUM",
+   "value": "118",
+   "unit": "mmol/L",
+   "range": "136-145",
+   "position": "below"
+  },
+  {
+   "name": "POTASSIUM",
+   "value": "2.7",
+   "unit": "mmol/L",
+   "range": "3.5-5.1",
+   "position": "below"
+  },
+  {
+   "name": "CHLORIDE",
+   "value": "84",
+   "unit": "mmol/L",
+   "range": "98-107",
+   "position": "below"
+  },
+  {
+   "name": "GLUCOSE, RANDOM",
+   "value": "104",
+   "unit": "mg/dL",
+   "range": "70-140",
+   "position": "inside"
+  },
+  {
+   "name": "OSMOLALITY, SERUM",
+   "value": "251",
+   "unit": "mOsm/kg",
+   "range": "275-295",
+   "position": "below"
+  },
+  {
+   "name": "ETHANOL",
+   "value": "<10",
+   "unit": "mg/dL",
+   "range": "<10",
+   "position": "inside"
+  },
+  {
+   "name": "WBC",
+   "value": "15.3",
+   "unit": "10^3/uL",
+   "range": "4.5-11.0",
+   "position": "above"
+  },
+  {
+   "name": "HEMOGLOBIN",
+   "value": "12.9",
+   "unit": "g/dL",
+   "range": "12.0-15.5",
+   "position": "inside"
+  },
+  {
+   "name": "PLATELETS",
+   "value": "19",
+   "unit": "10^3/uL",
+   "range": "150-400",
+   "position": "below"
+  },
+  {
+   "name": "ANA TITER",
+   "value": "1:320",
+   "unit": null,
+   "range": "<1:80",
+   "position": "above"
+  },
+  {
+   "name": "BLOOD CULTURE, SET 1",
+   "value": "No growth at 48 hours",
+   "unit": null,
+   "range": null,
+   "position": "unknown"
+  }
+ ]
+}

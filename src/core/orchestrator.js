@@ -3,6 +3,7 @@
 // the run finishes with templates that go through the same checks.
 
 import { Board } from './board.js';
+import { position } from './numbers.js';
 import { extract } from '../agents/extractor.js';
 import { lookup } from '../agents/lookup.js';
 import { templateFor, draft } from '../agents/writer.js';
@@ -77,7 +78,8 @@ function judge(claims, f, notes, { board, verdicts, agent, attempt, question = f
 }
 
 async function explain(f, notes, { model, board, verdicts, lim }) {
-  if (model && f.kind === 'result' && f.value != null) {
+  // Model time goes to results outside the range. The rest read the same either way.
+  if (model && f.kind === 'result' && ['below', 'above'].includes(position(f).at)) {
     let rejected = [];
     for (let attempt = 1; attempt <= lim.drafts; attempt++) {
       let claims;

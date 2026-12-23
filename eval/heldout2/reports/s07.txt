@@ -1,0 +1,29 @@
+BANKSIA RIDGE PATHOLOGY  (fictional)                       CUMULATIVE REPORT
+GALLOWAY, Fergus     M     DOB 30/09/1952     Ref: Dr N Papadakis, Wattle St Medical
+
+Date                02/05/25   11/11/25   20/11/26
+Time                08:40      09:05      08:22
+Lab No              4410072    4581930    4902217
+                                          (latest)    Units            Ref. Range
+
+HAEMATOLOGY
+Haemoglobin         142        139        131         g/L              130-180
+WCC                 7.1        6.8        7.4         x10^9/L          4.0-11.0
+Neutrophils         4.2        4.0        4.6         x10^9/L          2.0-7.5
+
+RENAL FUNCTION
+Urea                7.9        9.4 H      11.2 H      mmol/L           3.0-8.5
+Creatinine          118 H      131 H      149 H       umol/L           60-110
+eGFR                58 L       51 L       43 L        mL/min/1.73m2    >59
+Potassium           4.4        4.7        5.0         mmol/L           3.5-5.2
+Bicarbonate         26         25         21 L        mmol/L           22-32
+Phosphate           1.02       1.10       1.31        mmol/L           0.75-1.50
+
+URINE
+Urine ACR           3.1 H      5.8 H      14.6 H      mg/mmol          <2.5
+
+TUMOUR MARKERS
+PSA                 --         2.7        3.0         ug/L             <4.0
+
+Comment on 4902217: eGFR has changed by 8 since the last request. Fasting status not given.
+Tests completed: all.   Tests pending: none.

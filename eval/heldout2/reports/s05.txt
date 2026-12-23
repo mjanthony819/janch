@@ -1,0 +1,26 @@
+MANGROVE ROAD FAMILY CLINIC  -  side lab slip  (fictional)
+Date: 11 Dec 2026     Time: 10.35     Slip 0457
+Client: Adaeze Whitlock     Age 33     F
+Seen by: Nurse Tobias
+
+--- URINE, DIPSTICK ---
+Colour: Straw
+Appearance: Slightly cloudy
+pH: 6.0 (normal 5.0 to 8.0)
+Specific gravity: 1.031 (normal 1.005 to 1.030)
+Protein: Trace (normal: Negative)
+Glucose: Negative (normal: Negative)
+Nitrite: Positive (normal: Negative)
+Leucocyte esterase: 2+ (normal: Negative)
+
+--- URINE, MICROSCOPE ---
+Red cells: 3 per HPF (normal 0 to 3)
+White cells: 18 per HPF (normal 0 to 5)
+
+--- FINGER PRICK / BLOOD ---
+Malaria parasites: Not seen
+Random blood sugar: 6.4 mmol/L (normal: below 7.8)
+Packed cell volume: 34 % (normal 36 to 46)
+
+Strip lot 88213, expires 05/2027. Urine sample sent for culture, allow 3 days.
+Please bring this slip to your next visit.

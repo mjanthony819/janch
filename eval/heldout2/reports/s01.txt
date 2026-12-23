@@ -1,0 +1,29 @@
+KESTREL VALE HOSPITALS TRUST                      Department of Pathology
+(fictional specimen report)                       Enquiries: 01632 960417
+
+Patient: HARGREAVE, Moira T      DOB: 14-Mar-1961      Sex: F
+Hosp No: KV0083316               Requested by: Dr P Ludlow, Marsh Lane Surgery
+Collected: 03-Dec-2026 09:12     Received: 03-Dec-2026 13:40
+Specimen: Blood (EDTA, SST)      Report status: FINAL
+
+FULL BLOOD COUNT
+  Haemoglobin              * 108      g/L            (115 - 165)
+  White cell count           6.9      10*9/L         (4.0 - 11.0)
+  Platelet count             287      10*9/L         (150 - 450)
+  MCV                      * 76.2     fL             (80.0 - 100.0)
+
+HAEMATINICS
+  Serum ferritin           * 7        ug/L           (13 - 150)
+
+UREA AND ELECTROLYTES
+  Serum sodium               139      mmol/L         (133 - 146)
+  Serum potassium          * 5.6      mmol/L         (3.5 - 5.3)
+     Comment: sample received 4 h 28 min after collection. Suggest repeat within 7 days.
+  Serum creatinine           71       umol/L         (45 - 84)
+  eGFR                       >90      mL/min/1.73m2
+
+THYROID
+  Serum TSH                  2.41     mU/L           (0.27 - 4.20)
+
+* denotes a result outside the reference interval.
+Authorised by: Biomedical Scientist 22      Printed 04-Dec-2026 07:55      Page 1 of 1

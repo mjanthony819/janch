@@ -1,0 +1,17 @@
+#export v3 | Tullycross Endocrine Lab (fictional) | order 7720-B
+#patient | Niamh Delacour | F | 1994-02-11
+#taken 2026-12-02T09:00 | cycle day not supplied
+flag | test | [ref] unit | result
+H | Prolactin | [102-496] mIU/L | 688
+- | FSH | [note 1] IU/L | 7.8
+- | LH | [note 1] IU/L | 5.2
+- | Oestradiol | [note 2] pmol/L | 214
+H | Testosterone | [0.3-1.7] nmol/L | 1.9
+L | SHBG | [27-146] nmol/L | 22
+- | Free T4 | [12.0-22.0] pmol/L | 14.2
+- | TSH | [0.27-4.20] mU/L | 1.66
+- | Cortisol (09:00) | [166-507] nmol/L | 412
+- | Beta-hCG | [<5] IU/L | <1
+#note 1 | FSH follicular 3.5-12.5, mid-cycle 4.7-21.5, luteal 1.7-7.7 ; LH follicular 2.4-12.6, mid-cycle 14.0-95.7, luteal 1.0-11.4
+#note 2 | depends on cycle day, no single interval quoted
+#end | 10 results | checksum 5F2A

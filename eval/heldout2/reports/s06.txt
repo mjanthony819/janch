@@ -1,0 +1,61 @@
+Harbour Point Clinical Laboratory (fictional)
+Page 1/2
+Patient name
+Teodor Maslanka
+Date of birth
+02 Jan 1969
+Sex
+Male
+Collected
+10 Dec 2026 08:05
+LIVER PROFILE
+Test
+Result
+Units
+Reference range
+Total protein
+68
+g/L
+60 - 80
+Albumin
+33 L
+g/L
+35 - 50
+Bilirubin total
+29 H
+umol/L
+< 21
+Alkaline phosphatase
+188 H
+U/L
+30 - 130
+ALT
+64 H
+U/L
+10 - 49
+GGT
+52
+U/L
+< 55
+Harbour Point Clinical Laboratory (fictional)
+Page 2/2
+Patient name
+Teodor Maslanka
+OTHER TESTS
+INR
+1.1
+No reference range applies
+Hepatitis B surface antigen
+Not detected
+Hepatitis C antibody
+Not detected
+Alpha-fetoprotein
+3.2
+kU/L
+< 7.0
+Iron saturation
+24
+%
+15 - 45
+H = high, L = low
+Released 10 Dec 2026 17:31 by automated validation, rule set 14

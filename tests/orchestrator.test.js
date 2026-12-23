@@ -26,7 +26,7 @@ test('a refused draft goes back to the writer with the reason', async () => {
   const prompts = [];
   const out = await run(ONE, { model: model((p) => {
     prompts.push(p.user);
-    if (/QUESTION:/.test(p.user)) return 'My ferritin was 7 ng/mL, below the printed range. What does that mean for me?';
+    if (/question for their doctor/.test(p.system)) return 'My ferritin was 7 ng/mL, below the printed range. What does that mean for me?';
     return /refused/.test(p.user) ? 'Your ferritin was 7 ng/mL, which is below the printed range.' : 'Your ferritin was 7 ng/mL. You have anemia.';
   }) });
   assert.ok(prompts.some((p) => p.includes('You have anemia.') && p.includes('diagnosis')));

@@ -1,0 +1,24 @@
+ST. ALDHELM REGIONAL (FICTIONAL)  ***  INPATIENT LAB SUMMARY  ***  CONFIDENTIAL
+MRN 00-441-87   FAIRWEATHER, JOSEPHINE   F   71Y   BED 4-112
+COLL 12/18/2026 0540   RPT 12/18/2026 0631
+
+>> CHEMISTRY
+SODIUM ....................... 118 LL    mmol/L     [136-145]
+POTASSIUM .................... 2.7 LL    mmol/L     [3.5-5.1]
+CHLORIDE ..................... 84 L      mmol/L     [98-107]
+GLUCOSE, RANDOM .............. 104       mg/dL      [70-140]
+OSMOLALITY, SERUM ............ 251 L     mOsm/kg    [275-295]
+ETHANOL ...................... <10       mg/dL      [<10]
+
+>> HEMATOLOGY
+WBC .......................... 15.3 H    10^3/uL    [4.5-11.0]
+HEMOGLOBIN ................... 12.9      g/dL       [12.0-15.5]
+PLATELETS .................... 19 LL     10^3/uL    [150-400]
+
+>> SEROLOGY / MICRO
+ANA TITER .................... 1:320 H              [<1:80]
+BLOOD CULTURE, SET 1 ......... No growth at 48 hours
+
+LL/HH = CRITICAL VALUE. CRITICALS CALLED TO RN M. DOYLE 12/18/2026 0625, READ BACK X1
+CRITICAL LIMITS: SODIUM <120 OR >160, POTASSIUM <2.8 OR >6.2, PLATELETS <20
+END OF SUMMARY

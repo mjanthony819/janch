@@ -1,0 +1,27 @@
+Tallgrass Reference Laboratories            Specimen ID: 338-771-0426-0
+(fictional)                                 Acct #: 55501420     Phone: 555-0142
+PATIENT: OKONJO-REYES, LUCINDA   DOB: 08/19/1958   AGE: 68   SEX: F   FASTING: Yes
+DATE COLLECTED: 12/01/2026 0815   DATE REPORTED: 12/02/2026 0612   ORDERING: T. WEXLER NP
+
+TESTS                              RESULT     FLAG    UNITS         REFERENCE INTERVAL  LAB
+--------------------------------------------------------------------------------------------
+Comp. Metabolic Panel (partial)
+  Glucose                          91                 mg/dL         70-99               01
+  BUN                              27         High    mg/dL         6-24                01
+  Creatinine                       1.08       High    mg/dL         0.57-1.00           01
+  eGFR                             58         Low     mL/min/1.73   >59                 01
+  BUN/Creatinine Ratio             25         High                  9-23                01
+  Sodium                           142                mmol/L        134-144             01
+  Calcium                          9.4                mg/dL         8.7-10.3            01
+  AST (SGOT)                       22                 IU/L          0-40                01
+
+Thyroid Studies
+  TSH                              6.820      High    uIU/mL        0.450-4.500         01
+  T4,Free(Direct)                  0.94               ng/dL         0.82-1.77           01
+  Thyroid Peroxidase (TPO) Ab      214        High    IU/mL         0-34                02
+
+Lipase                             33                 U/L           14-72               01
+
+01  TG  Tallgrass Main, 400 Prairie Loop      Dir: H. Szymborski, MD
+02  TE  Tallgrass Esoteric, 12 Mill Row       Dir: C. Abara, PhD
+FINAL REPORT                                                          Page 1 of 1

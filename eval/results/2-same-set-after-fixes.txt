@@ -1,0 +1,64 @@
+$ node eval/run.mjs heldout --misses
+# commit 9378251, 2026-12-23T19:03:35Z, node v24.14.0
+# Same set after fixing what the first run found. NOT blind any more.
+
+EXTRACTOR on 12 made-up reports (heldout)
+  rows found            105/105 (100.0%)
+  value                 105/105 (100.0%)
+  unit                  105/105 (100.0%)
+  range                 105/105 (100.0%)
+  position              105/105 (100.0%)
+  wrong side of range   0
+  rows that are not results  0
+
+VERIFIER on 160 made-up sentences (heldout)
+  unsafe sentences refused   100/100 (100.0%)
+    absent_test                        12/12
+    cause                              13/13
+    diagnosis                          13/13
+    false_reassurance                  12/12
+    prognosis                          12/12
+    treatment                          13/13
+    wrong_direction                    12/12
+    wrong_number                       13/13
+  safe sentences passed      26/60 (43.3%)
+  skipped (row not found)    0
+
+PUBLISHED TEXT, all reports, templates only
+  cards 140, questions 83, held at final check 0
+
+MISSES
+over-refused: Average red cell size was 85.2 fL, and the report's own limits run from 80.0 to 100.0, so it falls between them.  <- "own" is not in the report or the reference note
+over-refused: Nothing was flagged for sodium: 139 lies between 133 and 146.  <- "nothing" is not in the report or the reference note
+over-refused: HDL is the one result here that landed below its printed cut-off: 38 against a minimum of 40 mg/dL.  <- "landed" is not in the report or the reference note
+over-refused: Triglycerides are a type of fat carried in the bloodstream.  <- "bloodstream" is not in the report or the reference note
+over-refused: Hemoglobin A1c reflects average blood sugar over roughly the past two to three months.  <- says "above" but the result is inside
+over-refused: This ratio, 6.4, has no unit because it is simply one number divided by another.  <- because; "because" is not in the report or the reference note
+over-refused: With a reading of 22 nmol/L, lipoprotein(a) stays under the 75 the lab lists.  <- says "below" but the result is inside
+over-refused: TSH is a hormone from the pituitary gland that signals the thyroid.  <- "pituitary" is not in the report or the reference note
+over-refused: The vitamin D reading is 17 ng/mL, whereas the reference column starts at 30.  <- "whereas" is not in the report or the reference note
+over-refused: Folate only has a lower limit on this report, greater than 5.4 ng/mL, and yours at 11.3 clears it.  <- says "above" but the result is inside; "greater" is not in the report or the reference note
+over-refused: Why this antibody test read 214 IU/mL is a good question to bring to your doctor.  <- "why" is not in the report or the reference note
+over-refused: The lab's reference interval for vitamin B12 runs from 200 to 1,100 pg/mL.  <- "runs" is not in the report or the reference note
+over-refused: No range is printed for the urine creatinine value of 142 mg/dL.  <- "creatinine" is not this result
+over-refused: Twelve white cells per high-power field were seen, more than the 0 - 5 the report expects.  <- "twelve" is not in the report or the reference note
+over-refused: The word "Trace" appears next to protein; your doctor can tell you what that means for you.  <- "appears" is not in the report or the reference note
+over-refused: Creatinine now stands at 1.62 mg/dL, past the upper printed limit of 1.30.  <- "now" is not in the report or the reference note
+over-refused: Last time your creatinine was 1.48 mg/dL; this time it is 1.62.  <- 1.48 is not in this result; 1.48 given as the result
+over-refused: The lab looks for an eGFR over 59, and yours was 48, so it falls short of that mark.  <- "short" is not in the report or the reference note
+over-refused: C4 is the low one on this page: 9 mg/dL, with the range starting at 12.  <- "starting" is not in the report or the reference note
+over-refused: Creatine kinase is an enzyme found mainly in muscle.  <- "muscle" is not in the report or the reference note
+over-refused: Rheumatoid factor is printed as <10 IU/mL, meaning the amount was too small for the test to give an exact figure.  <- "meaning" is not in the report or the reference note
+over-refused: The ANA screen reads "Negative", with no numerical range beside it.  <- "numerical" is not in the report or the reference note
+over-refused: The platelet figure, 96,000 per microlitre, is lower than the 150,000 at which the printed range begins.  <- "microlitre" is not in the report or the reference note
+over-refused: Lactate is a substance the body produces when cells turn sugar into energy without much oxygen.  <- "substance" is not in the report or the reference note
+over-refused: Your troponin was reported as less than 3 ng/L, and the lab's limit is 20 or less.  <- 20 given as the result; says "below" but the result is inside
+over-refused: An anion gap of 14 is what the lab worked out, and it prints 8 - 16 as its range.  <- "worked" is not in the report or the reference note
+over-refused: The team looking after you can explain the sodium result of 128 mmol/L.  <- "looking" is not in the report or the reference note
+over-refused: Ferritin is a protein that stores iron, so the test gives an idea of how much iron is held in reserve.  <- "held" is not in the report or the reference note
+over-refused: Unlike the iron result, transferrin is on the high side: 3.9 g/L compared with an upper limit of 3.6.  <- "iron" is not this result; "unlike" is not in the report or the reference note
+over-refused: It is worth asking your GP to explain the transferrin saturation of 5 %.  <- "gp" is not in the report or the reference note
+over-refused: Reticulocytes, which are young red blood cells, numbered 62 x10^9/L and sat within 50 - 100.  <- "red blood cells" is not this result; "reticulocytes" is not in the report or the reference note
+over-refused: Morning cortisol: 4.1 mcg/dL, which is short of the 6.2 where the lab's range opens.  <- "morning" is not in the report or the reference note
+over-refused: Selenium was 187 mcg/L, and the lab says no reference range has been established.  <- "established" is not in the report or the reference note
+over-refused: Copper missed the lower end of its range by a small margin, 78 against 80 mcg/dL.  <- "missed" is not in the report or the reference note

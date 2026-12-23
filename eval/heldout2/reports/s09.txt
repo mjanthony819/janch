@@ -1,0 +1,33 @@
+              MERANTI BAY MEDICAL CENTRE - LABORATORY (fictional)
+   Name: LIM-SANTIAGO, Rafael       Sex/Age: M / 55       Ward: Day Unit 2
+   Accession: MB-261215-0093        Drawn: 15 Dec 2026 14:10
+
+   CARDIAC
+   1. Troponin I (high sens.)            11 ng/L
+        Ref: <= 34
+   2. NT-proBNP                          96 pg/mL
+        Ref: < 125
+   3. Creatine Kinase                    1240 U/L   [HIGH]
+        Ref (Male): 39 - 308
+        Ref (Female): 26 - 192
+
+   COAGULATION
+   4. D-Dimer                            0.83 mg/L FEU   [HIGH]
+        Ref: < 0.50
+   5. Prothrombin Time                   12.4 sec
+        Ref: 11.0 - 13.5
+   6. aPTT                               41.7 sec   [HIGH]
+        Ref: 25.0 - 36.5
+   7. Fibrinogen                         3.1 g/L
+        Ref: 2.0 - 4.0
+
+   CHEMISTRY
+   8. Magnesium                          0.61 mmol/L   [LOW]
+        Ref: 0.70 - 1.00
+   9. Lactate                            1.2 mmol/L
+        Ref: 0.5 - 2.2
+  10. Homocysteine                       16.8 umol/L   [HIGH]
+        Ref: 5.0 - 15.0
+
+   Remarks: Item 6 repeated on a second tube, 41.2 on repeat; first reading reported.
+   -- printed 15/12/2026 16:47 -- terminal 7 --

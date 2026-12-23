@@ -9,7 +9,11 @@ export async function loadNodeModel({ id = MODEL.id, dtype = MODEL.dtype.cpu } =
     throw new Error('The local model needs one package. Run "npm install" first, or leave out --model.');
   }
   if (process.env.READBACK_MODEL_CACHE) lib.env.cacheDir = process.env.READBACK_MODEL_CACHE;
-  const generator = await lib.pipeline('text-generation', id, { dtype, device: 'cpu' });
+  const generator = await lib.pipeline('text-generation', id, {
+    dtype,
+    device: 'cpu',
+    session_options: { intraOpNumThreads: 4 }, // more threads were no faster when timed
+  });
   return {
     name: `${id} (${dtype}, cpu)`,
     async generate(prompt) {

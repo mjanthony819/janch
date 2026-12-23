@@ -9,8 +9,9 @@ export const MODEL = {
   megabytes: { webgpu: 483, wasm: 512, cpu: 512 },
 };
 
-export const toMessages = ({ system, user }) => [
+export const toMessages = ({ system, examples = [], user }) => [
   { role: 'system', content: system },
+  ...examples.flatMap(([q, a]) => [{ role: 'user', content: q }, { role: 'assistant', content: a }]),
   { role: 'user', content: user },
 ];
 

@@ -42,7 +42,7 @@ export function templateFor(f, notes = []) {
 
 export async function draft(f, notes, { model, rejected = [] }) {
   const reply = await model.generate(writerPrompt(f, position(f), notes[0], rejected));
-  return splitSentences(reply.split(/\n\s*\n|FACTS|ANSWER/)[0]).slice(0, 4).map((text) => ({ role: 'model', text }));
+  return splitSentences(reply.split(/\n\s*\n/)[0]).slice(0, 4).map((text) => ({ role: 'model', text }));
 }
 
 /** Split into sentences without breaking decimals such as 10.2 or "1.73". */
