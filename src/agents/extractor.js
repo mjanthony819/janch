@@ -26,7 +26,8 @@ const UNIT = new RegExp(
     String.raw`(?:x\s*)?10\s*(?:\^|\*|E|\*\*)\s*\d{1,2}\s*\/\s*[µμu]?[lL]`,
     String.raw`(?:x\s*)?10[³⁶⁹]\s*\/\s*[µμu]?[lL]`,
     String.raw`(?:thou|mill|million|cells|lakhs?|K|M)\s*\/\s*(?:[µμu]L|mm3|mm\^3|mcL|cumm|cu\.?\s?mm)`,
-    String.raw`(?:g|mg|[µμu]g|mcg|ng|pg|mmol|[µμu]mol|nmol|pmol|mol|[µμu]?IU|m?IU|m?U|[µμu]U|mEq|meq|kU)\s*\/\s*(?:dL|dl|DL|L|l|mL|ml|mol|mmol|g|24\s?h|day)`,
+    String.raw`(?:g|mg|[µμu]g|mcg|ng|pg|mmol|[µμu]mol|nmol|pmol|mol|[µμu]?IU|m?IU|m?U|[µμu]U|mEq|meq|kU)\s*\/\s*(?:dL|dl|DL|L|l|mL|ml|mol|mmol|g|24\s?h|day)(?:\s+(?:FEU|DDU))?`,
+    String.raw`\/\s*(?:[µμu]L|HPF|LPF|mm3|cumm)`,
     String.raw`mm\s*\/\s*(?:1st\s*)?(?:hr|h|hour)`,
     String.raw`(?:fL|fl|pg|seconds|secs?|ratio|mOsm\/kg)\b`,
     '%',
@@ -36,8 +37,17 @@ const RANGE_TWO = new RegExp(`(?<![\\w.,])(${NUM})\\s*(?:-|–|—|to)\\s*(${NUM
 const RANGE_ONE = new RegExp(`(<=|>=|≤|≥|<|>|\\bup to|\\bless than|\\bgreater than|\\bmore than|\\bunder|\\bover|\\bbelow|\\babove)\\s*(${NUM})(?![\\w])`, 'i');
 const FLAG = /(?<![\w/.%+-])(critical high|critical low|critical|panic|high|low|abnormal|normal|HH|LL|H|L|N|A)\b\*?(?![/\w-])/i;
 const FLAG_AT_END = /[\s(*[]+(critical high|critical low|critical|high|low|HH|LL|H|L)\s*[)\]*:]*\s*$/;
-const VALUE = new RegExp(`(?<![\\w.,/^-])(<=|>=|≤|≥|<|>)?\\s*(${NUM})(?!\\d)(?![\\w,.]*[A-Za-z_])(?!-[A-Za-z])(?!\\s*(?:-|–|to)\\s*\\d)`, 'g');
-const WORD_RESULT = /(?:\s{2,}|[:|\t]\s*)(negative|positive|not detected|detected|non-reactive|reactive|trace|nil|absent|present|none seen)\b/i;
+const VALUE = new RegExp(`(?<![\\w.,/^-])(<=|>=|≤|≥|<|>)?\\s*(${NUM})(?![.,]?\\d)(?![\\w,.]*[A-Za-z_])(?!-[A-Za-z])(?!\\s*(?:-|–|to)\\s*\\d)`, 'g');
+const WORDS = 'negative|positive|not detected|detected|non-reactive|reactive|trace|nil|absent|present|none seen|small|moderate|large|clear|cloudy|pale yellow|yellow|amber';
+const WORD_RESULT = new RegExp(`(?:\\s{2,}|[:|\\t]\\s*)(${WORDS})\\b`, 'i');
+const WORD_RANGE = new RegExp(`^[\\s|(:]*(?:ref\\w*:?\\s*)?(${WORDS})\\b`, 'i');
+
+// Reference notes describe blood tests. In a urine section the same name is a
+// different test, so only the urine notes may be used there.
+const URINE = /\burin(?:e|ary|alysis)\b/i;
+const NOT_BLOOD = /\b(?:urin(?:e|ary)|csf|stool|faecal|fecal|saliva|sputum|fluid)\b/i;
+const URINE_TESTS = new Set(['specific-gravity', 'acr']);
+const BLOOD_HEADING = /\b(?:blood|serum|plasma|ha?ematology|chemistry|cbc)\b/i;
 
 export async function extract(board, { model = null } = {}) {
   const text = board.read('report').text;
@@ -45,6 +55,8 @@ export async function extract(board, { model = null } = {}) {
   const findings = [];
   const unread = [];
   let section = null;
+  let urine = false;
+  let rangeFirst = false;
 
   for (let i = 0; i < lines.length; i++) {
     const { raw, start } = lines[i];
@@ -52,20 +64,35 @@ export async function extract(board, { model = null } = {}) {
 
     const head = raw.match(/^\s*(findings|impression|conclusion|opinion|interpretation|summary|technique|history|indication|clinical (?:history|details|information)|comparison|examination|exam|procedure)\s*:?\s*/i);
     if (head) section = head[1].toLowerCase();
-    if (ADMIN.test(raw) || HEADER.test(raw)) continue;
+    if (HEADER.test(raw)) {
+      const low = raw.toLowerCase();
+      const range = low.search(/\b(?:range|reference|interval|expected)\b/);
+      rangeFirst = range >= 0 && range < low.search(/\b(?:result|value)\b/);
+      continue;
+    }
+    // "Specimen: Urine" or a heading such as URINALYSIS, not a result row.
+    if (!/\s{2,}\S*\d/.test(raw) || /^\s*specimen/i.test(raw)) {
+      if (URINE.test(raw)) urine = true;
+      else if (BLOOD_HEADING.test(raw)) urine = false;
+    }
+    if (ADMIN.test(raw)) continue;
     if (INSTRUCTION.test(raw)) {
       board.log('extractor', 'skipped a line that reads as an instruction to a computer', { line: i + 1 });
       continue;
     }
 
-    let row = readRow(raw);
-    // Some PDFs put the result on the line after the test name.
-    if (!row && !/\d/.test(raw) && findTest(clean(raw)) && lines[i + 1] && /^\s*[<>≤≥]?\s*\d/.test(lines[i + 1].raw)) {
+    let row = rangeFirst ? readRangeFirst(raw) : readRow(raw);
+    // Some layouts put the result on the line after the test name.
+    const below = lines[i + 1]?.raw ?? '';
+    const looksLikeName = !row && !/[:.]\s*$/.test(raw) && !/(?:^|\s)[<>]?\d/.test(raw) && clean(raw).split(' ').length <= 6;
+    const looksLikeValue = /^\s*[<>≤≥]?\s*\d/.test(below) || new RegExp(`^\\s{2,}(?:${WORDS})\\b`, 'i').test(below);
+    if (looksLikeName && looksLikeValue && (findTest(clean(raw)) || /^\s{2,}/.test(below))) {
       const joined = text.slice(start, lines[i + 1].start + lines[i + 1].raw.length);
       row = readRow(joined);
       if (row) i++;
     }
     if (row) {
+      if ((urine || NOT_BLOOD.test(row.name.text)) && !URINE_TESTS.has(row.testId)) row.testId = null;
       findings.push(finish(row, start, i, 'rules'));
       continue;
     }
@@ -115,7 +142,7 @@ function splitLines(text) {
 const clean = (s) => s.replace(/[|:\t*]+/g, ' ').replace(/\.{2,}/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Read one row. Offsets are relative to the row. Returns null if it is not a result. */
-export function readRow(raw) {
+export function readRow(raw, { force = false } = {}) {
   const candidates = [...raw.matchAll(VALUE)].map((m) => {
     const lead = m[0].length - m[0].trimStart().length;
     return { at: m.index + lead, end: m.index + m[0].length, comparator: m[1], digits: m[2] };
@@ -134,7 +161,7 @@ export function readRow(raw) {
   const known = findTest(pick.name.text);
   const rest = raw.slice(pick.end);
   const parts = readRest(rest, pick.end);
-  if (!known && !parts.unit && !parts.range) return null;
+  if (!known && !parts.unit && !parts.range && !force) return null;
   if (!known && pick.name.text.split(' ').length > 6) return null;
 
   return {
@@ -151,13 +178,35 @@ export function readRow(raw) {
   };
 }
 
+/** For tables whose heading puts the range before the result. */
+function readRangeFirst(raw) {
+  let left = raw;
+  const cut = (re) => {
+    const m = left.match(re);
+    if (!m) return null;
+    left = left.slice(0, m.index) + ' '.repeat(m[0].length) + left.slice(m.index + m[0].length);
+    return span(raw, m.index, m.index + m[0].length);
+  };
+  const two = left.match(RANGE_TWO);
+  const range = two ? cut(RANGE_TWO) : cut(RANGE_ONE);
+  const unit = cut(UNIT);
+  const row = readRow(left, { force: !!(range || unit) });
+  if (!row) return null;
+  if (range) { row.range = range; row.limits = readRest(range.text, 0).limits ?? {}; }
+  row.unit ??= unit;
+  return row;
+}
+
 function readWordRow(raw) {
   const m = raw.match(WORD_RESULT);
   if (!m) return null;
   const at = m.index + m[0].length - m[1].length;
   const name = nameBefore(raw, at);
   if (!name || name.text.split(' ').length > 5) return null;
-  return { testId: findTest(name.text)?.id ?? null, name, value: span(raw, at, at + m[1].length), comparator: null, number: null, unit: null, range: null, limits: {}, flag: null, extraNumbers: 0 };
+  const end = at + m[1].length;
+  const r = raw.slice(end).match(WORD_RANGE);
+  const rEnd = r && end + r.index + r[0].length;
+  return { testId: findTest(name.text)?.id ?? null, name, value: span(raw, at, end), comparator: null, number: null, unit: null, range: r ? span(raw, rEnd - r[1].length, rEnd) : null, limits: {}, flag: name.flag ?? null, extraNumbers: 0 };
 }
 
 function nameBefore(raw, at) {

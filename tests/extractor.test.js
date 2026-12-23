@@ -15,7 +15,7 @@ const cases = [
   ['25-Hydroxy Vitamin D\t18\tng/mL\t30-100', ['25-Hydroxy Vitamin D', '18', 'ng/mL', '30-100', null]],
   ['HbA1c 6.1 % < 5.7', ['HbA1c', '6.1', '%', '< 5.7', null]],
   ['Free T4 ..... 1.2 ng/dL 0.8 to 1.8', ['Free T4', '1.2', 'ng/dL', '0.8 to 1.8', null]],
-  ['WBC 14,200 /uL 4,500 - 11,000 HIGH', ['WBC', '14,200', null, '4,500 - 11,000', 'HIGH']],
+  ['WBC 14,200 /uL 4,500 - 11,000 HIGH', ['WBC', '14,200', '/uL', '4,500 - 11,000', 'HIGH']],
   ['WBC 6.8 x10^3/uL 4.0-11.0', ['WBC', '6.8', 'x10^3/uL', '4.0-11.0', null]],
   ['eGFR 88 mL/min/1.73m2 >60', ['eGFR', '88', 'mL/min/1.73m2', '>60', null]],
   ['Glucose H 105 mg/dL 70-99', ['Glucose', '105', 'mg/dL', '70-99', 'H']],
@@ -60,4 +60,15 @@ test('a model proposal is used only if it is literally in the row', async () => 
   assert.equal(good.findings[0].by, 'model');
   const invented = await extractFrom(line, { generate: async () => 'Sweat test | 95 | mmol/L | 0-29' });
   assert.equal(invented.findings.length, 0);
+});
+
+test('reads tables that print the range before the result', async () => {
+  const { findings: [a, b] } = await extractFrom('Analyte\tReference\tUnits\tResult\tNote\nFree T4\t0.80 - 1.80\tng/dL\t0.91\t\nFolate, Serum\t>5.4\tng/mL\t11.3\n');
+  assert.deepEqual([a.value, a.low, a.high, a.unit], [0.91, 0.8, 1.8, 'ng/dL']);
+  assert.deepEqual([b.value, b.low, b.high], [11.3, 5.4, null]);
+});
+
+test('blood notes are never attached to urine results', async () => {
+  const { findings } = await extractFrom('Specimen: Urine\nGlucose     Negative    Negative\nSpecific Gravity   1.020   1.005 - 1.030\n\nCHEMISTRY\nGlucose   90  mg/dL  70-99\nCreatinine, Urine  142  mg/dL\n');
+  assert.deepEqual(findings.map((f) => f.testId), [null, 'specific-gravity', 'glucose', null]);
 });

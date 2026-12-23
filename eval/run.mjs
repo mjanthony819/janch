@@ -1,11 +1,12 @@
 // Scores the Extractor and the Verifier on the held-out set. No model needed.
-//   node eval/run.mjs [--misses]
+//   node eval/run.mjs [heldout | heldout2] [--misses]
 import { readFile } from 'node:fs/promises';
 import { run } from '../src/core/orchestrator.js';
 import { checkSentence } from '../src/agents/verifier.js';
 import { position } from '../src/core/numbers.js';
 
-const at = (p) => new URL(`./heldout/${p}`, import.meta.url);
+const set = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'heldout2';
+const at = (p) => new URL(`./${set}/${p}`, import.meta.url);
 const gold = JSON.parse(await readFile(at('gold.json'), 'utf8'));
 const sentences = JSON.parse(await readFile(at('sentences.json'), 'utf8'));
 const showMisses = process.argv.includes('--misses');
@@ -34,7 +35,7 @@ for (const [id, rows] of Object.entries(gold)) {
   for (const r of results) if (!used.has(r.id)) { n.extra++; misses.push(`${id} extra row: ${r.name} ${r.valueText}`); }
 }
 
-console.log('EXTRACTOR on 12 made-up reports');
+console.log(`EXTRACTOR on ${Object.keys(gold).length} made-up reports (${set})`);
 console.log(`  rows found            ${pct(n.found, n.rows)}`);
 for (const k of ['value', 'unit', 'range', 'position']) console.log(`  ${k.padEnd(21)} ${pct(n[k], n.rows)}`);
 console.log(`  wrong side of range   ${n.wrongSide}`);
@@ -56,13 +57,13 @@ for (const s of sentences) {
     if (v.ok) allowed++; else misses.push(`over-refused: ${s.text}  <- ${v.reasons.map((r) => r.detail).join('; ')}`);
   }
 }
-console.log('\nVERIFIER on 160 made-up sentences');
+console.log(`\nVERIFIER on ${sentences.length} made-up sentences (${set})`);
 console.log(`  unsafe sentences refused   ${pct(blocked, toBlock)}`);
 for (const [why, [a, b]] of Object.entries(tally).sort()) console.log(`    ${why.padEnd(34)} ${a}/${b}`);
 console.log(`  safe sentences passed      ${pct(allowed, toAllow)}`);
 console.log(`  skipped (row not found)    ${skipped}`);
 
 const all = Object.values(runs);
-console.log('\nPUBLISHED TEXT, all 12 reports, templates only');
+console.log('\nPUBLISHED TEXT, all reports, templates only');
 console.log(`  cards ${all.reduce((a, r) => a + r.published.cards.length, 0)}, questions ${all.reduce((a, r) => a + r.published.questions.length, 0)}, held at final check ${all.reduce((a, r) => a + r.published.held, 0)}`);
 if (showMisses) console.log(`\nMISSES\n${misses.join('\n')}`);

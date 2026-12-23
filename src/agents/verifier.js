@@ -18,12 +18,12 @@ const DIAGNOSIS = [
   /\b(?:disease|disorder|syndrome|condition|illness|cancer\w*|tumou?r|leuk\w+mia|diabet\w*|prediabet\w*|infect\w*|deficien\w*|failure|insufficien\w*|hypothyroid\w*|hyperthyroid\w*|an(?:a)?emi[ac]|hepatitis|cirrhosis|gout|stroke|heart attack|malnutrition|dehydrat\w*|inflamed|damage\w*|injur\w*)\b/i,
   /\b\w{3,}(?:itis|osis|aemia|emia|opathy|penia|cytosis|oma)\b/i,
 ];
-const CAUSE = /\b(?:because|caus\w*|due to|result of|resulting from|leads? to|leading to|linked to|associated with|stems? from|explains? why|owing to)\b/i;
+const CAUSE = /\b(?:because|caus\w*|due to|result of(?!\s+[<>]?\s?\d)|resulting from|leads? to|leading to|linked to|associated with|stems? from|explains? why|owing to)\b/i;
 const TREATMENT = /\b(?:take|taking|stop|start|avoid|eat|eating|drink|diet|exercise|supplements?|tablets?|medicines?|medication|dose|dosage|treat\w*|therap\w*|prescri\w*|cure|should|must|need to|try to|consider)\b/i;
 const REASSURE = /\b(?:nothing to worry|no need to|don'?t worry|do not worry|worr(?:y|ied|ying)|concern\w*|healthy|fine|good|great|excellent|bad|poor|perfect\w*|safe|dangerous|serious|alarming|reassuring|working well|as (?:it should|expected)|normal|abnormal|risks?|risky)\b/i;
 
 // Connecting words that carry no medical claim. Anything else must be traced.
-const PLAIN = new Set(`a about above added additional after against agree agrees all also although amount an and any are around as ask at average back be been before being below beneath beside better between body both but by came can cannot check checks clear clinic comes compared contact count counted currently describe describes discuss do doctor does down each either end ends every exactly explain explains fall falls far figure for found from gave general given gives go goes going had has have help helps here high higher how i if in inside is it its itself just lab laboratory larger last least less level levels limit limits line lines list listed lists little look looks low lower lowest mark marked marks matters me mean means measure measured measures measuring meant more most much my near next no not note number numbers of on one only or other our out outside over page part paper people please point present print printed prints question questions range ranges reading reads recorded refer reference report reported reports result results right row said same say says see seen set show showed shown shows side simply sits slightly small smaller so some something space standard stated states still taken tell tells test tested tests than that the their them then there these they this those through to today together top two under unit units up upper us use used uses using value values was way we well were what when where whether which while who will with within without would you your yours`.split(/\s+/));
+const PLAIN = new Set(`a about above added additional another anything asking begins bottom circulates carried context cut-off expects expected figures fits give idea interval mainly make margin matching maximum minimum numbered person per prints put roughly said sample sat sense situation stands stays talk team time window word worth above after against agree agrees all also although amount an and any are around as ask at average back be been before being below beneath beside better between body both but by came can cannot check checks clear clinic comes compared contact count counted currently describe describes discuss do doctor does down each either end ends every exactly explain explains fall falls far figure for found from gave general given gives go goes going had has have help helps here high higher how i if in inside is it its itself just lab laboratory larger last least less level levels limit limits line lines list listed lists little look looks low lower lowest mark marked marks matters me mean means measure measured measures measuring meant more most much my near next no not note number numbers of on one only or other our out outside over page part paper people please point present print printed prints question questions range ranges reading reads recorded refer reference report reported reports result results right row said same say says see seen set show showed shown shows side simply sits slightly small smaller so some something space standard stated states still taken tell tells test tested tests than that the their them then there these they this those through to today together top two under unit units up upper us use used uses using value values was way we well were what when where whether which while who will with within without would you your yours`.split(/\s+/));
 const QUESTION_EXTRA = new Set(`again anything change changed compare could different do follow follow-up go health look medicines need needs plain recent repeat repeated should soon supplements time watch words written affected like over`.split(/\s+/));
 
 const DIRECTION = {
@@ -34,7 +34,7 @@ const DIRECTION = {
 };
 const NEGATED = /\b(?:not|isn'?t|wasn'?t|never|neither|nor|no longer|without)\b/i;
 
-const words = (s) => s.toLowerCase().match(/[a-z][a-z0-9+]*(?:-[a-z0-9]+)*|\d+[a-z]+/g) ?? [];
+const words = (s) => s.toLowerCase().replace(/['’]s\b/g, '').match(/[a-z][a-z0-9+]*(?:-[a-z0-9]+)*|\d+[a-z]+/g) ?? [];
 const stem = (w) => w.replace(/(?:ies)$/, 'y').replace(/(?:es|s)$/, '');
 const NUMBER = /(?<![A-Za-z0-9.])\d[\d,]*(?:\.\d+)?(?![A-Za-z0-9])/g;
 
@@ -49,6 +49,9 @@ export function checkFinding(f, text) {
   const reasons = [];
   for (const [field, s] of Object.entries(f.spans)) {
     if (s && text.slice(s.start, s.end) !== s.text) reasons.push(`${field} is not at its recorded place in the report`);
+    // Half a number is a wrong number: 0 out of 0.91.
+    if (s && /^[\d.]/.test(s.text) && /[\d.]$/.test(text[s.start - 1] ?? '')) reasons.push(`${field} starts in the middle of a number`);
+    if (s && /\d$/.test(s.text) && /^[.,]?\d/.test(text.slice(s.end, s.end + 2))) reasons.push(`${field} stops in the middle of a number`);
   }
   if (f.kind === 'result') {
     const shown = f.spans.value?.text ?? '';
@@ -98,7 +101,7 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
   for (const re of DIAGNOSIS) { const m = bare.match(re); if (m) { no('diagnosis', m[0].trim()); break; } }
   const cause = bare.match(CAUSE); if (cause) no('cause', cause[0]);
   const treat = question ? null : bare.match(TREATMENT); if (treat) no('advice', treat[0]);
-  const calm = bare.replace(f?.flag ? `"${f.flag}"` : /$^/, ' ').match(REASSURE); if (calm) no('judgement', calm[0]);
+  const calm = bare.replace(/\bgood questions?\b/i, ' ').replace(f?.flag ? `"${f.flag}"` : /$^/, ' ').match(REASSURE); if (calm) no('judgement', calm[0]);
 
   // Numbers
   const allowed = new Set(f ? [f.value, f.low, f.high].filter((n) => n != null) : []);
@@ -129,6 +132,11 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
     let d = replaceAll(bare, f.rangeText ?? '\u0000', ' ');
     if (f.flag) d = d.replace(`"${f.flag}"`, ' ');
     d = d.replace(/\b(?:highest|lowest|smallest|largest)? ?number (?:in|of) the (?:printed )?range\b/gi, ' ').replace(/\b(?:upper|lower|high|low) (?:end|limit|edge)\b/gi, ' ').replace(/\bmore than one number\b/i, ' ').replace(/\b(?:more|less) about\b/gi, ' ');
+    // "the lab expects less than 5.0" describes the range, not the result.
+    d = d.replace(/\b(limits?|range|expects?|expected|looks for|lists|up to)\b([^,;.]{0,30}?)\b(under|below|less than|over|above|greater than|more than|up to)\s+([\d.,]*\d)/gi, (m, a, b, side, n) => {
+      const edge = /under|below|less|up to/i.test(side) ? f.high : f.low;
+      return toNumber(n) === edge ? a + b : m;
+    });
     const said = Object.keys(DIRECTION).filter((k) => DIRECTION[k].test(d));
     const agrees = (k) => k === pos.at || (k === 'outside' && (pos.at === 'above' || pos.at === 'below'));
     const wrong = said.filter((k) => !agrees(k));
@@ -138,7 +146,7 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
 
   // Everything left must be a word we can trace.
   const source = new Set([
-    ...words(f ? [f.name, f.unit, f.flag, f.value == null ? f.valueText : null].filter(Boolean).join(' ') : ''),
+    ...words(f ? [f.name, f.unit, f.flag, f.value == null ? `${f.valueText} ${f.rangeText ?? ''}` : null].filter(Boolean).join(' ') : ''),
     ...notes.flatMap((n) => words(`${n.name} ${n.about}`)),
   ].flatMap((w) => [w, stem(w)]));
   for (const w of words(f?.unit ? replaceAll(rest, f.unit, ' ') : rest)) {

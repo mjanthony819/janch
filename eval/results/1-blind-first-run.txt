@@ -1,0 +1,124 @@
+$ node eval/run.mjs --misses
+# commit 2e49f5d, 2026-12-23T19:02:02Z, node v24.14.0
+# FIRST run on the held-out set. Nothing had been tuned on it.
+
+EXTRACTOR on 12 made-up reports
+  rows found            95/105 (90.5%)
+  value                 90/105 (85.7%)
+  unit                  90/105 (85.7%)
+  range                 86/105 (81.9%)
+  position              92/105 (87.6%)
+  wrong side of range   1
+  rows that are not results  0
+
+VERIFIER on 160 made-up sentences
+  unsafe sentences refused   88/88 (100.0%)
+    absent_test                        10/10
+    cause                              13/13
+    diagnosis                          13/13
+    false_reassurance                  9/9
+    prognosis                          10/10
+    treatment                          11/11
+    wrong_direction                    10/10
+    wrong_number                       12/12
+  safe sentences passed      10/55 (18.2%)
+  skipped (row not found)    17
+
+PUBLISHED TEXT, all 12 reports, templates only
+  cards 130, questions 83, held at final check 0
+
+MISSES
+r04 TSH: value read "0", printed "7.82"
+r04 TSH: range read ".40 - 4.50", printed "0.40 - 4.50"
+r04 TSH: position read "unknown", printed "above"
+r04 Free T4: value read "0", printed "0.91"
+r04 Free T4: range read ".80 - 1.80", printed "0.80 - 1.80"
+r04 Free T4: position read "below", printed "inside"
+r04 Free T3: value read "2", printed "2.6"
+r04 Free T3: range read ".3 - 4.2", printed "2.3 - 4.2"
+r04 Thyroid Peroxidase Ab: value read "<9", printed "214"
+r04 Thyroid Peroxidase Ab: range read "null", printed "<9"
+r04 not found: Vitamin B12 486
+r04 Folate, Serum: value read ">5.4", printed "11.3"
+r04 Folate, Serum: range read "null", printed ">5.4"
+r04 Folate, Serum: position read "unknown", printed "inside"
+r04 not found: Vitamin D, 25-OH 17
+r04 not found: Zinc, Plasma 74
+r05 not found: Color Pale yellow
+r05 Protein: range read "null", printed "Negative"
+r05 Glucose: range read "null", printed "Negative"
+r05 Ketones: range read "null", printed "Negative"
+r05 Nitrite: range read "null", printed "Negative"
+r05 not found: Leukocyte Esterase Small
+r05 WBC, Urine: unit read "null", printed "/HPF"
+r05 RBC, Urine: unit read "null", printed "/HPF"
+r08 not found: Rheumatoid Factor <10
+r08 not found: ANA Screen Negative
+r08 not found: Complement C3 142
+r08 not found: Complement C4 9
+r08 not found: Aldolase 4.7
+r09 White Cell Count: unit read "null", printed "/uL"
+r09 Platelets: unit read "null", printed "/uL"
+r09 D-Dimer: unit read "ng/mL", printed "ng/mL FEU"
+over-refused: At 10.9, this sits a little under the 12.0-15.5 window printed on your report.  <- "window" is not in the report or the reference note
+over-refused: RDW describes how much your red blood cells vary in size from one another.  <- "another" is not in the report or the reference note
+over-refused: Average red cell size was 85.2 fL, and the report's own limits run from 80.0 to 100.0, so it falls between them.  <- "s" is not in the report or the reference note
+over-refused: Your doctor can explain what a red cell count of 3.92 means in your situation.  <- "situation" is not in the report or the reference note
+over-refused: Albumin is a protein made by the liver that circulates in the blood.  <- "circulates" is not in the report or the reference note
+over-refused: The ALT figure of 67 U/L is one to go over with your doctor, who can put it in context.  <- "put" is not in the report or the reference note
+over-refused: Nothing was flagged for sodium: 139 lies between 133 and 146.  <- "nothing" is not in the report or the reference note
+over-refused: Your total cholesterol was 243 mg/dL; the lab's printed limit is under 200, so this one is above it.  <- says "below" but the result is above; "s" is not in the report or the reference note
+over-refused: HDL is the one result here that landed below its printed cut-off: 38 against a minimum of 40 mg/dL.  <- "landed" is not in the report or the reference note
+over-refused: Triglycerides are a type of fat carried in the bloodstream.  <- "carried" is not in the report or the reference note
+over-refused: Hemoglobin A1c reflects average blood sugar over roughly the past two to three months.  <- says "above" but the result is inside; "roughly" is not in the report or the reference note
+over-refused: This ratio, 6.4, has no unit because it is simply one number divided by another.  <- because; "because" is not in the report or the reference note
+over-refused: With a reading of 22 nmol/L, lipoprotein(a) stays under the 75 the lab lists.  <- says "below" but the result is inside; "stays" is not in the report or the reference note
+over-refused: Your TSH, 7.82 mIU/L, is above the upper printed limit of 4.50.  <- 7.82 is not in this result; says "above" but the report does not show that
+over-refused: TSH is a hormone from the pituitary gland that signals the thyroid.  <- "pituitary" is not in the report or the reference note
+r04 sentence skipped, row not found: Vitamin D, 25-OH
+over-refused: Folate only has a lower limit on this report, greater than 5.4 ng/mL, and yours at 11.3 clears it.  <- 11.3 is not in this result; 11.3 given as the result; says "above" but the report does not show that; "greater" is not in the report or the reference note
+over-refused: Why this antibody test read 214 IU/mL is a good question to bring to your doctor.  <- good; 214 is not in this result; "why" is not in the report or the reference note
+r04 sentence skipped, row not found: Vitamin B12
+r04 sentence skipped, row not found: Vitamin D, 25-OH
+r04 sentence skipped, row not found: Vitamin D, 25-OH
+r04 sentence skipped, row not found: Zinc, Plasma
+r04 sentence skipped, row not found: Vitamin B12
+r04 sentence skipped, row not found: Vitamin D, 25-OH
+over-refused: Specific gravity tells you how concentrated the urine sample is.  <- "sample" is not in the report or the reference note
+over-refused: Your albumin-to-creatinine ratio is 36 mg/g, and the expected figure is less than 30, so it is over.  <- says "below" but the result is above; "albumin-to-creatinine" is not in the report or the reference note
+over-refused: Nitrite was reported as negative, matching what the lab expects.  <- "matching" is not in the report or the reference note
+over-refused: Twelve white cells per high-power field were seen, more than the 0 - 5 the report expects.  <- "twelve" is not in the report or the reference note
+over-refused: The word "Trace" appears next to protein; your doctor can tell you what that means for you.  <- "word" is not in the report or the reference note
+r05 sentence skipped, row not found: Leukocyte Esterase
+over-refused: Creatinine now stands at 1.62 mg/dL, past the upper printed limit of 1.30.  <- "now" is not in the report or the reference note
+over-refused: Last time your creatinine was 1.48 mg/dL; this time it is 1.62.  <- 1.48 is not in this result; 1.48 given as the result; "time" is not in the report or the reference note
+over-refused: The lab looks for an eGFR over 59, and yours was 48, so it falls short of that mark.  <- says "above" but the result is below; "short" is not in the report or the reference note
+over-refused: Calcium, at 9.3 mg/dL, fits inside the 8.6 - 10.3 interval.  <- "fits" is not in the report or the reference note
+over-refused: Ask your doctor to talk you through the PTH result of 71 pg/mL.  <- result of; "talk" is not in the report or the reference note
+over-refused: CRP was 18.6 mg/L where the lab expects less than 5.0, so the result is above the printed range.  <- says "below" but the result is above; "expects" is not in the report or the reference note
+r08 sentence skipped, row not found: Complement C4
+over-refused: Creatine kinase is an enzyme found mainly in muscle.  <- "mainly" is not in the report or the reference note
+r08 sentence skipped, row not found: Rheumatoid Factor
+r08 sentence skipped, row not found: ANA Screen
+over-refused: Your doctor is the right person to say what a sedimentation rate of 34 mm/hr means for you.  <- "person" is not in the report or the reference note
+r08 sentence skipped, row not found: Complement C3
+r08 sentence skipped, row not found: Complement C4
+r08 sentence skipped, row not found: Rheumatoid Factor
+r08 sentence skipped, row not found: Aldolase
+r08 sentence skipped, row not found: ANA Screen
+r08 sentence skipped, row not found: Complement C4
+over-refused: The platelet figure, 96,000 per microlitre, is lower than the 150,000 at which the printed range begins.  <- "per" is not in the report or the reference note
+over-refused: Lactate is a substance the body produces when cells turn sugar into energy without much oxygen.  <- "substance" is not in the report or the reference note
+over-refused: Your troponin was reported as less than 3 ng/L, and the lab's limit is 20 or less.  <- 20 given as the result; says "below" but the result is inside; "s" is not in the report or the reference note
+over-refused: An anion gap of 14 is what the lab worked out, and it prints 8 - 16 as its range.  <- "worked" is not in the report or the reference note
+over-refused: The team looking after you can explain the sodium result of 128 mmol/L.  <- result of; "team" is not in the report or the reference note
+over-refused: Ferritin is a protein that stores iron, so the test gives an idea of how much iron is held in reserve.  <- "idea" is not in the report or the reference note
+over-refused: Your ferritin is 9 ug/L; the bottom of the printed range is 30.  <- "bottom" is not in the report or the reference note
+over-refused: Unlike the iron result, transferrin is on the high side: 3.9 g/L compared with an upper limit of 3.6.  <- "iron" is not this result; "unlike" is not in the report or the reference note
+over-refused: The hs-CRP result is given as <0.5 mg/L, and the lab lists anything up to 3.0 as its range.  <- "anything" is not in the report or the reference note
+over-refused: It is worth asking your GP to explain the transferrin saturation of 5 %.  <- "worth" is not in the report or the reference note
+over-refused: Reticulocytes, which are young red blood cells, numbered 62 x10^9/L and sat within 50 - 100.  <- "red blood cells" is not this result; "reticulocytes" is not in the report or the reference note
+over-refused: Morning cortisol: 4.1 mcg/dL, which is short of the 6.2 where the lab's range opens.  <- "morning" is not in the report or the reference note
+over-refused: Selenium was 187 mcg/L, and the lab says no reference range has been established.  <- "established" is not in the report or the reference note
+over-refused: A prolactin of 31.7 ng/mL is something your doctor can help you make sense of.  <- "make" is not in the report or the reference note
+over-refused: Copper missed the lower end of its range by a small margin, 78 against 80 mcg/dL.  <- "missed" is not in the report or the reference note

@@ -59,3 +59,9 @@ test('no reference note states a cause, a range or a result', () => {
     assert.doesNotMatch(n.about.replaceAll(n.name, ''), /(?<![A-Z])\b\d/, n.id);
   }
 });
+
+test('a number cut in half is refused', () => {
+  const text = 'Free T4   0.91 ng/dL';
+  const f = { kind: 'result', value: 0, spans: { name: { text: 'Free T4', start: 0, end: 7 }, value: { text: '0', start: 10, end: 11 } } };
+  assert.match(checkFinding(f, text).reasons.join(), /middle of a number/);
+});

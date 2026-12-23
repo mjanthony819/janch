@@ -29,6 +29,7 @@ export function templateFor(f, notes = []) {
   if (pos.conflict) s += `, but the range beside it (${f.rangeText}) and the mark "${f.flag}" do not agree. Ask the lab or your doctor which is right.`;
   else if (pos.from === 'range') s += pos.at === 'inside' ? `, which is inside the printed range (${f.rangeText}).` : `, which is ${pos.at} the printed range (${f.rangeText}).`;
   else if (pos.from === 'flag') s += `, and marks it "${f.flag}".`;
+  else if (f.rangeText && f.value == null) s += `, and prints "${f.rangeText}" as the range.`;
   else if (f.rangeText) s += `, with a printed range of ${f.rangeText}.`;
   else if (f.value == null) s += '.';
   else s += '. No range is printed beside it, so this page cannot say where it sits.';
