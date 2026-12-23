@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" font-family="Segoe UI, system-ui, sans-serif" font-size="17" fill="#17203a" role="img" aria-label="Architecture: report text goes to the Extractor, then the Verifier, Lookup, Writer and Questioner. Every draft goes through the Verifier, which alone can publish to the page.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17203a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a8201a"/></marker></defs>
+<rect width="1200" height="690" fill="#f4f6fa"/>
+<rect x="24" y="24" width="1152" height="528" rx="12" fill="#fff" stroke="#d3d9e6"/>
+<text x="44" y="56" fill="#56607a">Everything in this box runs in the patient's own browser tab</text>
+<g stroke="#2440b5" stroke-width="2" fill="#fff">
+<rect x="250" y="90" width="230" height="104" rx="8"/><rect x="250" y="246" width="230" height="104" rx="8"/><rect x="250" y="402" width="230" height="120" rx="8"/><rect x="560" y="402" width="230" height="120" rx="8"/></g>
+<rect x="560" y="90" width="230" height="260" rx="8" fill="#17203a"/>
+<rect x="44" y="90" width="136" height="104" rx="6" fill="#fdecef" stroke="#f0c9d1" stroke-width="2"/>
+<g font-weight="700" font-size="19"><text x="112" y="135" text-anchor="middle">Report</text><text x="268" y="122">1 Extractor</text><text x="268" y="278">2 Lookup</text><text x="268" y="434">4 Writer</text><text x="578" y="434">5 Questioner</text><text x="578" y="122" fill="#fff">3 Verifier</text></g>
+<text x="112" y="160" text-anchor="middle" font-size="15">text or PDF</text>
+<g font-size="15"><text x="268" y="148">Rows, values, ranges,</text><text x="268" y="168">each with its position</text>
+<text x="268" y="304">Plain note per test</text><text x="268" y="324">from the reference</text>
+<text x="268" y="460">One draft per finding.</text><text x="268" y="480">Local model, or</text><text x="268" y="500">templates</text>
+<text x="578" y="460">Questions for the</text><text x="578" y="480">doctor, most out of</text><text x="578" y="500">range first</text>
+<g fill="#fff"><text x="578" y="150">Fixed rules, not a model</text><text x="578" y="186">Is it in the report?</text><text x="578" y="210">Right number, test, side?</text><text x="578" y="234">Any diagnosis, cause,</text><text x="578" y="254">advice or verdict?</text><text x="578" y="278">Every word traceable?</text><text x="578" y="318" font-weight="700">Default answer: no</text></g></g>
+<g stroke="#17203a" stroke-width="2" fill="none"><path d="M180 142H246" marker-end="url(#a)"/><path d="M480 142H556" marker-end="url(#a)"/><path d="M556 298H484" marker-end="url(#a)"/><path d="M365 350V398" marker-end="url(#a)"/><path d="M480 440L575 354" marker-end="url(#a)"/><path d="M700 402V354" marker-end="url(#a)"/><path d="M790 190H876" marker-end="url(#a)"/></g>
+<path d="M556 330L440 398" stroke="#a8201a" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#r)"/>
+<text x="386" y="378" font-size="14" fill="#a8201a">refused, with reason</text>
+<rect x="880" y="90" width="272" height="190" rx="8" fill="#fff" stroke="#17203a" stroke-width="2"/>
+<text x="898" y="122" font-weight="700" font-size="19">Page</text>
+<g font-size="15"><text x="898" y="150">"This is not a diagnosis"</text><text x="898" y="176">Explanations, linked to lines</text><text x="898" y="202">Questions for the doctor</text><text x="898" y="228">Rows it could not read</text><text x="898" y="254">Sentences that were refused</text></g>
+<rect x="880" y="330" width="272" height="192" rx="8" fill="#f4f6fa" stroke="#d3d9e6" stroke-width="2"/>
+<text x="898" y="362" font-weight="700" font-size="19">Orchestrator and board</text>
+<g font-size="15"><text x="898" y="390">One owner per slot; only the</text><text x="898" y="410">Verifier can write "published"</text><text x="898" y="436">2 drafts, then a template</text><text x="898" y="462">Time limit and model cut-off</text><text x="898" y="488">Every step logged</text></g>
+<g stroke="#56607a" stroke-width="2" stroke-dasharray="4 5" fill="none"><path d="M250 330H214V596" marker-end="url(#a)"/><path d="M365 522V596" marker-end="url(#a)"/></g>
+<rect x="60" y="600" width="232" height="66" rx="8" fill="#fff" stroke="#56607a" stroke-dasharray="4 5"/><rect x="312" y="600" width="440" height="66" rx="8" fill="#fff" stroke="#56607a" stroke-dasharray="4 5"/>
+<g font-size="15"><text x="76" y="628" font-weight="700">MedlinePlus (optional)</text><text x="76" y="650">sent: public test codes only</text><text x="328" y="628" font-weight="700">Qwen2.5-0.5B-Instruct (optional)</text><text x="328" y="650">weights downloaded once, then runs on the device</text></g>
+</svg>

@@ -42,6 +42,7 @@ button.primary { background: var(--pen); color: #fff; font-weight: 600; padding:
 button.primary:hover { background: #1b318e; }
 button:disabled { opacity: .55; cursor: wait; }
 :focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+#summary:focus { outline: 0; }
 #status { margin: .75rem 0 0; min-height: 1.5em; }
 #status.bad { color: var(--refuse); }
 

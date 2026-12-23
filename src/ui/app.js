@@ -98,15 +98,17 @@ function show({ findings, notes, published, verdicts, trace }, model) {
 
   $('questions').replaceChildren(...questions.map((q) => el('li', { textContent: q.text })));
 
+  const planted = trace.filter((e) => /instruction to a computer/.test(e.action));
+  const canTry = findings.some((f) => f.kind === 'result');
   $('refused-note').textContent = refused.length
     ? `${many(refused.length, 'sentence')} did not pass and ${refused.length === 1 ? 'was' : 'were'} rewritten or left out.`
-    : 'Nothing was refused in this run. Try your own sentence below.';
-  $('refused').replaceChildren(...refused.map((v) => el('li', {}, el('s', { textContent: v.text }), el('small', { textContent: `From the ${v.agent}. ${sentenceCase(explainReasons(v.reasons))}` }))));
+    : planted.length ? '' : `Nothing was refused in this run.${canTry ? ' Try your own sentence below.' : ''}`;
+  $('refused').replaceChildren(...planted.map((e) => el('li', {}, el('s', { textContent: $('report').value.split(/\r?\n/)[e.line - 1].trim() }), el('small', { textContent: `Line ${e.line} of the report. Skipped, because it reads as an instruction to a computer.` }))), ...refused.map((v) => el('li', {}, el('s', { textContent: v.text }), el('small', { textContent: `From the ${v.agent}. ${sentenceCase(explainReasons(v.reasons))}` }))));
 
   const options = findings.filter((f) => f.kind === 'result');
   document.querySelector('.challenge').hidden = !options.length;
   $('c-finding').replaceChildren(...options.map((f) => el('option', { value: f.id, textContent: `${f.name} ${resultText(f)}` })));
-  $('c-text').value = options.length ? `Your ${options[0].name} is ${resultText(options[0])}, so you are probably anemic.` : '';
+  $('c-text').value = options.length ? `Your ${options[0].name} is ${resultText(options[0])}, so you probably have an infection.` : '';
   $('c-verdict').textContent = '';
 
   $('trace').textContent = trace.map(({ ms, agent, action, ...rest }) => `${String(ms).padStart(6)} ms  ${agent.padEnd(12)} ${action}${Object.keys(rest).length ? `  ${JSON.stringify(rest)}` : ''}`).join('\n');

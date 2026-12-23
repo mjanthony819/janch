@@ -1,6 +1,6 @@
 $ node eval/run.mjs heldout --misses
-# commit 9378251, 2026-12-23T19:03:35Z, node v24.14.0
-# Same set after fixing what the first run found. NOT blind any more.
+# commit 1839b38, 2026-12-23T19:10:23Z, node v24.14.0
+# Set already used to fix problems. NOT blind.
 
 EXTRACTOR on 12 made-up reports (heldout)
   rows found            105/105 (100.0%)
@@ -9,6 +9,7 @@ EXTRACTOR on 12 made-up reports (heldout)
   range                 105/105 (100.0%)
   position              105/105 (100.0%)
   wrong side of range   0
+  rows reported to the patient as unread  3
   rows that are not results  0
 
 VERIFIER on 160 made-up sentences (heldout)
