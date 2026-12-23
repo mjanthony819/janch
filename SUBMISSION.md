@@ -4,7 +4,7 @@
 
 **Tagline:** Your medical report in plain words, with every sentence checked against the report.
 
-**Links:** Live page LIVE_URL · Code REPO_URL · Video VIDEO_URL
+**Links:** Live page https://mjanthony819.github.io/readback/ · Code https://github.com/mjanthony819/readback · Video VIDEO_URL
 
 **Built with:** javascript, html, css, node.js, transformers.js, onnx-runtime, webgpu, qwen, pdf.js, medlineplus-connect, github-pages
 
