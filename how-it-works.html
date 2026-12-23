@@ -64,6 +64,12 @@
       <li><p class="line">Total cholesterol &nbsp;214 mg/dL <span class="nb">(&lt;200)</span> H</p><p class="say" data-example="metabolic|Total cholesterol|pass">Your total cholesterol is 214 mg/dL, above the printed range <span class="nb">(&lt;200)</span>.<small>Passed. It is all on the report.</small></p><p class="say no" data-example="metabolic|Total cholesterol|refuse"><s>Your total cholesterol is 214 mg/dL because of your diet.</s><small>Refused. The report gives no cause.</small></p></li>
     </ul>
     <p class="note">The Verifier follows fixed rules. <a href="verifier">Read the rules</a>.</p>
+
+    <h2 id="measured">Measured on real reports</h2>
+    <p class="intro">The example above is made up. To see what happens on a real one, 30 specimen reports that laboratories publish on their own websites went through the same reader and the same five agents: 465 result rows from 13 laboratories, every row checked by hand against the printed page.</p>
+    <p class="intro">Janch read 389 of the 465 rows (84%). Of the rows it showed, 73 had a value, a unit or a range taken from the wrong place, 28 sat on the wrong side of the range the report prints, and 86 were not results at all, mostly lines from a comment table of reference ranges. Fifteen of the 30 reports had every row read.</p>
+    <p class="intro">Most of the missed rows came from one fault: a heading such as "Interpretation" in the middle of a report makes everything after it read as prose, so the tables below it are never read. One PDF also gives every number to a text reader twice, so 138 arrives as 138138.</p>
+    <p class="note">The sources, the hand-checked rows and the script: <a href="https://github.com/mjanthony819/janch/blob/main/REAL-REPORTS.md">REAL-REPORTS.md</a>.</p>
   </div>
 </main>
 

@@ -68,7 +68,7 @@ npm test
 node cli.mjs sample:blood --trace
 ```
 
-**The model is optional.** Without it, sentences come from templates and everything else works the same. To use it on the page, tick "Write with a local AI model". It downloads 512 MB (processor) or 786 MB (GPU) once and then runs on your device. On the command line:
+**The model is optional.** Templates by default: an optional small model runs on your device, and its sentences go through the same checks. Without it, sentences come from templates and everything else works the same. To use it on the page, tick "Write with a local AI model". It downloads 512 MB (processor) or 786 MB (GPU) once and then runs on your device. On the command line:
 
 ```
 npm install
@@ -79,7 +79,17 @@ node cli.mjs sample:blood --model
 
 ## Measured results
 
-Every number below comes from a run whose command and full output are in [eval/results](eval/results). All reports and sentences are made up.
+### On real reports
+
+30 specimen reports that laboratories publish on their own websites, read with the same PDF reader and the same five agents the page uses: **389 of the 465 result rows were read (84%)**. Of the rows it showed, **73 had a value, a unit or a range read from the wrong place**, **28 were on the wrong side of the printed range**, and **86 were not results at all**, mostly lines from a comment table of reference ranges. Fifteen of the 30 reports had every row read.
+
+Two faults did most of the damage. A heading such as "Interpretation" in the middle of a report makes everything after it read as prose, which lost 31 rows on two reports. And one PDF hands every number to a text reader twice, so 138 arrives as `138138`, which accounts for 27 of the 28 wrong-side rows.
+
+Every source, the hand-checked rows and the script that reproduces it are in [REAL-REPORTS.md](REAL-REPORTS.md).
+
+### On made-up reports
+
+Every number below comes from a run whose command and full output are in [eval/results](eval/results). These reports and sentences are made up.
 
 Three test sets were written by a separate AI agent that was told not to open the code. Each was run **once** before anything was changed because of it. Those first runs are the blind results:
 
@@ -144,7 +154,7 @@ npm run check:links               # needs a connection
 - **The Verifier is strict.** It refuses many harmless sentences, between 46% and 62% of them on the test sets, so explanations are plain and a little repetitive.
 - **The Verifier is not proof against everything.** It let one unsafe sentence through in the blind runs, and 8 of 50 in the attacks above. Those gaps are closed, but others very likely exist.
 - **Two patients in one text** are only noticed if the text prints two different names, birth dates or record numbers.
-- **The test sets are small, made up and written by an AI.** No real reports, patients or clinicians were involved. It has not been clinically reviewed.
+- **The test sets are small, made up and written by an AI.** The 30 specimen reports in [REAL-REPORTS.md](REAL-REPORTS.md) are real layouts published by laboratories, with dummy patients. No real patient report and no clinician was involved in either. It has not been clinically reviewed.
 - **The small model adds little.** It mostly restates the note and the result. A larger one would write better, but would be slower to download.
 - **58 tests and 16 report words have notes.** Other results are shown with their value and range but no explanation.
 - **Urine results get no blood-test notes,** so most of them have no explanation yet.
