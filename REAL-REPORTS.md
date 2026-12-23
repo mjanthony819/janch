@@ -7,7 +7,7 @@ page uses.**
 
 **First run: 389 of the 465 rows were read (83.7%). Of the rows it showed, 73 had at least one
 field read wrong, 28 sat on the wrong side of the printed range, and 86 were not results at all.
-After fixing the two cheapest causes: 417 of 465 (89.7%), 36 rows with a field wrong, 2 on the wrong
+After fixing the two cheapest causes: 417 of 465 (89.7%), 35 rows with a field wrong, 1 on the wrong
 side. Both numbers are below.**
 
 Measured 24 December 2026. The run, the hand-checked rows and the scoring script are in
@@ -111,9 +111,9 @@ reports went through again against the same hand-checked rows.
 |---|---|---|
 | Rows read | 389/465 (83.7%) | **417/465 (89.7%)** |
 | Rows missed | 76 | **48** |
-| Rows with a field read wrong | 73 | **36** |
-| Wrong value / unit / range | 41 / 28 / 20 | **4 / 25 / 12** |
-| On the wrong side of the range | 28 of 327 | **2 of 355** |
+| Rows with a field read wrong | 73 | **35** |
+| Wrong value / unit / range | 41 / 28 / 20 | **3 / 25 / 12** |
+| On the wrong side of the range | 28 of 327 | **1 of 355** |
 | Rows shown that are not results | 86 | **88** |
 
 What was changed:
@@ -124,7 +124,8 @@ What was changed:
   sentence, so "Test results are within normal range." in a written report does not trigger it.
 - **A text piece repeated at the same spot is kept once.** Some PDFs hand pdf.js the same string
   twice at the same x and y; `toLines` in [src/ui/pdf.js](src/ui/pdf.js) now skips the second copy,
-  so a value of 138 no longer arrives as `138138`.
+  so a value of 138 no longer arrives as `138138`. Single characters are left alone, because two
+  digits such as "44" can sit a fraction of a point apart and are two real characters.
 
 What that did, report by report: the Quest bariatric panel went from 42 of 69 rows to 65 of 69, and
 from 27 wrong-side rows to 1. The LabSmart report went from 52 to 54. The seven-page Dr Lal report

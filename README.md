@@ -83,7 +83,7 @@ node cli.mjs sample:blood --model
 
 30 specimen reports that laboratories publish on their own websites, read with the same PDF reader and the same five agents the page uses. First run: **389 of the 465 result rows were read (84%)**, **73 rows had a value, a unit or a range read from the wrong place**, **28 were on the wrong side of the printed range**, and **86 were not results at all**, mostly lines from a comment table of reference ranges. Fifteen of the 30 reports had every row read.
 
-Two faults did most of the damage: a heading such as "Interpretation" in the middle of a report made everything after it read as prose, and one PDF handed every number to a text reader twice, so 138 arrived as `138138`. Both were fixed and the same 30 reports were run again: **417 of 465 rows read (90%)**, **36 rows with a field wrong**, **2 on the wrong side**. The first number is kept next to the second.
+Two faults did most of the damage: a heading such as "Interpretation" in the middle of a report made everything after it read as prose, and one PDF handed every number to a text reader twice, so 138 arrived as `138138`. Both were fixed and the same 30 reports were run again: **417 of 465 rows read (90%)**, **35 rows with a field wrong**, **1 on the wrong side**. The first number is kept next to the second.
 
 Every source, the hand-checked rows, both runs and the script that reproduces them are in [REAL-REPORTS.md](REAL-REPORTS.md).
 
