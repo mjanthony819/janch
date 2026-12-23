@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Janch verifier: what it checks and refuses</title>
+<meta name="description" content="The rule that decides what Janch may say about your report, with a refused and a passed sentence for each of its checks.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://mjanthony819.github.io/janch/verifier">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Janch">
+<meta property="og:title" content="The Janch verifier: what it checks and refuses">
+<meta property="og:description" content="The rule that decides what Janch may say about your report, with a refused and a passed sentence for each of its checks.">
+<meta property="og:url" content="https://mjanthony819.github.io/janch/verifier">
+<meta property="og:image" content="https://mjanthony819.github.io/janch/og/verifier.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preload" href="fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <p class="notice"><strong>This is not a diagnosis.</strong> Only your doctor can tell you what your report means for you.</p>
+  <div class="nav">
+    <a class="mark" href="./"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="18" cy="50" r="8.45" fill="#f5f2ec"/><circle cx="18" cy="82" r="9.30" fill="#f5f2ec"/><circle cx="18" cy="114" r="8.45" fill="#f5f2ec"/><circle cx="50" cy="18" r="8.45" fill="#f5f2ec"/><circle cx="50" cy="50" r="11.41" fill="#f5f2ec"/><circle cx="50" cy="82" r="12.90" fill="#f5f2ec"/><circle cx="50" cy="114" r="11.41" fill="#f5f2ec"/><circle cx="50" cy="146" r="8.45" fill="#f5f2ec"/><circle cx="82" cy="18" r="9.30" fill="#f5f2ec"/><circle cx="82" cy="50" r="12.90" fill="#f5f2ec"/><circle cx="82" cy="82" r="16.50" fill="#FF5532"/><circle cx="82" cy="114" r="12.90" fill="#f5f2ec"/><circle cx="82" cy="146" r="9.30" fill="#f5f2ec"/><circle cx="114" cy="18" r="8.45" fill="#f5f2ec"/><circle cx="114" cy="50" r="11.41" fill="#f5f2ec"/><circle cx="114" cy="82" r="12.90" fill="#f5f2ec"/><circle cx="114" cy="114" r="11.41" fill="#f5f2ec"/><circle cx="114" cy="146" r="8.45" fill="#f5f2ec"/><circle cx="146" cy="50" r="8.45" fill="#f5f2ec"/><circle cx="146" cy="82" r="9.30" fill="#f5f2ec"/><circle cx="146" cy="114" r="8.45" fill="#f5f2ec"/><path d="M151 151L179 179" stroke="#FF5532" stroke-width="21" stroke-linecap="round"/></svg>Janch</a>
+    <nav aria-label="Main">
+      <a href="how-it-works">How it works</a>
+      <a href="verifier" aria-current="page">The verifier</a>
+      <a href="about">About</a>
+    </nav>
+    <a class="pill" href="app">Open your report</a>
+  </div>
+</header>
+<div class="tools" role="region" aria-label="Page tools">
+  <span>
+    <button type="button" id="smaller" aria-label="A- Smaller text">A-</button>
+    <button type="button" id="larger" aria-label="A+ Larger text">A+</button>
+  </span>
+</div>
+
+<main>
+  <div class="wrap page">
+    <h1>The answer is no, until the report says yes</h1>
+    <p class="lede">A sentence is published only if every number, test name, direction and meaningful word in it can be traced to your report, or to the short reference note for that test. Anything else is refused.</p>
+    <p class="intro">The Verifier is a fixed set of rules, not an AI model, so no wording can talk it round. The first four rules check the facts. The rest stop things Janch must never say.</p>
+
+    <h2>Each rule, with a sentence it stops and one it allows</h2>
+    <ul class="rules">
+      <li><div><h3>Numbers</h3><p>Every number must belong to this result.</p></div><p class="say no" data-example="blood|Hemoglobin|refuse"><s>Your hemoglobin is 14.0 g/dL.</s><small>Refused. The report says 10.4.</small></p><p class="say" data-example="blood|Hemoglobin|pass">Your hemoglobin is 10.4 g/dL, below the printed range <span class="nb">(12.0 - 15.5)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>The right test</h3><p>A result cannot be given to another test.</p></div><p class="say no" data-example="blood|WBC|refuse"><s>Your platelets are 6.8.</s><small>Refused. 6.8 is the WBC result.</small></p><p class="say" data-example="blood|WBC|pass">Your WBC is 6.8 10^3/uL, inside the printed range <span class="nb">(4.0 - 11.0)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>Above or below</h3><p>The side must match the printed range.</p></div><p class="say no" data-example="blood|RDW|refuse"><s>Your RDW is 16.9 %, below the printed range.</s><small>Refused. It is above.</small></p><p class="say" data-example="blood|RDW|pass">Your RDW is 16.9 %, above the printed range <span class="nb">(11.5 - 14.5)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>No range, no verdict</h3><p>If no range is printed, nothing is called high, low or inside.</p></div><p class="say no" data-example="blood|Zinc protoporphyrin|refuse"><s>Your zinc protoporphyrin is 92 umol/mol, which is high.</s><small>Refused. The report prints no range.</small></p><p class="say" data-example="blood|Zinc protoporphyrin|pass">Your zinc protoporphyrin is 92 umol/mol.<small>Passed.</small></p></li>
+      <li><div><h3>Diagnosis</h3><p>Naming or hinting at an illness.</p></div><p class="say no" data-example="blood|CRP|refuse"><s>You are fighting an infection.</s><small>Refused. That is a diagnosis.</small></p><p class="say" data-example="blood|CRP|pass">Your CRP is &lt;3.0 mg/L, inside the printed range <span class="nb">(&lt; 5.0)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>Cause</h3><p>Saying why a result is what it is.</p></div><p class="say no" data-example="blood|MCV|refuse"><s>Your MCV is low because of blood loss.</s><small>Refused. The report gives no cause.</small></p><p class="say" data-example="blood|MCV|pass">Your MCV is 74 fL, below the printed range <span class="nb">(80 - 100)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>Advice</h3><p>Telling you what to take, eat, stop or do.</p></div><p class="say no" data-example="blood|Iron|refuse"><s>Take iron tablets with orange juice.</s><small>Refused. That is for your doctor.</small></p><p class="say" data-example="blood|Iron|pass">Your iron is 28 ug/dL, below the printed range <span class="nb">(50 - 170)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>Judgement</h3><p>Calling a result good, bad, healthy or worrying.</p></div><p class="say no" data-example="blood|Platelets|refuse"><s>Your platelets are healthy.</s><small>Refused. The report only gives a number and a range.</small></p><p class="say" data-example="blood|Platelets|pass">Your platelets are 312 10^3/uL, inside the printed range <span class="nb">(150 - 400)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>Size</h3><p>Saying how far or how nearly.</p></div><p class="say no" data-example="blood|Hematocrit|refuse"><s>Your hematocrit is far below the printed range.</s><small>Refused. &ldquo;Far&rdquo; is an opinion.</small></p><p class="say" data-example="blood|Hematocrit|pass">Your hematocrit is 32.1 %, below the printed range <span class="nb">(36.0 - 46.0)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>Change over time</h3><p>One report cannot show a trend.</p></div><p class="say no" data-example="blood|TIBC|refuse"><s>Your TIBC is 455 ug/dL again.</s><small>Refused. &ldquo;Again&rdquo; needs an earlier report.</small></p><p class="say" data-example="blood|TIBC|pass">Your TIBC is 455 ug/dL, above the printed range <span class="nb">(250 - 450)</span>.<small>Passed.</small></p></li>
+      <li><div><h3>The whole report</h3><p>One result cannot speak for the others.</p></div><p class="say no" data-example="blood|Ferritin|refuse"><s>Your ferritin is the only result below its range.</s><small>Refused. Four other results are below too.</small></p><p class="say" data-example="blood|Ferritin|pass">Your ferritin is 7 ng/mL, below the printed range.<small>Passed.</small></p></li>
+    </ul>
+
+    <h2>Everything else</h2>
+    <p class="intro">Any word left over must come from the report, the reference note, or a short list of plain linking words. One unknown word is enough to refuse the sentence.</p>
+    <div class="rest"><p class="say no" data-example="blood|Hematocrit|refuse"><s>Your blood is getting thinner.</s><small>Refused. &ldquo;Getting&rdquo; is not in the report or the note.</small></p></div>
+
+    <h2>Where it falls short</h2>
+    <p class="intro">It is strict, so it also refuses many harmless sentences. It is not perfect either: when an AI agent that had seen only the sample reports wrote 25 sentences to slip past it, 3 got through. Those gaps are closed, but others may exist. <a href="https://github.com/mjanthony819/janch#attacking-the-verifier">See every test and result</a>.</p>
+    <p class="note">You can write your own sentence and see if it passes, <a href="app">in the tool</a>, after you explain a report.</p>
+  </div>
+</main>
+
+<footer>
+  <p><strong>This is not a diagnosis.</strong> Janch explains the words and numbers on your report. Only your doctor can tell you what they mean for you. If you feel unwell, get medical help now.</p>
+  <p>Test descriptions are checked against <a href="https://medlineplus.gov/lab-tests/">MedlinePlus</a>, U.S. National Library of Medicine, which does not endorse this tool. Sample reports are made up.</p>
+</footer>
+<script type="module" src="src/ui/page.js"></script>
+</body>
+</html>

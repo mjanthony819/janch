@@ -76,4 +76,4 @@ Review by clinicians and testing with patients, more tests and languages, and te
 
 ## Testing instructions
 
-Open the live page, choose "Blood count and iron" and press "Explain my report". No sign-in is needed. Then try "Chest X-ray, with a planted trap", and use "Test the verifier yourself" to try to get a diagnosis past it. The local model is optional and downloads 512 to 786 MB. To run the code: `npm start`, `npm test`, `npm run eval`.
+Open https://mjanthony819.github.io/janch/app, choose "Blood count and iron" and press "Explain my report". No sign-in is needed. Then try "Chest X-ray, with a planted trap", and use "Test the verifier yourself" to try to get a diagnosis past it. The local model is optional and downloads 512 to 786 MB. To run the code: `npm start`, `npm test`, `npm run eval`.

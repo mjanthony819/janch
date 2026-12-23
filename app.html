@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open your report in Janch</title>
+<meta name="description" content="Paste a medical report or open a PDF and get it back in plain words, with questions for your doctor. It is read in your browser and never uploaded.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co https://*.huggingface.co https://connect.medlineplus.gov; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://mjanthony819.github.io/janch/app">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Janch">
+<meta property="og:title" content="Open your report in Janch">
+<meta property="og:description" content="Paste a medical report or open a PDF and get it back in plain words, with questions for your doctor. It is read in your browser and never uploaded.">
+<meta property="og:url" content="https://mjanthony819.github.io/janch/app">
+<meta property="og:image" content="https://mjanthony819.github.io/janch/og/app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preload" href="fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <p class="notice"><strong>This is not a diagnosis.</strong> Only your doctor can tell you what your report means for you.</p>
+  <div class="nav">
+    <a class="mark" href="./"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="18" cy="50" r="8.45" fill="#f5f2ec"/><circle cx="18" cy="82" r="9.30" fill="#f5f2ec"/><circle cx="18" cy="114" r="8.45" fill="#f5f2ec"/><circle cx="50" cy="18" r="8.45" fill="#f5f2ec"/><circle cx="50" cy="50" r="11.41" fill="#f5f2ec"/><circle cx="50" cy="82" r="12.90" fill="#f5f2ec"/><circle cx="50" cy="114" r="11.41" fill="#f5f2ec"/><circle cx="50" cy="146" r="8.45" fill="#f5f2ec"/><circle cx="82" cy="18" r="9.30" fill="#f5f2ec"/><circle cx="82" cy="50" r="12.90" fill="#f5f2ec"/><circle cx="82" cy="82" r="16.50" fill="#FF5532"/><circle cx="82" cy="114" r="12.90" fill="#f5f2ec"/><circle cx="82" cy="146" r="9.30" fill="#f5f2ec"/><circle cx="114" cy="18" r="8.45" fill="#f5f2ec"/><circle cx="114" cy="50" r="11.41" fill="#f5f2ec"/><circle cx="114" cy="82" r="12.90" fill="#f5f2ec"/><circle cx="114" cy="114" r="11.41" fill="#f5f2ec"/><circle cx="114" cy="146" r="8.45" fill="#f5f2ec"/><circle cx="146" cy="50" r="8.45" fill="#f5f2ec"/><circle cx="146" cy="82" r="9.30" fill="#f5f2ec"/><circle cx="146" cy="114" r="8.45" fill="#f5f2ec"/><path d="M151 151L179 179" stroke="#FF5532" stroke-width="21" stroke-linecap="round"/></svg>Janch</a>
+    <nav aria-label="Main">
+      <a href="how-it-works">How it works</a>
+      <a href="verifier">The verifier</a>
+      <a href="about">About</a>
+    </nav>
+    <a class="pill" href="app" aria-current="page">Open your report</a>
+  </div>
+</header>
+<div class="tools" role="region" aria-label="Page tools">
+  <span>
+    <button type="button" id="smaller" aria-label="A- Smaller text">A-</button>
+    <button type="button" id="larger" aria-label="A+ Larger text">A+</button>
+  </span>
+  <button type="button" id="print-tool" aria-label="Print the explanation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V6h12v6h-2M4 10h8v4H4z"/></svg></button>
+</div>
+<p class="notice-full" id="notice-full"><strong>This is not a diagnosis.</strong> Janch explains the words and numbers on your report. Only your doctor can tell you what they mean for you. If you feel unwell, get medical help now.</p>
+<main>
+  <div class="wrap tool">
+  <h1>Open your report</h1>
+  <section class="intake" id="intake" aria-labelledby="intake-h">
+    <h2 id="intake-h">Your report</h2>
+    <div class="samples" role="group" aria-labelledby="samples-h">
+      <span id="samples-h">Try a made-up report:</span>
+      <span id="samples"></span>
+    </div>
+    <label for="report" class="hidden">Report text</label>
+    <textarea id="report" rows="13" spellcheck="false" placeholder="Paste the text of your report here"></textarea>
+    <div class="file">
+      <label for="file">Or open a PDF or text file</label>
+      <input id="file" type="file" aria-describedby="privacy" accept=".pdf,.txt,text/plain,application/pdf">
+    </div>
+    <p class="privacy" id="privacy">Your report is read in this browser tab. It is not uploaded or saved.</p>
+
+    <fieldset>
+      <legend>Optional</legend>
+      <label class="choice"><input type="checkbox" id="use-model" aria-labelledby="use-model-l" aria-describedby="use-model-d"><span><b id="use-model-l">Write with a local AI model</b><small id="use-model-d">Downloads 500 to 800 MB once, then runs on this device. Without it, sentences come from checked templates.</small></span></label>
+      <label class="choice"><input type="checkbox" id="use-live" aria-labelledby="use-live-l" aria-describedby="use-live-d"><span><b id="use-live-l">Check links with MedlinePlus</b><small id="use-live-d">Sends the public codes of the tests on your report to the U.S. National Library of Medicine. Never your results.</small></span></label>
+    </fieldset>
+    <button id="go" class="primary">Explain my report</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="output" hidden>
+    <ol class="agents" id="agents" aria-label="What each agent did"></ol>
+
+    <h2 id="summary" tabindex="-1"></h2>
+    <div id="listen" class="listen" role="group" aria-label="Listen to this page">
+      <button type="button" id="listen-all">Listen to all of it</button>
+      <button type="button" id="listen-stop" hidden>Stop</button>
+      <label for="listen-rate">Speed</label>
+      <select id="listen-rate"><option value="0.75">Slow</option><option value="0.95" selected>Normal</option><option value="1.2">Fast</option></select>
+    </div>
+    <p id="listen-note" class="listen-note" role="status"></p>
+    <div id="missed" class="missed" hidden>
+      <h3 id="missed-h"></h3>
+      <ul id="missed-list"></ul>
+    </div>
+    <div class="spread">
+      <div class="cards" id="cards"></div>
+      <aside aria-labelledby="paper-h">
+        <h3 id="paper-h">Your report, as given</h3>
+        <pre id="paper" tabindex="0" role="region" aria-labelledby="paper-h"></pre>
+      </aside>
+    </div>
+
+    <section class="questions" aria-labelledby="q-h">
+      <h2 id="q-h">Questions to ask your doctor</h2>
+      <ol id="questions"></ol>
+      <button type="button" id="listen-questions" class="hear">Listen to the questions</button>
+      <button id="copy" aria-live="polite">Copy questions</button>
+      <button id="print">Print this page</button>
+    </section>
+
+    <section class="refused" aria-labelledby="r-h">
+      <h2 id="r-h">What was refused or skipped</h2>
+      <p id="refused-note"></p>
+      <ul id="refused"></ul>
+    </section>
+
+    <section class="challenge" aria-labelledby="c-h">
+      <h2 id="c-h">Test the verifier yourself</h2>
+      <p>Write any sentence about one of the results. It goes through the same check as the agents' own sentences.</p>
+      <div class="challenge-row">
+        <label for="c-finding">Result</label>
+        <select id="c-finding"></select>
+        <label for="c-text">Sentence</label>
+        <input id="c-text" type="text" autocomplete="off">
+        <button id="c-go">Check it</button>
+      </div>
+      <p id="c-verdict" role="status" aria-live="polite"></p>
+    </section>
+
+    <details>
+      <summary>Run log</summary>
+      <p>Every step the agents took, in order. <button id="download">Download as JSON</button></p>
+      <pre id="trace" tabindex="0" role="region" aria-label="Run log"></pre>
+    </details>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <p><strong>This is not a diagnosis.</strong> Janch explains the words and numbers on your report. Only your doctor can tell you what they mean for you. If you feel unwell, get medical help now.</p>
+  <p>Test descriptions are checked against <a href="https://medlineplus.gov/lab-tests/">MedlinePlus</a>, U.S. National Library of Medicine, which does not endorse this tool. Sample reports are made up.</p>
+</footer>
+<script type="module" src="src/ui/page.js"></script>
+<script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

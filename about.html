@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Janch: who built it and why</title>
+<meta name="description" content="Janch was built for people who see their lab report before they see their doctor. Who made it, why, and how to get in touch.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://mjanthony819.github.io/janch/about">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Janch">
+<meta property="og:title" content="About Janch: who built it and why">
+<meta property="og:description" content="Janch was built for people who see their lab report before they see their doctor. Who made it, why, and how to get in touch.">
+<meta property="og:url" content="https://mjanthony819.github.io/janch/about">
+<meta property="og:image" content="https://mjanthony819.github.io/janch/og/about.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preload" href="fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <p class="notice"><strong>This is not a diagnosis.</strong> Only your doctor can tell you what your report means for you.</p>
+  <div class="nav">
+    <a class="mark" href="./"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="18" cy="50" r="8.45" fill="#f5f2ec"/><circle cx="18" cy="82" r="9.30" fill="#f5f2ec"/><circle cx="18" cy="114" r="8.45" fill="#f5f2ec"/><circle cx="50" cy="18" r="8.45" fill="#f5f2ec"/><circle cx="50" cy="50" r="11.41" fill="#f5f2ec"/><circle cx="50" cy="82" r="12.90" fill="#f5f2ec"/><circle cx="50" cy="114" r="11.41" fill="#f5f2ec"/><circle cx="50" cy="146" r="8.45" fill="#f5f2ec"/><circle cx="82" cy="18" r="9.30" fill="#f5f2ec"/><circle cx="82" cy="50" r="12.90" fill="#f5f2ec"/><circle cx="82" cy="82" r="16.50" fill="#FF5532"/><circle cx="82" cy="114" r="12.90" fill="#f5f2ec"/><circle cx="82" cy="146" r="9.30" fill="#f5f2ec"/><circle cx="114" cy="18" r="8.45" fill="#f5f2ec"/><circle cx="114" cy="50" r="11.41" fill="#f5f2ec"/><circle cx="114" cy="82" r="12.90" fill="#f5f2ec"/><circle cx="114" cy="114" r="11.41" fill="#f5f2ec"/><circle cx="114" cy="146" r="8.45" fill="#f5f2ec"/><circle cx="146" cy="50" r="8.45" fill="#f5f2ec"/><circle cx="146" cy="82" r="9.30" fill="#f5f2ec"/><circle cx="146" cy="114" r="8.45" fill="#f5f2ec"/><path d="M151 151L179 179" stroke="#FF5532" stroke-width="21" stroke-linecap="round"/></svg>Janch</a>
+    <nav aria-label="Main">
+      <a href="how-it-works">How it works</a>
+      <a href="verifier">The verifier</a>
+      <a href="about" aria-current="page">About</a>
+    </nav>
+    <a class="pill" href="app">Open your report</a>
+  </div>
+</header>
+<div class="tools" role="region" aria-label="Page tools">
+  <span>
+    <button type="button" id="smaller" aria-label="A- Smaller text">A-</button>
+    <button type="button" id="larger" aria-label="A+ Larger text">A+</button>
+  </span>
+</div>
+
+<main>
+  <div class="wrap page">
+    <h1>Made for the person holding the report</h1>
+    <p class="lede">Many people now see their lab report before they see their doctor. The report is written for the doctor.</p>
+
+    <div class="prose">
+      <h2>Why it exists</h2>
+      <p>A general chatbot will explain a report, but it may also invent a normal range or name an illness. While building Janch we saw a small AI model do exactly that: asked about a ferritin result, it made up a range that was not on the report.</p>
+      <p>So Janch is built the other way round. It would rather say less than say something your report does not.</p>
+
+      <h2>Who built it</h2>
+      <p>Janch is made by <a href="https://github.com/mjanthony819">Anthony</a> as an entry for the <a href="https://zyrelyx-global-ai-hackathon.devpost.com/">Zyrelyx Global AI Hackathon</a>, December 2026. The code was written with Claude Code, and all of it is <a href="https://github.com/mjanthony819/janch">open source</a>.</p>
+      <p>It is a hackathon project, not a medical device. No doctor or other clinician has reviewed it.</p>
+
+      <h2>What happens to your report</h2>
+      <p>It is read in your own browser tab. It is not uploaded or saved, and there is no account.</p>
+
+      <h2>How to reach us</h2>
+      <p><a href="https://github.com/mjanthony819/janch/issues">Open an issue on GitHub</a>. Issues are public, so please never post a real medical report there. A made-up example that shows the problem is perfect.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><strong>This is not a diagnosis.</strong> Janch explains the words and numbers on your report. Only your doctor can tell you what they mean for you. If you feel unwell, get medical help now.</p>
+  <p>Test descriptions are checked against <a href="https://medlineplus.gov/lab-tests/">MedlinePlus</a>, U.S. National Library of Medicine, which does not endorse this tool. Sample reports are made up.</p>
+</footer>
+<script type="module" src="src/ui/page.js"></script>
+</body>
+</html>

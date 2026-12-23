@@ -1,4 +1,4 @@
-// The page background: a slow glowing wave drawn as a grid of dots.
+// The home page background: a slow glowing wave drawn as a grid of dots.
 // It is decoration only. Without WebGL the page is simply dark.
 
 const VERTEX = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }';
@@ -73,8 +73,8 @@ export function startWaves(canvas) {
   };
   const scale = () => Math.min(devicePixelRatio || 1, 1.5);
   const fit = () => {
-    canvas.width = Math.round(innerWidth * scale());
-    canvas.height = Math.round(innerHeight * scale());
+    canvas.width = Math.round(canvas.clientWidth * scale());
+    canvas.height = Math.round(canvas.clientHeight * scale());
     gl.viewport(0, 0, canvas.width, canvas.height);
     draw();
   };
@@ -91,7 +91,8 @@ export function startWaves(canvas) {
     else if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
   };
 
-  addEventListener('resize', fit);
+  new ResizeObserver(fit).observe(canvas);
+  new IntersectionObserver(([e]) => hold('off screen', !e.isIntersecting)).observe(canvas);
   document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
   canvas.addEventListener('webglcontextlost', () => canvas.remove());
   fit();

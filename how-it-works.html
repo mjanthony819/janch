@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Janch works: five agents and a verifier</title>
+<meta name="description" content="Follow one line of a lab report through the five agents that read, look up, write, check and ask, with real sentences that passed and were refused.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://mjanthony819.github.io/janch/how-it-works">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Janch">
+<meta property="og:title" content="How Janch works: five agents and a verifier">
+<meta property="og:description" content="Follow one line of a lab report through the five agents that read, look up, write, check and ask, with real sentences that passed and were refused.">
+<meta property="og:url" content="https://mjanthony819.github.io/janch/how-it-works">
+<meta property="og:image" content="https://mjanthony819.github.io/janch/og/how-it-works.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preload" href="fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top">
+  <p class="notice"><strong>This is not a diagnosis.</strong> Only your doctor can tell you what your report means for you.</p>
+  <div class="nav">
+    <a class="mark" href="./"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="18" cy="50" r="8.45" fill="#f5f2ec"/><circle cx="18" cy="82" r="9.30" fill="#f5f2ec"/><circle cx="18" cy="114" r="8.45" fill="#f5f2ec"/><circle cx="50" cy="18" r="8.45" fill="#f5f2ec"/><circle cx="50" cy="50" r="11.41" fill="#f5f2ec"/><circle cx="50" cy="82" r="12.90" fill="#f5f2ec"/><circle cx="50" cy="114" r="11.41" fill="#f5f2ec"/><circle cx="50" cy="146" r="8.45" fill="#f5f2ec"/><circle cx="82" cy="18" r="9.30" fill="#f5f2ec"/><circle cx="82" cy="50" r="12.90" fill="#f5f2ec"/><circle cx="82" cy="82" r="16.50" fill="#FF5532"/><circle cx="82" cy="114" r="12.90" fill="#f5f2ec"/><circle cx="82" cy="146" r="9.30" fill="#f5f2ec"/><circle cx="114" cy="18" r="8.45" fill="#f5f2ec"/><circle cx="114" cy="50" r="11.41" fill="#f5f2ec"/><circle cx="114" cy="82" r="12.90" fill="#f5f2ec"/><circle cx="114" cy="114" r="11.41" fill="#f5f2ec"/><circle cx="114" cy="146" r="8.45" fill="#f5f2ec"/><circle cx="146" cy="50" r="8.45" fill="#f5f2ec"/><circle cx="146" cy="82" r="9.30" fill="#f5f2ec"/><circle cx="146" cy="114" r="8.45" fill="#f5f2ec"/><path d="M151 151L179 179" stroke="#FF5532" stroke-width="21" stroke-linecap="round"/></svg>Janch</a>
+    <nav aria-label="Main">
+      <a href="how-it-works" aria-current="page">How it works</a>
+      <a href="verifier">The verifier</a>
+      <a href="about">About</a>
+    </nav>
+    <a class="pill" href="app">Open your report</a>
+  </div>
+</header>
+<div class="tools" role="region" aria-label="Page tools">
+  <span>
+    <button type="button" id="smaller" aria-label="A- Smaller text">A-</button>
+    <button type="button" id="larger" aria-label="A+ Larger text">A+</button>
+  </span>
+</div>
+
+<main>
+  <div class="wrap page">
+    <h1>Five agents, one line at a time</h1>
+    <p class="lede">Each agent does one job. They share a board, and nothing reaches you until the Verifier has published it. Here is one line of a made-up report going through all five.</p>
+    <p class="line">Potassium: 6.4 mmol/L <span class="nb">(3.5-5.1)</span> CRITICAL HIGH</p>
+    <h2 class="hidden">The five agents</h2>
+    <ol class="steps">
+      <li><div><h3>Extractor</h3><p>Reads each row and remembers where it was, so everything later can be checked against the original.</p></div><div class="made"><dl><div><dt>Test</dt><dd>Potassium</dd></div><div><dt>Result</dt><dd>6.4 mmol/L</dd></div><div><dt>Range</dt><dd>3.5-5.1</dd></div><div><dt>Flag</dt><dd>CRITICAL HIGH</dd></div><div><dt>Found on</dt><dd>line 9</dd></div></dl></div></li>
+      <li><div><h3>Lookup</h3><p>Adds one plain note on what the test measures, from a reference checked against MedlinePlus.</p></div><div class="made"><p>Potassium is a mineral that helps your nerves and muscles work.</p></div></li>
+      <li><div><h3>Writer</h3><p>Drafts the explanation, with an optional AI model that runs on your own device, or from a template.</p></div><div class="made"><p>Your report lists Potassium as 6.4 mmol/L, which is above the printed range <span class="nb">(3.5-5.1)</span>.</p><p>Your report marks this result "CRITICAL HIGH", so contact your doctor or the lab about it today.</p></div></li>
+      <li><div><h3>Verifier</h3><p>Checks every sentence against the report. A refused draft goes back to the Writer once, with the reason. After that, a template is used and checked in the same way.</p></div><div class="made"><p>All three sentences traced to line 9 or its note. Published.</p></div></li>
+      <li><div><h3>Questioner</h3><p>Turns the results into questions to take with you. These are checked too.</p></div><div class="made"><p>My Potassium was 6.4 mmol/L, above the printed range <span class="nb">(3.5-5.1)</span>. What does that mean for me?</p></div></li>
+    </ol>
+
+    <h2>Passed and refused, on the same report</h2>
+    <p class="intro">Four results from that report. For each, one sentence the Verifier lets through and one it stops.</p>
+    <ul class="pairs">
+      <li><p class="line">Potassium &nbsp;6.4 mmol/L <span class="nb">(3.5-5.1)</span> CRITICAL HIGH</p><p class="say" data-example="metabolic|Potassium|pass">Your potassium is 6.4 mmol/L, above the printed range <span class="nb">(3.5-5.1)</span>.<small>Passed. It is all on the report.</small></p><p class="say no" data-example="metabolic|Potassium|refuse"><s>Your potassium is 6.4 mmol/L, marked high.</s><small>Refused. The report says CRITICAL HIGH, so this plays it down.</small></p></li>
+      <li><p class="line">HbA1c &nbsp;6.0 % <span class="nb">(4.0-5.6)</span> H</p><p class="say" data-example="metabolic|HbA1c|pass">Your HbA1c is 6.0 %, above the printed range <span class="nb">(4.0-5.6)</span>.<small>Passed. It is all on the report.</small></p><p class="say no" data-example="metabolic|HbA1c|refuse"><s>Your HbA1c is 6.0 %, which means prediabetes.</s><small>Refused. That is a diagnosis.</small></p></li>
+      <li><p class="line">Creatinine &nbsp;0.9 mg/dL <span class="nb">(0.6-1.2)</span></p><p class="say" data-example="metabolic|Creatinine|pass">Your creatinine is 0.9 mg/dL, inside the printed range <span class="nb">(0.6-1.2)</span>.<small>Passed. It is all on the report.</small></p><p class="say no" data-example="metabolic|Creatinine|refuse"><s>Your kidneys are working well.</s><small>Refused. That is a judgement.</small></p></li>
+      <li><p class="line">Total cholesterol &nbsp;214 mg/dL <span class="nb">(&lt;200)</span> H</p><p class="say" data-example="metabolic|Total cholesterol|pass">Your total cholesterol is 214 mg/dL, above the printed range <span class="nb">(&lt;200)</span>.<small>Passed. It is all on the report.</small></p><p class="say no" data-example="metabolic|Total cholesterol|refuse"><s>Your total cholesterol is 214 mg/dL because of your diet.</s><small>Refused. The report gives no cause.</small></p></li>
+    </ul>
+    <p class="note">The Verifier follows fixed rules. <a href="verifier">Read the rules</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <p><strong>This is not a diagnosis.</strong> Janch explains the words and numbers on your report. Only your doctor can tell you what they mean for you. If you feel unwell, get medical help now.</p>
+  <p>Test descriptions are checked against <a href="https://medlineplus.gov/lab-tests/">MedlinePlus</a>, U.S. National Library of Medicine, which does not endorse this tool. Sample reports are made up.</p>
+</footer>
+<script type="module" src="src/ui/page.js"></script>
+</body>
+</html>

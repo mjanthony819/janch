@@ -46,6 +46,18 @@ The brief for this project was to throw out anything that is not in the report. 
 | A row cannot be read | It is listed on the page so the patient can check it. |
 | The report contains instructions to an AI | The line is skipped and shown under "What was refused or skipped". |
 
+## The site
+
+Five static pages, with no build step. [The page tests](tests/pages.test.js) run every example sentence shown on them through the real Verifier, and check that the headers match, the links work and nothing is repeated.
+
+| Page | What it is for |
+|---|---|
+| [Home](https://mjanthony819.github.io/janch/) | What Janch does, with one worked example |
+| [How it works](https://mjanthony819.github.io/janch/how-it-works) | One line of a report going through the five agents |
+| [The verifier](https://mjanthony819.github.io/janch/verifier) | Each rule, with a sentence it stops and one it allows |
+| [The tool](https://mjanthony819.github.io/janch/app) | Where you open a report |
+| [About](https://mjanthony819.github.io/janch/about) | Who made it, why, and how to get in touch |
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 20 or newer. Nothing has to be installed for the page, the tests or the main evaluation.
@@ -117,7 +129,7 @@ All 50 sentences are now permanent tests. The zeros are not blind, so the 3 in 2
 
 Time per report was 65 to 152 seconds on the processor with two reports running at once. In the browser on a GPU, [one run](eval/results/8-gpu-in-browser.txt) took 25 seconds after the download. In a browser without a GPU, [one run](eval/results/10-no-gpu-in-browser.txt) took 176 seconds. The smaller half-precision GPU file is not used because [it produced broken text](eval/results/9-gpu-half-precision-broken.txt).
 
-Other checks: [84 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Janch links to.
+Other checks: [90 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Janch links to.
 
 ```
 node eval/attack.mjs              # add blind.json for the second set
@@ -145,7 +157,7 @@ The page can be listened to: all of it, one result, or just the questions, at th
 
 It uses the browser's built-in speech and **only voices installed on the device**. Some browsers also offer online voices, which send the text to a server, so those are never used. With no English voice installed, the page says so and hides the buttons.
 
-The page also has text size, print and background controls. The moving background is drawn by [waves.js](src/ui/waves.js). It stays still for people who ask their device for less motion, can be paused, and stops while a report is being read.
+Every page has text size controls, and the tool has a print button. The moving background on the home page is drawn by [waves.js](src/ui/waves.js). It stays still for people who ask their device for less motion, and can be paused.
 
 ## Privacy
 
@@ -160,7 +172,7 @@ All code, prompts, notes, samples and graphics here were written in December 202
 | Optional model | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) by the Qwen team, Alibaba Cloud, in the [ONNX conversion](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) by onnx-community | Apache-2.0 |
 | Running the model | [Transformers.js](https://github.com/huggingface/transformers.js) 4.3.2 by Hugging Face, which uses [ONNX Runtime](https://github.com/microsoft/onnxruntime) by Microsoft | Apache-2.0, MIT |
 | Fonts | [Playfair Display](https://github.com/clauseggers/Playfair-Display) by The Playfair Display Project Authors ([licence](fonts/OFL-Playfair.txt)) and [Inter](https://github.com/rsms/inter) by The Inter Project Authors ([licence](fonts/OFL-Inter.txt)), from the [Fontsource](https://fontsource.org) packages 5.3.1 and 5.3.2, served from this site | OFL-1.1 |
-| Photo | [Smiling Grandma Watching Something with Granddaughter on Smartphone](https://www.pexels.com/photo/smiling-grandma-watching-something-with-granddaughter-on-smartphone-6248439/) by Kampus Production on Pexels, resized. The people shown have no link to this project. | [Pexels licence](https://www.pexels.com/license/) |
+| Photo | [Smiling Grandma Watching Something with Granddaughter on Smartphone](https://www.pexels.com/photo/smiling-grandma-watching-something-with-granddaughter-on-smartphone-6248439/) by Kampus Production on Pexels, cropped and resized. The people shown have no link to this project. | [Pexels licence](https://www.pexels.com/license/) |
 | Reading PDFs | [PDF.js](https://github.com/mozilla/pdf.js) 6.5.438 by Mozilla | Apache-2.0 |
 | Reference pages and live lookup | [MedlinePlus](https://medlineplus.gov) and [MedlinePlus Connect](https://medlineplus.gov/medlineplus-connect/), U.S. National Library of Medicine. The notes were written for this project and compared with these pages. MedlinePlus does not endorse Janch. | Public service |
 | Test codes | [LOINC](https://loinc.org), © Regenstrief Institute, Inc. and the LOINC Committee, available at no cost under the [LOINC licence](https://loinc.org/license) | LOINC licence |

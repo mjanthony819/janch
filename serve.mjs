@@ -12,8 +12,10 @@ createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^[\\/]+/, '') || 'index.html';
   if (path.startsWith('..')) return res.writeHead(403).end();
   try {
-    const body = await readFile(join(root, path));
-    res.writeHead(200, { 'content-type': `${types[extname(path)] ?? 'application/octet-stream'}; charset=utf-8`, 'cache-control': 'no-store' }).end(body);
+    // GitHub Pages serves about.html at /about, so this does too.
+    const file = extname(path) ? path : `${path}.html`;
+    const body = await readFile(join(root, file));
+    res.writeHead(200, { 'content-type': `${types[extname(file)] ?? 'application/octet-stream'}; charset=utf-8`, 'cache-control': 'no-store' }).end(body);
   } catch {
     res.writeHead(404).end('Not found');
   }

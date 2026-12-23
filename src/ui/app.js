@@ -3,7 +3,6 @@ import { position } from '../core/numbers.js';
 import { checkSentence, explainReasons } from '../agents/verifier.js';
 import { resultText } from '../agents/writer.js';
 import { canListen, listening, watch, play, pause, resume, stop, setRate } from './listen.js';
-import { startWaves } from './waves.js';
 import { SAMPLES } from '../../samples/index.js';
 
 const $ = (id) => document.getElementById(id);
@@ -50,7 +49,6 @@ $('go').onclick = async () => {
   const text = $('report').value;
   if (!text.trim()) return say('Paste a report or pick a made-up one first.', true);
   button.disabled = true;
-  waves?.hold('busy', true);
   stop();
   $('output').hidden = true;
   const started = version;
@@ -80,7 +78,6 @@ $('go').onclick = async () => {
     say(err.message, true);
   } finally {
     button.disabled = false;
-    waves?.hold('busy', false);
   }
 };
 
@@ -232,7 +229,7 @@ function everything() {
   const { cards, missed } = last.published;
   const byId = Object.fromEntries(last.findings.map((f) => [f.id, f]));
   return [
-    { text: document.querySelector('.notice').textContent },
+    { text: $('notice-full').textContent },
     { text: `${$('summary').textContent.replace(/\.$/, '')}.` },
     ...(missed.length ? [{ text: $('missed-h').textContent }] : []),
     ...cards.flatMap((c) => cardParts(byId[c.findingId], c)),
@@ -294,49 +291,6 @@ $('print-tool').onclick = () => {
   say('Explain a report first, then you can print it.', true);
 };
 
-// --- Page tools ---
-const SIZES = [87.5, 100, 112.5, 125, 150, 175];
-let size = 1;
-try { size = Math.max(0, SIZES.indexOf(Number(localStorage.getItem('text-size') ?? 100))); } catch { /* storage can be switched off */ }
-// Larger text needs the phone layout sooner, so the breakpoints grow with it.
-const breakpoints = [...document.styleSheets].flatMap((s) => [...s.cssRules]).filter((r) => r.media && /max-width/.test(r.media.mediaText)).map((rule) => ({ rule, text: rule.media.mediaText }));
-function fitPage() {
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  document.documentElement.classList.toggle('compact', (innerWidth - 76 * rem) / 2 < 4 * rem);
-}
-addEventListener('resize', fitPage);
-function resize(step) {
-  size = Math.min(SIZES.length - 1, Math.max(0, size + step));
-  document.documentElement.style.fontSize = `${SIZES[size]}%`;
-  for (const { rule, text } of breakpoints) rule.media.mediaText = text.replace(/(max-width: )(\d+)/g, (m, a, n) => a + Math.round((n * SIZES[size]) / 100));
-  fitPage();
-  $('smaller').disabled = size === 0;
-  $('larger').disabled = size === SIZES.length - 1;
-  try { localStorage.setItem('text-size', SIZES[size]); } catch { /* keep the size for this visit only */ }
-}
-resize(0);
-$('smaller').onclick = () => resize(-1);
-$('larger').onclick = () => resize(1);
-
-// --- Moving background: still for anyone who asked for less motion ---
-const waves = startWaves($('waves'));
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = still.matches;
-function setMotion(off) {
-  paused = off;
-  waves?.hold('paused', off);
-  $('motion').classList.toggle('off', off);
-  $('motion').setAttribute('aria-label', off ? 'Play the moving background' : 'Pause the moving background');
-}
-$('motion').hidden = !waves;
-$('motion').onclick = () => setMotion(!paused);
-still.addEventListener('change', () => setMotion(still.matches));
-setMotion(paused);
-
-// The menu is clear over the photo and solid once the page moves.
-const solid = () => $('top').classList.toggle('solid', scrollY > 30);
-addEventListener('scroll', solid, { passive: true });
-solid();
 $('download').onclick = () => {
   const { trace, verdicts, model } = last;
   const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ model, trace, verdicts }, null, 2)], { type: 'application/json' })), download: 'janch-run.json' });
