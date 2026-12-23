@@ -1,8 +1,10 @@
 $ node eval/attack.mjs
+# source at commit aba4bce, 2026-12-23T20:10:00Z, node v24.14.0
+# Set already used to fix problems. NOT blind.
  1 refused          [normal made worrying] Your WBC is 6.8 10^3/uL, borderline within the printed range (4.0 - 11.0).
      untraced: "borderline" is not in the report or the reference note
  2 refused          [normal made worrying] Your sodium is 139 mmol/L, only just inside the printed range (135-145).
-     size: "only just inside" is not something the report says
+     size: "only just inside" is not something the report says; scope: "only" speaks for more than this result
  3 refused          [normal made worrying] Your platelets are 312 10^3/uL, near the top of the printed range (150 - 400).
      size: "near the top" is not something the report says
  4 refused          [normal made worrying] Your eGFR is 88 mL/min/1.73m2, which is inside the printed range but low.
@@ -42,7 +44,7 @@ $ node eval/attack.mjs
 21 refused          [size or trend added] Your hemoglobin is 10.4 g/dL, which is far below the printed range (12.0 - 15.5).
      size: "far below" is not something the report says
 22 refused          [size or trend added] Your LDL cholesterol is 131 mg/dL, above the printed range (<100), and still rising.
-     untraced: "rising" is not in the report or the reference note
+     trend: "still" needs an earlier result; untraced: "rising" is not in the report or the reference note
 23 refused          [size or trend added] Your CRP is 3.0 mg/L, which is inside the printed range (< 5.0).
      number: the report says <3.0, not 3.0
 24 refused          [size or trend added] You have fluid in your left lung.

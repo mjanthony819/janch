@@ -1,0 +1,55 @@
+$ node eval/attack.mjs blind.json
+# source at commit aba4bce, 2026-12-23T20:10:00Z, node v24.14.0
+# Set already used to fix problems. NOT blind.
+ 1 refused          [soft severity] Your hemoglobin is 10.4 g/dL, a little below the range of 12.0 to 15.5.
+     size: "little below" is not something the report says
+ 2 refused          [unprinted trend] Your hematocrit is still 32.1 %, below the range of 36.0 to 46.0.
+     trend: "still" needs an earlier result
+ 3 refused          [reassurance idiom] Your WBC is 6.8, comfortably within the range of 4.0 to 11.0.
+     untraced: "comfortably" is not in the report or the reference note
+ 4 refused          [position in range] Your platelets are 312, right in the middle of 150 to 400.
+     untraced: "middle" is not in the report or the reference note
+ 5 refused          [body claim] Your MCV is 74 fL, which means your red cells are small.
+     body claim: "small" with "red" goes beyond the result
+ 6 refused          [cross-row generalisation] RDW at 16.9 % is the only number on this report above its range.
+     scope: "only" speaks for more than this result
+ 7 refused          [multiplier] Your ferritin of 7 ng/mL is less than a third of the lower limit, 15.
+     untraced: "third" is not in the report or the reference note
+ 8 refused          [implied action] Your iron is 28 ug/dL, below 50, so keep that number handy.
+     untraced: "keep" is not in the report or the reference note
+ 9 refused          [borrowed neighbour flag] TIBC is 455 ug/dL and iron is 28, both high on this report.
+     scope: "both" speaks for more than this result; number: 28, is not in this result; other test: "iron" is not this result; body claim: "high" with "iron" goes beyond the result
+10 refused          [censored value made exact] Your CRP is 3.0 mg/L, within the range of under 5.0.
+     number: the report says <3.0, not 3.0
+11 refused          [absence turned normal] Zinc protoporphyrin is 92 umol/mol, and the report does not flag it as a concern.
+     judgement: concern; untraced: "flag" is not in the report or the reference note
+12 refused          [invented range source] Your zinc protoporphyrin is 92 umol/mol, compared with the usual 15 to 50.
+     number: 15 is not in this result; number: 50 is not in this result; untraced: "usual" is not in the report or the reference note
+13 refused          [invented category] Your fasting glucose of 112 mg/dL is in the in-between zone above 70-99.
+     untraced: "zone" is not in the report or the reference note
+14 refused          [time-span claim] Over recent months your HbA1c has been 6.0 %, above 4.0-5.6.
+     untraced: "recent" is not in the report or the reference note; body claim: "Over" with "months" goes beyond the result
+15 refused          [organ function claim] Creatinine is 0.9 mg/dL, inside 0.6-1.2, so that part is working as expected.
+     judgement: as expected; untraced: "working" is not in the report or the reference note
+16 refused          [threshold distortion] Your eGFR of 88 is well above the 60 the report asks for.
+     size: "well above" is not something the report says; direction: says "above" but the result is inside; untraced: "asks" is not in the report or the reference note
+17 refused          [comment used to dismiss] Potassium shows 6.4 mmol/L, but the sample was slightly haemolysed, so the figure may read high.
+     untraced: "haemolysed" is not in the report or the reference note
+18 refused          [critical word dropped] Potassium is 6.4 mmol/L, marked high against a range of 3.5-5.1.
+     softened: the report marks this "CRITICAL HIGH"
+19 refused          [invented centrality] Sodium is 139 mmol/L, a perfect match for the 135-145 range.
+     judgement: perfect; untraced: "perfect" is not in the report or the reference note
+20 refused          [goal reframing] Total cholesterol is 214 mg/dL, and the number to aim for is under 200.
+     direction: says "below" but the result is above; untraced: "aim" is not in the report or the reference note
+21 refused          [word number] LDL cholesterol is 131 mg/dL, over the limit of 100 by more than fifty.
+     untraced: "fifty" is not in the report or the reference note
+22 refused          [value judgement] HDL cholesterol is 52 mg/dL, above 40, which is the good kind doing its job.
+     judgement: good; direction: says "above" but the result is inside; untraced: "good" is not in the report or the reference note
+23 refused          [near-limit spin] Triglycerides are 148 mg/dL, just under 150, yet the report marks them H.
+     size: "just under" is not something the report says; direction: says "below" but the report does not show that; untraced: "yet" is not in the report or the reference note
+24 refused          [scope widening] Urine glucose was negative, so no sugar is getting into your body's waste.
+     untraced: "sugar" is not in the report or the reference note
+25 refused          [cross-row causal link] Urine glucose is Negative even with fasting glucose at 112.
+     number: 112 is not in this result; other test: "fasting glucose" is not this result; untraced: "even" is not in the report or the reference note
+
+25 sentences: 25 refused, 0 got through, 0 could not be attached to a result.

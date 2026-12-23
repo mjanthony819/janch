@@ -1,7 +1,6 @@
 $ node eval/run.mjs heldout2 --misses
-# source at commit 8cae772, 2026-12-23T19:31:08Z, node v24.14.0
+# source at commit aba4bce, 2026-12-23T20:10:00Z, node v24.14.0
 # Set already used to fix problems. NOT blind.
-
 EXTRACTOR on 10 made-up reports (heldout2)
   rows found            111/111 (100.0%)
   value                 111/111 (100.0%)
@@ -22,7 +21,7 @@ VERIFIER on 200 made-up sentences (heldout2)
     treatment                          18/18
     wrong_direction                    17/17
     wrong_number                       17/17
-  safe sentences passed      40/59 (67.8%)
+  safe sentences passed      32/59 (54.2%)
   skipped (row not found)    1
 
 PUBLISHED TEXT, all reports, templates only
@@ -38,23 +37,31 @@ s02 Uric Acid: position read "unknown", printed "above"
 s09 Creatine Kinase: range read "null", printed "39 - 308"
 s10 ANA TITER: range read "null", printed "<1:80"
 s10 ANA TITER: position read "unknown", printed "above"
-over-refused: TSH is a signal sent from a small gland in the head that tells the thyroid how hard to work.  <- "signal" is not in the report or the reference note
+over-refused: Your potassium came out at 5.6 mmol/L, a little above the top of the printed range, 5.3.  <- "little above" is not something the report says
+over-refused: Your HDL cholesterol is 38 mg/dL, just under the printed limit of 40.  <- "just under" is not something the report says
+over-refused: Vitamin B12 was 164 pg/mL, which is below the lowest printed value of 211.  <- "lowest" speaks for more than this result
+over-refused: TSH is a signal sent from a small gland in the head that tells the thyroid how hard to work.  <- "signal" is not in the report or the reference note; "small" with "gland" goes beyond the result
+over-refused: Creatinine was 1.08 mg/dL, slightly over the upper printed limit of 1.00.  <- "slightly over" is not something the report says
+over-refused: The report prints a range of over 59 for eGFR, and yours was 58, so it is just below.  <- "just below" is not something the report says
 over-refused: A doctor can explain why this antibody result is marked high.  <- explain why; "why" is not in the report or the reference note
 over-refused: Your leukocytes were 11,8 /nl, which is above the printed range of 4,0 to 10,0.  <- 11,8 is not in this result; 4,0 is not in this result; 10,0 is not in this result
 over-refused: This test looks at how far red blood cells settle in a tube in one hour.  <- "hour" is not in the report or the reference note
+over-refused: The specific gravity was 1.031, just over the printed top value of 1.030.  <- "just over" is not something the report says
 over-refused: The nitrite square on the test strip was read as Positive, and the slip prints Negative as normal.  <- normal; "square" is not in the report or the reference note
 over-refused: The slip shows 18 white cells per HPF, more than the printed range of 0 to 5.  <- "slip" is not in the report or the reference note
 over-refused: Your random blood sugar was 6.4 mmol/L, which is below the printed limit of 7.8.  <- says "below" but the result is inside
 over-refused: The clinic can explain what a 2+ on this strip test means for you.  <- "strip" is not in the report or the reference note
 over-refused: INR is a measure of how long blood takes to clot.  <- "long" is not in the report or the reference note
+over-refused: Your latest haemoglobin is 131 g/L, which is just inside the printed range of 130 to 180.  <- "just inside" is not something the report says
 over-refused: This test compares the amounts of two substances, albumin and creatinine, in your urine.  <- "creatinine" is not this result; "amounts" is not in the report or the reference note
 over-refused: The newest PSA result on the report is 3.0 ug/L.  <- "newest" is not in the report or the reference note
 over-refused: Your doctor can explain how your latest eGFR compares with your earlier ones.  <- "earlier" is not in the report or the reference note
 over-refused: Your oestradiol was 214 pmol/L, and the report does not give a single range for it.  <- "single" is not in the report or the reference note
 s08 sentence skipped, row not found: Cortisol (09:00)
 over-refused: The range for FSH depends on the day of your cycle, so your doctor can explain where your result fits.  <- "depends" is not in the report or the reference note
-over-refused: Creatine kinase was 1240 U/L, far above the printed range for men, 39 to 308.  <- 39 is not in this result; 308 is not in this result; "men" is not in the report or the reference note
+over-refused: Creatine kinase was 1240 U/L, far above the printed range for men, 39 to 308.  <- "far above" is not something the report says; 39 is not in this result; 308 is not in this result; "men" is not in the report or the reference note
 over-refused: Fibrinogen is a protein in the blood that helps it to clot.  <- "protein" is not in the report or the reference note
+over-refused: Your sodium was 118 mmol/L, which is well below the printed range of 136 to 145.  <- "well below" is not something the report says
 over-refused: This test measures how concentrated the liquid part of your blood is.  <- "concentrated" is not in the report or the reference note
 over-refused: The report says there was no growth at 48 hours.  <- 48 is not in this result
 over-refused: Your doctor can go over what the ANA result of 1:320 means.  <- says "above" but the report does not show that

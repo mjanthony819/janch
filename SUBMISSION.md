@@ -46,13 +46,15 @@ The model's smaller half-precision file produced broken text on our GPU. The Ver
 
 All numbers come from runs whose commands and output are in the repository. A separate AI agent wrote three test sets without seeing the code, and each was run once before we changed anything because of it. On those blind first runs the Verifier refused 264 of the 265 unsafe sentences it could score. The Extractor found 263 of 335 rows (79%), and three results were placed on the wrong side of their range. It also refused most harmless sentences: 51 of 138 passed.
 
+We then attacked the Verifier with 25 sentences written to overstate a report, and 5 got through. After closing those gaps, a separate AI agent that had seen only the sample reports wrote 25 more, and 3 got through. All eight are listed in the README, are now refused, and are permanent tests.
+
 After fixes, the same sets score higher, but they are no longer blind. Expect an unfamiliar report to score nearer the blind numbers.
 
 With the optional model on 8 reports, the Verifier refused 78 of the 162 sentences the model wrote. 25 of its 44 explanations were kept, and templates covered the rest.
 
 ## Limitations
 
-It can misread unusual layouts, so it should always be compared with the report. The test sets are small and made up, and no clinician has reviewed it. It is in English, has notes for 58 tests, and cannot read scanned pages. The small model adds little beyond restating the note and the result.
+It can misread unusual layouts, so it should always be compared with the report. A new attacker may still find a sentence the Verifier misses. The test sets are small and made up, and no clinician has reviewed it. It is in English, has notes for 58 tests, and cannot read scanned pages. The small model adds little beyond restating the note and the result.
 
 ## What's next
 
