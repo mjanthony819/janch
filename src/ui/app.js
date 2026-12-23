@@ -160,7 +160,7 @@ function card(f, c, notes) {
   const link = notes.find((n) => n.url);
   box.append(el('footer', {},
     el('span', { textContent: `Line ${f.line} of your report` }),
-    link ? el('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'About this test on MedlinePlus' }) : null,
+    link ? el('a', { href: link.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'About this test on MedlinePlus', ariaLabel: `About this test on MedlinePlus: ${f.name}` }) : null,
     c.writtenBy === 'model' ? el('span', { textContent: 'Written by the local model, checked' }) : null));
   return box;
 }

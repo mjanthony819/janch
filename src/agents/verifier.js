@@ -131,6 +131,13 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
 
   const size = bare.replace(/\bmore than one (?:number|range)\b|\bmore about\b/gi, ' ').match(SIZE); if (size) no('size', `"${size[0]}" is not something the report says`);
 
+  if (f?.kind === 'result' && !question) {
+    // One report cannot show a change, and one row cannot speak for the others.
+    const trend = bare.match(/\b(?:still|again|remains?|stays?|stayed|continues?|once more|as before|than (?:before|last))\b/i); if (trend) no('trend', `"${trend[0]}" needs an earlier result`);
+    const scope = bare.replace(/\bonly (?:your|a|the) (?:doctor|lab)\b/gi, ' ').match(/\b(?:only|all|every|both|most of|(?:the|your) (?:other|others|rest)|none of|lowest|highest|largest|smallest)\b(?! (?:number|value|figure) (?:in|of) the (?:printed )?range\b)/i); if (scope) no('scope', `"${scope[0]}" speaks for more than this result`);
+    if (/critical|panic/i.test(f.flag ?? '') && /\b(?:mark\w*|flag\w*)\b/i.test(bare) && !/critical|panic/i.test(text)) no('softened', `the report marks this "${f.flag}"`);
+  }
+
   // Numbers
   const allowed = new Set(f ? [f.value, f.low, f.high].filter((n) => n != null) : []);
   let scan = rest;
