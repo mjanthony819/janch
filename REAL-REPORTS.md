@@ -60,7 +60,7 @@ The full output of the run recorded here is in [results.txt](eval/real-reports/r
 
 ## The 30 reports
 
-| Report | Laboratory | Rows | Read | Missed | Field wrong | Wrong side | Not results |
+| Report | Laboratory | Rows | Read | Missed | Field errors | Wrong side | Not results |
 |---|---|---|---|---|---|---|---|
 | accessmedlab | Access Medical Laboratories | 44 | 43 | 1 | 0 | 0 | 8 |
 | apollo-cbc | Apollo Health & Lifestyle (NRL Hyderabad) | 21 | 21 | 0 | 1 | 1 | 0 |
@@ -96,6 +96,9 @@ The full output of the run recorded here is in [results.txt](eval/real-reports/r
 
 Fifteen of the 30 reports had every row read. Seven came out with nothing wrong at all: no missed
 row, no field read wrong, no wrong side and no invented row.
+
+"Field errors" counts each wrong value, unit and range separately, so a row with a wrong value and a
+wrong range counts twice; 73 rows had at least one.
 
 ## What broke, in order of how much it cost
 
