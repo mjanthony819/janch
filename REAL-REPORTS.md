@@ -5,8 +5,10 @@ measurement on reports Janch did not write: **30 specimen reports that laborator
 their own websites, 465 result rows, read with the same PDF reader and the same five agents the
 page uses.**
 
-**389 of the 465 rows were read (83.7%). Of the rows it showed, 73 had at least one field read
-wrong, 28 sat on the wrong side of the printed range, and 86 were not results at all.**
+**First run: 389 of the 465 rows were read (83.7%). Of the rows it showed, 73 had at least one
+field read wrong, 28 sat on the wrong side of the printed range, and 86 were not results at all.
+After fixing the two cheapest causes: 417 of 465 (89.7%), 36 rows with a field wrong, 2 on the wrong
+side. Both numbers are below.**
 
 Measured 24 December 2026. The run, the hand-checked rows and the scoring script are in
 [eval/real-reports](eval/real-reports). Nothing in the code was changed before the numbers were
@@ -99,6 +101,43 @@ row, no field read wrong, no wrong side and no invented row.
 
 "Field errors" counts each wrong value, unit and range separately, so a row with a wrong value and a
 wrong range counts twice; 73 rows had at least one.
+
+## The second run, after two fixes
+
+Two of the faults below were fixed on 24 December, and nothing else was touched. The same 30
+reports went through again against the same hand-checked rows.
+
+| | First run | After the two fixes |
+|---|---|---|
+| Rows read | 389/465 (83.7%) | **417/465 (89.7%)** |
+| Rows missed | 76 | **48** |
+| Rows with a field read wrong | 73 | **36** |
+| Wrong value / unit / range | 41 / 28 / 20 | **4 / 25 / 12** |
+| On the wrong side of the range | 28 of 327 | **2 of 355** |
+| Rows shown that are not results | 86 | **88** |
+
+What was changed:
+
+- **The prose section now ends at the next results table.** A line that reads as a column heading
+  ("Test Name Results Units Bio. Ref. Interval") clears the "this is a written report" state, so the
+  rows under it are read again. The heading test needs a short line that does not end like a
+  sentence, so "Test results are within normal range." in a written report does not trigger it.
+- **A text piece repeated at the same spot is kept once.** Some PDFs hand pdf.js the same string
+  twice at the same x and y; `toLines` in [src/ui/pdf.js](src/ui/pdf.js) now skips the second copy,
+  so a value of 138 no longer arrives as `138138`.
+
+What that did, report by report: the Quest bariatric panel went from 42 of 69 rows to 65 of 69, and
+from 27 wrong-side rows to 1. The LabSmart report went from 52 to 54. The seven-page Dr Lal report
+went from 32 to 35.
+
+**A third cause is now the largest one, and it was not touched this round.** The run keeps at most
+80 findings per report, and every line of a written section counts as a finding. On the seven-page
+Dr Lal report the blood count sits behind 80 findings, so 21 of its rows are still dropped even
+though the extractor now reads them. The remaining 48 misses are mostly this, plus rows with no
+printed range, the PDF whose text layer is broken, and one scanned file.
+
+The output of this run is in [results-after-fixes.txt](eval/real-reports/results-after-fixes.txt).
+The first run's output stays in [results.txt](eval/real-reports/results.txt).
 
 ## What broke, in order of how much it cost
 
