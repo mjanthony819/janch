@@ -1,10 +1,10 @@
-# Readback
+# Janch
 
 **Live page:** https://mjanthony819.github.io/readback/ · **Video:** VIDEO_URL
 
-Readback explains a medical report to the patient who received it. You paste the report, and five agents turn it into plain words, check every sentence against the report, and suggest questions for your doctor.
+Janch explains a medical report to the patient who received it. You paste the report, and five agents turn it into plain words, check every sentence against the report, and suggest questions for your doctor.
 
-> **This is not a diagnosis.** Readback explains the words and numbers printed on a report. Only a doctor can say what they mean for you. It is a hackathon project, not a medical device.
+> **This is not a diagnosis.** Janch explains the words and numbers printed on a report. Only a doctor can say what they mean for you. It is a hackathon project, not a medical device.
 
 It runs in the browser tab. The report is never uploaded, there is no server, and there are no API keys.
 
@@ -44,7 +44,7 @@ The brief for this project was to throw out anything that is not in the report. 
 | A test has several ranges (by sex, age or grade) | None is chosen. The patient is told to ask which applies. |
 | The range and the lab's flag disagree | Neither is trusted. The patient is told they disagree. |
 | A row cannot be read | It is listed on the page so the patient can check it. |
-| The report contains instructions to an AI | The line is skipped and shown under "What the verifier refused". |
+| The report contains instructions to an AI | The line is skipped and shown under "What was refused or skipped". |
 
 ## Run it
 
@@ -117,7 +117,7 @@ All 50 sentences are now permanent tests. The zeros are not blind, so the 3 in 2
 
 Time per report was 65 to 152 seconds on the processor with two reports running at once. In the browser on a GPU, [one run](eval/results/8-gpu-in-browser.txt) took 25 seconds after the download. In a browser without a GPU, [one run](eval/results/10-no-gpu-in-browser.txt) took 176 seconds. The smaller half-precision GPU file is not used because [it produced broken text](eval/results/9-gpu-half-precision-broken.txt).
 
-Other checks: [84 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Readback links to.
+Other checks: [84 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Janch links to.
 
 ```
 node eval/attack.mjs              # add blind.json for the second set
@@ -145,6 +145,8 @@ The page can be listened to: all of it, one result, or just the questions, at th
 
 It uses the browser's built-in speech and **only voices installed on the device**. Some browsers also offer online voices, which send the text to a server, so those are never used. With no English voice installed, the page says so and hides the buttons.
 
+The page also has text size, print and background controls. The moving background is drawn by [waves.js](src/ui/waves.js). It stays still for people who ask their device for less motion, can be paused, and stops while a report is being read.
+
 ## Privacy
 
 The report stays in the tab. The page's security policy only allows connections to its own site, jsDelivr and Hugging Face (software and model downloads) and MedlinePlus. With "Check links with MedlinePlus" ticked, the public codes of the tests on the report are sent to the U.S. National Library of Medicine. This shows which tests were done, but not the results or who they belong to. It is off by default.
@@ -157,12 +159,13 @@ All code, prompts, notes, samples and graphics here were written in December 202
 |---|---|---|
 | Optional model | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) by the Qwen team, Alibaba Cloud, in the [ONNX conversion](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) by onnx-community | Apache-2.0 |
 | Running the model | [Transformers.js](https://github.com/huggingface/transformers.js) 4.3.2 by Hugging Face, which uses [ONNX Runtime](https://github.com/microsoft/onnxruntime) by Microsoft | Apache-2.0, MIT |
-| Headline font | [Playfair Display](https://github.com/clauseggers/Playfair-Display) by The Playfair Display Project Authors, from the [Fontsource](https://fontsource.org) package 5.3.1, served from this site ([licence](fonts/OFL.txt)) | OFL-1.1 |
+| Fonts | [Playfair Display](https://github.com/clauseggers/Playfair-Display) by The Playfair Display Project Authors ([licence](fonts/OFL-Playfair.txt)) and [Inter](https://github.com/rsms/inter) by The Inter Project Authors ([licence](fonts/OFL-Inter.txt)), from the [Fontsource](https://fontsource.org) packages 5.3.1 and 5.3.2, served from this site | OFL-1.1 |
+| Photo | [Smiling Grandma Watching Something with Granddaughter on Smartphone](https://www.pexels.com/photo/smiling-grandma-watching-something-with-granddaughter-on-smartphone-6248439/) by Kampus Production on Pexels, resized. The people shown have no link to this project. | [Pexels licence](https://www.pexels.com/license/) |
 | Reading PDFs | [PDF.js](https://github.com/mozilla/pdf.js) 6.5.438 by Mozilla | Apache-2.0 |
-| Reference pages and live lookup | [MedlinePlus](https://medlineplus.gov) and [MedlinePlus Connect](https://medlineplus.gov/medlineplus-connect/), U.S. National Library of Medicine. The notes were written for this project and compared with these pages. MedlinePlus does not endorse Readback. | Public service |
+| Reference pages and live lookup | [MedlinePlus](https://medlineplus.gov) and [MedlinePlus Connect](https://medlineplus.gov/medlineplus-connect/), U.S. National Library of Medicine. The notes were written for this project and compared with these pages. MedlinePlus does not endorse Janch. | Public service |
 | Test codes | [LOINC](https://loinc.org), © Regenstrief Institute, Inc. and the LOINC Committee, available at no cost under the [LOINC licence](https://loinc.org/license) | LOINC licence |
 | File delivery | [jsDelivr](https://www.jsdelivr.com), [Hugging Face Hub](https://huggingface.co), [GitHub Pages](https://pages.github.com) | Free services |
 | Writing the code | [Claude Code](https://claude.com/claude-code) by Anthropic (Claude Opus 5.6) wrote the code, notes, prompts and documentation under the entrant's direction. Separate Claude agents wrote the three test sets. | |
 | Video only | Voice: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) through [kokoro-js](https://github.com/hexgrad/kokoro) (Apache-2.0). Recording: [Puppeteer](https://pptr.dev) (Apache-2.0) and Google Chrome. Editing: [FFmpeg](https://ffmpeg.org) (GPL build). | |
 
-Readback itself is under the [MIT licence](LICENSE).
+Janch itself is under the [MIT licence](LICENSE).

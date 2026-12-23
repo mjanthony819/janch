@@ -1,5 +1,5 @@
 {
-  "name": "readback",
+  "name": "janch",
   "version": "1.0.0",
   "description": "Five agents that explain a medical report to the patient who received it, and check every sentence against the report.",
   "type": "module",

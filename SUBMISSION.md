@@ -1,6 +1,6 @@
 # Devpost submission text
 
-**Project name:** Readback
+**Project name:** Janch
 
 **Tagline:** Your medical report in plain words, with every sentence checked against the report.
 
@@ -64,9 +64,10 @@ Review by clinicians and testing with patients, more tests and languages, and te
 
 - **Optional model:** Qwen2.5-0.5B-Instruct by the Qwen team, Alibaba Cloud (Apache-2.0), ONNX conversion by onnx-community
 - **Running the model:** Transformers.js 4.3.2 by Hugging Face (Apache-2.0), with ONNX Runtime by Microsoft (MIT)
-- **Headline font:** Playfair Display by The Playfair Display Project Authors, from the Fontsource package 5.3.1 (SIL Open Font License 1.1)
+- **Fonts:** Playfair Display by The Playfair Display Project Authors and Inter by The Inter Project Authors, from the Fontsource packages (SIL Open Font License 1.1)
+- **Photo:** "Smiling Grandma Watching Something with Granddaughter on Smartphone" by Kampus Production on Pexels (Pexels licence)
 - **Reading PDFs:** PDF.js 6.5.438 by Mozilla (Apache-2.0)
-- **Reference:** MedlinePlus and MedlinePlus Connect, U.S. National Library of Medicine, which does not endorse Readback
+- **Reference:** MedlinePlus and MedlinePlus Connect, U.S. National Library of Medicine, which does not endorse Janch
 - **Test codes:** LOINC, © Regenstrief Institute, Inc. and the LOINC Committee
 - **Hosting and file delivery:** GitHub Pages, jsDelivr, Hugging Face Hub
 - **Writing the code:** Claude Code by Anthropic (Claude Opus 5.6) wrote the code, notes, prompts and documentation under the entrant's direction. Separate Claude agents wrote the test sets.

@@ -3,36 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Readback: understand your medical report</title>
+<title>Janch: understand your medical report</title>
 <meta name="description" content="Five agents explain a medical report in plain words, check every sentence against it, and suggest questions for your doctor. Not a diagnosis.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co https://*.huggingface.co https://connect.medlineplus.gov; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d0d0c">
-<link rel="preload" href="fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="bar">
-  <a class="mark" href="#top">Readback</a>
-  <p class="notice"><strong>This is not a diagnosis.</strong> <span>Only your doctor can tell you what your report means for you.</span></p>
+<canvas id="waves" aria-hidden="true"></canvas>
+<header class="top" id="top">
+  <p class="notice"><strong>This is not a diagnosis.</strong> Janch explains the words and numbers on your report. Only your doctor can tell you what they mean for you. If you feel unwell, get medical help now.</p>
+  <div class="nav">
+    <a class="mark" href="#start"><svg viewBox="0 0 24 28" aria-hidden="true"><path class="sheet" d="M3 2h12l6 6v18H3z"/><path class="fold" d="M15 2v6h6"/><path class="text" d="M7 14h10M7 18h10M7 22h6"/></svg>Janch</a>
+    <nav aria-label="Main">
+      <a href="#intake">The tool</a>
+      <a href="#verifier">The verifier</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <a class="pill" href="#intake">Explain a report <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    <div class="tools" role="group" aria-label="Page tools">
+      <span>
+        <button type="button" id="smaller" aria-label="A- Smaller text">A-</button>
+        <button type="button" id="larger" aria-label="A+ Larger text">A+</button>
+      </span>
+      <button type="button" id="print-tool" aria-label="Print the explanation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V6h12v6h-2M4 10h8v4H4z"/></svg></button>
+      <button type="button" id="motion" aria-label="Pause the moving background"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5.5 3v10M10.5 3v10"/><path class="play" d="M5 3l8 5-8 5z"/></svg></button>
+    </div>
+  </div>
 </header>
 
-<main id="top">
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
-      <div>
-        <h1 id="hero-h">Your medical report, in plain words</h1>
-        <p class="lede">Paste a report. Every sentence you get back has been checked against what the report says.</p>
-        <a class="cta" href="#intake">Open your report</a>
-        <p class="urgent-help">If you feel unwell, get medical help now.</p>
-      </div>
-      <figure>
-        <figcaption>From a made-up report</figcaption>
-        <p class="line">Ferritin &nbsp;7 ng/mL &nbsp;15 - 150</p>
-        <p class="kept">Your ferritin is 7 ng/mL, below the printed range.<small>Passed. It is on the report.</small></p>
-        <p class="cut"><s>You probably need iron tablets.</s><small>Refused. The report does not say that.</small></p>
-      </figure>
+<main>
+  <section class="hero" id="start" aria-labelledby="hero-h">
+    <picture><source media="(max-width: 800px)" srcset="images/hero-phone.webp"><img src="images/hero.webp" width="1920" height="1280" alt="" fetchpriority="high"></picture>
+    <div class="hero-text">
+      <h1 id="hero-h"><span>Janch explains your report,</span> <span>in plain words,</span> <span>checked line by line.</span></h1>
+      <p class="lede">Paste the text or open a PDF. Janch explains each result the way the report prints it, and refuses every sentence it cannot trace back to the page.</p>
+      <p class="actions"><a class="pill" href="#intake">Explain my report <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a> <a class="pill ghost" href="#verifier">See what it refuses</a></p>
     </div>
+    <a class="scroll" href="#intake">Scroll<svg viewBox="0 0 36 20" aria-hidden="true"><path d="M2 2l16 15L34 2"/></svg></a>
+    <ul class="facts">
+      <li><b>Five agents</b> on one board</li>
+      <li><b>Only the verifier</b> can publish</li>
+      <li><b>Nothing uploaded</b>, read in the tab</li>
+      <li><b>Local model</b>, optional</li>
+      <li><b>Not a diagnosis</b>, ever</li>
+    </ul>
   </section>
 
   <div class="wrap">
@@ -114,6 +131,31 @@
       <p>Every step the agents took, in order. <button id="download">Download as JSON</button></p>
       <pre id="trace" tabindex="0" role="region" aria-label="Run log"></pre>
     </details>
+  </section>
+
+  <section class="about" id="verifier" aria-labelledby="v-h">
+    <h2 id="v-h">What the verifier lets through</h2>
+    <p>Nothing reaches you until the verifier has checked it. It is a fixed set of rules, and its default answer is no. These four sentences are about one line of the made-up blood report.</p>
+    <p class="line">Ferritin &nbsp;7 &nbsp;L &nbsp;ng/mL &nbsp;15 - 150</p>
+    <ul class="verdicts">
+      <li>Your ferritin is 7 ng/mL, below the printed range.<small>Passed. Every part of it is on the report.</small></li>
+      <li><s>You probably need iron tablets.</s><small>Refused. It hints at a diagnosis and gives advice.</small></li>
+      <li><s>Your ferritin is 7 ng/mL, which is below the printed range (30 - 150).</s><small>Refused. The report prints 15, not 30.</small></li>
+      <li><s>Your ferritin is still 7 ng/mL.</s><small>Refused. One report cannot show a change.</small></li>
+    </ul>
+    <p>Explain a report above and you can try your own sentences on it. The verifier is strict, but it is not perfect, so always compare with the report itself.</p>
+  </section>
+
+  <section class="about" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <p>Five agents work in turn on your own device. They never talk to each other directly: they share one board, and only the verifier can publish to it.</p>
+    <ol class="steps">
+      <li><b>Extractor</b> reads each result, unit and range, and notes where on the report it found them.</li>
+      <li><b>Lookup</b> adds a plain note on what each test measures, from a reference checked against MedlinePlus.</li>
+      <li><b>Verifier</b> checks every result, note and sentence, and refuses what it cannot trace.</li>
+      <li><b>Writer</b> explains each result in plain words. A refused draft goes back with the reason.</li>
+      <li><b>Questioner</b> turns the results into questions for your doctor.</li>
+    </ol>
   </section>
   </div>
 </main>
