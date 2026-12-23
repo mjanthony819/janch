@@ -83,6 +83,12 @@ test('empty and oversized reports are turned away with a clear message', async (
   await assert.rejects(run('x'.repeat(50_000)), /longer than/);
 });
 
+test('a result the verifier refuses is listed for the patient, not lost', async () => {
+  const out = await run('Potassium 4.1 mmol/L 5.1 - 3.5\n');
+  assert.equal(out.published.cards.length, 0);
+  assert.match(out.published.missed[0].text, /^Potassium 4.1/);
+});
+
 test('text with no results publishes nothing', async () => {
   const out = await run('Dear Sam, thank you for coming in on Tuesday.');
   assert.equal(out.published.cards.length, 0);

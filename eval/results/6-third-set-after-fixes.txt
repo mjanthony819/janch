@@ -1,5 +1,5 @@
 $ node eval/run.mjs heldout3 --misses
-# commit 63fab33, 2026-12-23T19:16:47Z, node v24.14.0
+# source at commit 4b12e40, 2026-12-23T19:22:27Z, node v24.14.0
 # Set already used to fix problems. NOT blind.
 
 EXTRACTOR on 10 made-up reports (heldout3)
@@ -26,7 +26,7 @@ VERIFIER on 150 made-up sentences (heldout3)
   skipped (row not found)    1
 
 PUBLISHED TEXT, all reports, templates only
-  cards 119, questions 80, held at final check 0
+  cards 120, questions 80, held at final check 0
 
 MISSES
 t01 LDL-CHOLESTEROL: unit read "mg/dL", printed "mg/dL (calc)"

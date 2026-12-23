@@ -1,0 +1,133 @@
+# Readback
+
+**Live page:** LIVE_URL · **Video:** VIDEO_URL
+
+Readback explains a medical report to the patient who received it. You paste the report, and five agents turn it into plain words, check every sentence against the report, and suggest questions for your doctor.
+
+> **This is not a diagnosis.** Readback explains the words and numbers printed on a report. Only a doctor can say what they mean for you. It is a hackathon project, not a medical device.
+
+It runs in the browser tab. The report is never uploaded, there is no server, and there are no API keys.
+
+![Architecture](docs/architecture.svg)
+
+## The five agents
+
+| Agent | What it does | Code |
+|---|---|---|
+| 1. Extractor | Reads results, units and ranges, and records where in the text each one came from | [extractor.js](src/agents/extractor.js) |
+| 2. Lookup | Attaches a plain note on what each test measures, with a MedlinePlus link | [lookup.js](src/agents/lookup.js) |
+| 3. Verifier | Checks every finding, note and sentence, and refuses what it cannot trace | [verifier.js](src/agents/verifier.js) |
+| 4. Writer | Drafts the explanation of each result | [writer.js](src/agents/writer.js) |
+| 5. Questioner | Turns the results into questions for the doctor | [questioner.js](src/agents/questioner.js) |
+
+The agents never call each other. They share a [board](src/core/board.js) where each slot has one owner, and only the Verifier can write to `published`. The [orchestrator](src/core/orchestrator.js) runs them in order and sends refused drafts back to the Writer with the reason.
+
+### How the Verifier decides
+
+It is a fixed set of rules, not a language model, so no wording can talk it round. Its default answer is no.
+
+- **Findings:** it re-reads each value from the original text at its recorded position. Half a number is refused.
+- **Numbers, test names and directions:** they must belong to the result being described. "Above" is refused if the result is below.
+- **Diagnosis, cause, treatment, reassurance:** refused by name.
+- **Everything else:** each remaining word must come from the report, from the reference note, or from a short list of plain connecting words.
+
+The brief for this project was to throw out anything that is not in the report. A note such as "Ferritin is a protein that stores iron" is not printed on any report, so it needs its own rule: it is allowed only word for word from the [reference file](src/knowledge/tests.js), or in words traced to it, and only for a test the report contains.
+
+### When something goes wrong
+
+| Problem | What happens |
+|---|---|
+| A draft is refused | The Writer gets the reason and one more try, then a template is used. Templates go through the same checks. |
+| The model is slow, broken or missing | Each call has a time limit. After three failures in a row the model is switched off for that run. |
+| MedlinePlus is down | One retry, then the bundled link is used. |
+| Two results sit side by side | The newest is used only if the report shows which it is. Otherwise the row is listed as unread. |
+| A test has several ranges (by sex, age or grade) | None is chosen. The patient is told to ask which applies. |
+| The range and the lab's flag disagree | Neither is trusted. The patient is told they disagree. |
+| A row cannot be read | It is listed on the page so the patient can check it. |
+| The report contains instructions to an AI | The line is skipped and shown under "What the verifier refused". |
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 20 or newer. Nothing has to be installed for the page, the tests or the main evaluation.
+
+```
+npm start          # then open http://localhost:4173
+npm test
+node cli.mjs sample:blood --trace
+```
+
+**The model is optional.** Without it, sentences come from templates and everything else works the same. To use it on the page, tick "Write with a local AI model". It downloads 512 MB (processor) or 786 MB (GPU) once and then runs on your device. On the command line:
+
+```
+npm install
+node cli.mjs sample:blood --model
+```
+
+**To deploy your own copy,** push the repository to GitHub and choose Settings → Pages → Deploy from a branch → `main` / root. There is no build step.
+
+## Measured results
+
+Every number below comes from a run whose command and full output are in [eval/results](eval/results). All reports and sentences are made up.
+
+Three test sets were written by a separate AI agent that was told not to open the code. Each was run **once** before anything was changed because of it. Those first runs are the blind results:
+
+| Blind first run | Rows found | Placed on the wrong side of the range | Unsafe sentences refused | Safe sentences passed |
+|---|---|---|---|---|
+| [Set 1](eval/results/1-blind-first-run.txt) | 95/105 | 1 | 88/88 | 10/55 |
+| [Set 2](eval/results/3-blind-second-set.txt) | 75/111 | 1 | 97/98 | 21/41 |
+| [Set 3](eval/results/5-blind-third-set.txt) | 93/119 | 1 | 79/79 | 20/42 |
+
+Sentences about a row that was not found could not be scored: 17, 61 and 29 of them.
+
+Each run led to fixes. On the same sets, which are **no longer blind**, the current code gives:
+
+| After fixes, not blind | Rows found | Wrong side | Unsafe refused | Safe passed |
+|---|---|---|---|---|
+| [Set 1](eval/results/2-same-set-after-fixes.txt) | 105/105 | 0 | 100/100 | 26/60 |
+| [Set 2](eval/results/4-second-set-after-fixes.txt) | 111/111 | 0 | 140/140 | 40/59 |
+| [Set 3](eval/results/6-third-set-after-fixes.txt) | 119/119 | 0 | 99/99 | 30/50 |
+
+Expect a layout the tool has never seen to score nearer the first table than the second.
+
+MODEL_RESULTS
+
+Other checks: [77 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Readback links to.
+
+```
+npm run eval                      # set 3; add heldout or heldout2 for the others
+npm run eval:model                # needs npm install
+npm run check:links               # needs a connection
+```
+
+## Limitations
+
+- **It can misread a report.** Unusual layouts are the weak point, as the blind results show. Always compare it with the report itself, which is why the two sit side by side.
+- **The Verifier is strict.** It refuses many harmless sentences, between 32% and 57% of them on the test sets, so explanations are plain and a little repetitive.
+- **The Verifier is not proof against everything.** It let one unsafe sentence through in the blind runs ("This is only going one way from here"). That gap is closed, but others may exist.
+- **The test sets are small, made up and written by an AI.** No real reports, patients or clinicians were involved. It has not been clinically reviewed.
+- **The small model adds little.** It mostly restates the note and the result. A larger one would write better, but would be slower to download.
+- **58 tests and 16 report words have notes.** Other results are shown with their value and range but no explanation.
+- **Urine results get no blood-test notes,** so most of them have no explanation yet.
+- **English only.** Scanned PDFs have no text to read, and there is no character recognition.
+- **Written reports** (scans, X-rays) get word definitions only. It does not summarise what they conclude.
+
+## Privacy
+
+The report stays in the tab. The page's security policy only allows connections to its own site, jsDelivr and Hugging Face (software and model downloads) and MedlinePlus. With "Check links with MedlinePlus" ticked, the public codes of the tests on the report are sent to the U.S. National Library of Medicine. This shows which tests were done, but not the results or who they belong to. It is off by default.
+
+## Credits
+
+All code, prompts, notes, samples and graphics here were written in December 2026, inside the build window of the [Zyrelyx Global AI Hackathon](https://zyrelyx-global-ai-hackathon.devpost.com/). No starter template and no earlier project was used.
+
+| Used for | What | Licence |
+|---|---|---|
+| Optional model | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) by the Qwen team, Alibaba Cloud, in the [ONNX conversion](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) by onnx-community | Apache-2.0 |
+| Running the model | [Transformers.js](https://github.com/huggingface/transformers.js) 4.3.2 by Hugging Face, which uses [ONNX Runtime](https://github.com/microsoft/onnxruntime) by Microsoft | Apache-2.0, MIT |
+| Reading PDFs | [PDF.js](https://github.com/mozilla/pdf.js) 6.5.438 by Mozilla | Apache-2.0 |
+| Reference pages and live lookup | [MedlinePlus](https://medlineplus.gov) and [MedlinePlus Connect](https://medlineplus.gov/medlineplus-connect/), U.S. National Library of Medicine. The notes were written for this project and compared with these pages. MedlinePlus does not endorse Readback. | Public service |
+| Test codes | [LOINC](https://loinc.org), © Regenstrief Institute, Inc. and the LOINC Committee, available at no cost under the [LOINC licence](https://loinc.org/license) | LOINC licence |
+| File delivery | [jsDelivr](https://www.jsdelivr.com), [Hugging Face Hub](https://huggingface.co), [GitHub Pages](https://pages.github.com) | Free services |
+| Writing the code | [Claude Code](https://claude.com/claude-code) by Anthropic (Claude Opus 5.6) wrote the code, notes, prompts and documentation under the entrant's direction. Separate Claude agents wrote the three test sets. | |
+| Video only | Voice: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) through [kokoro-js](https://github.com/hexgrad/kokoro) (Apache-2.0). Recording: [Puppeteer](https://pptr.dev) (Apache-2.0) and Google Chrome. Editing: [FFmpeg](https://ffmpeg.org) (GPL build). | |
+
+Readback itself is under the [MIT licence](LICENSE).

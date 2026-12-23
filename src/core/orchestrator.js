@@ -29,11 +29,16 @@ export async function run(text, { model = null, live = false, fetchFn, onEvent, 
 
   // Findings the verifier cannot find in the text are dropped before anyone uses them.
   const kept = [];
+  const leaveOut = (f, why) => missed.push({ line: f.line, text: clean.split('\n')[f.line - 1].trim().replace(/\s+/g, ' ').slice(0, 160), why });
   for (const f of board.read('findings')) {
     const v = checkFinding(f, clean);
     if (v.ok) kept.push(f);
-    else board.log('verifier', 'refused finding', { finding: f.id, name: f.name, why: v.reasons.join('; ') });
+    else {
+      board.log('verifier', 'refused finding', { finding: f.id, name: f.name, why: v.reasons.join('; ') });
+      leaveOut(f, v.reasons.join('; '));
+    }
   }
+  for (const f of kept.slice(lim.findings)) leaveOut(f, 'the report is too long');
   if (kept.length > lim.findings) board.log('orchestrator', 'too many findings, rest skipped', { kept: lim.findings, of: kept.length });
   board.write('extractor', 'findings', kept.slice(0, lim.findings));
   board.log('verifier', 'checked findings against the report', { passed: kept.length });
