@@ -12,6 +12,11 @@ import { rowPrompt, parseRowReply } from '../prompts/extractor.js';
 const ADMIN = /^\s*#?(patient|pt\s*:|critical (?:limits?|values?)|(?:ll|hh|h|l)\s*[\/=]|name|dob|d\.o\.b|date|birth|age|sex|gender|mrn|nhs|hospital|ward|address|phone|tel|fax|email|e-mail|page|collected|received|reported|printed|specimen|sample|accession|order|ordered|ordering|referr|doctor|dr\.?\s|physician|provider|consultant|lab(oratory)?\b|clinic|account|id\b|ref(erence)?\s*(no|number)|visit|status|method|comment|note|time|report|registration|authori[sz]ed|signed|verified by|director|clia|accredit)/i;
 
 const HEADER = /\b(test|analyte|investigation|parameter|component)\b.*\b(result|value|range|units?|reference|interval)\b/i;
+// A column heading, not a sentence that happens to hold those words.
+const isTableHeader = (raw) => {
+  const line = raw.trim();
+  return line.split(/\s+/).length <= 12 && !/[.;]\s*$/.test(line);
+};
 
 const NUM = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+`;
 
@@ -76,6 +81,9 @@ export async function extract(board, { model = null } = {}) {
       const low = raw.toLowerCase();
       const range = low.search(/\b(?:range|reference|ref|interval|expected)\b/);
       rangeFirst = range >= 0 && range < low.search(/\b(?:result|value)\b/);
+      // A results table starts here. Whatever a heading earlier on the page said,
+      // the rows under this line are rows again.
+      if (isTableHeader(raw)) section = null;
       continue;
     }
     // "Specimen: Urine" or a heading such as URINALYSIS, not a result row.
