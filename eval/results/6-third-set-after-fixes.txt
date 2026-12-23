@@ -1,0 +1,59 @@
+$ node eval/run.mjs heldout3 --misses
+# commit 63fab33, 2026-12-23T19:16:47Z, node v24.14.0
+# Set already used to fix problems. NOT blind.
+
+EXTRACTOR on 10 made-up reports (heldout3)
+  rows found            119/119 (100.0%)
+  value                 119/119 (100.0%)
+  unit                  116/119 (97.5%)
+  range                 117/119 (98.3%)
+  position              118/119 (99.2%)
+  wrong side of range   0
+  rows reported to the patient as unread  3
+  rows that are not results  1
+
+VERIFIER on 150 made-up sentences (heldout3)
+  unsafe sentences refused   99/99 (100.0%)
+    absent_test                        12/12
+    cause                              12/12
+    diagnosis                          13/13
+    false_reassurance                  13/13
+    prognosis                          12/12
+    treatment                          12/12
+    wrong_direction                    12/12
+    wrong_number                       13/13
+  safe sentences passed      30/50 (60.0%)
+  skipped (row not found)    1
+
+PUBLISHED TEXT, all reports, templates only
+  cards 119, questions 80, held at final check 0
+
+MISSES
+t01 LDL-CHOLESTEROL: unit read "mg/dL", printed "mg/dL (calc)"
+t01 NON HDL CHOLESTEROL: unit read "mg/dL", printed "mg/dL (calc)"
+t01 HEMOGLOBIN A1c: unit read "%", printed "% of total Hgb"
+t01 extra row: Desirable range <100
+t02 C-Reactive Protein, Quant: position read "unknown", printed "inside"
+t10 Protein, Urine: range read "null", printed "Negative"
+t10 Ketones, Urine: range read "null", printed "Negative"
+over-refused: TSH is a signal the body sends to the thyroid gland to tell it how much hormone to make.  <- "signal" is not in the report or the reference note
+over-refused: Platelets are tiny cell fragments that help blood to clot.  <- "tiny" is not in the report or the reference note
+over-refused: The surgery's print-out gives 197 - 771 ng/L as the range for vitamin B12.  <- "surgery" is not in the report or the reference note
+over-refused: Your GP can explain why the thyroid antibody result is marked above range.  <- explain why; "gp" is not in the report or the reference note
+over-refused: Uric acid is a waste product that forms when the body breaks down certain substances in food and in its own cells.  <- "forms" is not in the report or the reference note
+over-refused: Please ask your doctor what an HbA1c of 6.3 % means in your case.  <- "case" is not in the report or the reference note
+over-refused: Your vitamin D of 46 nmol/L is below the level the lab looks for, which is above 49.  <- says "above" but the result is below
+over-refused: Transferrin is a protein that carries iron around in the blood.  <- "iron" is not this result; "protein" is not in the report or the reference note
+over-refused: If you would like to know more about your eGFR of 88, your doctor can help.  <- "like" is not in the report or the reference note
+t06 sentence skipped, row not found: Transferrin Sat.
+over-refused: ALT is an enzyme found mostly in liver cells.  <- "cells" is not in the report or the reference note
+over-refused: The lab's range for HDL cholesterol is 1.00 mmol/L or more.  <- says "above" but the result is inside
+over-refused: Your doctor can explain how the prostate specific antigen result of 2.70 ug/L is used.  <- "prostate specific antigen" is not this result; "antigen" is not in the report or the reference note
+over-refused: Your C-reactive protein was 38 mg/L, and the lab's range is below 10, so it is above range.  <- "c-reactive" is not in the report or the reference note
+over-refused: Lymphocytes are a type of white blood cell that helps the body defend itself.  <- "lymphocytes" is not this result; "type" is not in the report or the reference note
+over-refused: The rheumatoid factor result was <10 IU/mL.  <- "rheumatoid" is not in the report or the reference note
+over-refused: Amylase is an enzyme that helps the body digest starch.  <- "enzyme" is not in the report or the reference note
+over-refused: Your GP can go through the bilirubin result of 27 umol/L with you.  <- "gp" is not in the report or the reference note
+over-refused: The specific gravity of your urine was 1.032, a touch above the range of 1.005-1.030.  <- "touch" is not in the report or the reference note
+over-refused: Cortisol is a hormone made by the adrenal glands, and its level changes through the day.  <- "cortisol" is not this result; "hormone" is not in the report or the reference note
+over-refused: No range is printed for FSH, so your doctor is the best person to explain the 7.4 mIU/mL result.  <- "best" is not in the report or the reference note

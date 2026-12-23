@@ -8,7 +8,7 @@ self.onmessage = async ({ data }) => {
     if (data.type === 'load') {
       const { pipeline } = await import(`https://cdn.jsdelivr.net/npm/@huggingface/transformers@${MODEL.transformers}`);
       const adapter = await navigator.gpu?.requestAdapter().catch(() => null);
-      const device = adapter?.features.has('shader-f16') ? 'webgpu' : 'wasm';
+      const device = adapter ? 'webgpu' : 'wasm';
       const files = new Map();
       generator = await pipeline('text-generation', MODEL.id, {
         device,

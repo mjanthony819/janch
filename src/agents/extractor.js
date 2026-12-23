@@ -445,7 +445,7 @@ function finish(row, offset, line, by) {
     kind: 'result', by, line: line + 1, start: spans.name.start, spans,
     testId: row.testId,
     name: row.name.label,
-    valueText: spans.value.text.replace(/\s+/g, ''),
+    valueText: spans.value.text.replace(/\s+/g, row.number == null ? ' ' : ''),
     value: row.number, comparator: row.comparator,
     unit: spans.unit?.text ?? null,
     rangeText: spans.range?.text ?? null,

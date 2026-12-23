@@ -24,7 +24,7 @@ const REASSURE = /\b(?:nothing to worry|no need to|don'?t worry|do not worry|wor
 
 // Connecting words that carry no medical claim. Anything else must be traced.
 const PLAIN = new Set(`a about above added additional another anything asking begins bottom circulates carried context cut-off expects expected figures fits give idea interval mainly make margin matching maximum minimum mostly new numbered person per prints put roughly said sample sat sense situation stands stays talk team time window word worth above after against agree agrees all also although amount an and any are around as ask at average back be been before being below blood beneath beside better between body both but by came can cannot check checks clear clinic comes compared compares contact count counted currently describe describes discuss do doctor does down each either end ends every exactly explain explains fall falls far figure for found from gave general given gives go had has have help helps here high higher how i if in inside is it its itself just lab laboratory larger last latest least less level levels limit limits line lines list listed lists little look looks low lower lowest mark marked marks matters me mean means measure measured measures measuring meant more most much my near next no not note number numbers of on one only or other our out outside over page part paper people please point present print printed prints question questions range ranges reading reads recorded refer reference report reported reports result results right row said same say says see seen set show showed shown shows side simply sits slightly small smaller so some something space standard starts stated states still taken tell tells test tested tests than that the their them then there these they this those through to today together top two under unit units up upper us use used uses using value values was we well were what when where whether which while who will with within without would you your yours`.split(/\s+/));
-const QUESTION_EXTRA = new Set(`again anything change changed compare could different do follow follow-up go health look medicines need needs plain recent repeat repeated should soon supplements time watch words written affected like over`.split(/\s+/));
+const QUESTION_EXTRA = new Set(`affect again anything change changed compare could different do follow follow-up go health look medicines need needs plain recent repeat repeated should soon supplements time watch words written affected like over`.split(/\s+/));
 
 const DIRECTION = {
   below: /\b(?:below|beneath|under|lower|low|lowest|less)\b/i,
@@ -106,6 +106,7 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
   // Numbers
   const allowed = new Set(f ? [f.value, f.low, f.high].filter((n) => n != null) : []);
   let scan = rest;
+  if (f?.valueText && f.value == null) scan = scan.replaceAll(f.valueText, ' '); // "2+", "1:320"
   if (f) { scan = replaceAll(scan, f.name, ' '); if (f.unit) scan = replaceAll(scan, f.unit, ' '); if (f.rangeText) scan = replaceAll(scan, f.rangeText, ' '); }
   for (const n of notes) scan = replaceAll(scan, n.name, ' ');
   for (const m of scan.match(NUMBER) ?? []) if (!allowed.has(toNumber(m))) no('number', `${m} is not in this result`);
@@ -133,7 +134,7 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
     const pos = position(f);
     let d = replaceAll(bare, f.rangeText ?? '\u0000', ' ');
     if (f.flag) d = d.replace(`"${f.flag}"`, ' ');
-    d = d.replace(/\b(?:highest|lowest|smallest|largest)? ?number (?:in|of) the (?:printed )?range\b/gi, ' ').replace(/\b(?:upper|lower|high|low) (?:end|limit|edge)\b/gi, ' ').replace(/\bmore than one number\b/i, ' ').replace(/\b(?:more|less) about\b/gi, ' ');
+    d = d.replace(/\b(?:highest|lowest|smallest|largest)? ?number (?:in|of) the (?:printed )?range\b/gi, ' ').replace(/\b(?:upper|lower|high|low) (?:end|limit|edge)\b/gi, ' ').replace(/\bmore than one (?:number|range)\b/i, ' ').replace(/\b(?:more|less) about\b/gi, ' ');
     // "the lab expects less than 5.0" describes the range, not the result.
     d = d.replace(/\b(limits?|range|expects?|expected|looks for|lists|up to)\b([^,;.]{0,30}?)\b(under|below|less than|over|above|greater than|more than|up to)\s+([\d.,]*\d)/gi, (m, a, b, side, n) => {
       const edge = /under|below|less|up to/i.test(side) ? f.high : f.low;
@@ -161,7 +162,7 @@ export function checkSentence(sentence, { finding: f, notes = [], question = fal
   // A sentence built only from connecting words can still imply something
   // ("This is only going one way"). It must say something that can be checked.
   if (!question) {
-    const anchored = /\d/.test(rest) || bare !== rest || /\b(?:doctor|lab|laboratory|clinic)\b/i.test(rest)
+    const anchored = /\d/.test(rest) || bare !== rest || /\b(?:doctor|lab|laboratory|clinic|no range)\b/i.test(rest)
       || Object.values(DIRECTION).some((re) => re.test(rest)) || words(rest).some((w) => !PLAIN.has(w)) || rest.trim().length < text.length * 0.6;
     if (!anchored) no('unanchored', 'says nothing that can be checked against the report');
   }

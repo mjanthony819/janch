@@ -94,7 +94,7 @@ test('several ranges for one test: none is chosen', async () => {
 });
 test('reads one cell per line, as copied from some PDFs', async () => {
   const { findings } = await extractFrom('Albumin\n33 L\ng/L\n35 - 50\nHepatitis C antibody\nNot detected\n');
-  assert.deepEqual([findings[0].value, findings[0].low, findings[0].flag, findings[1].valueText], [33, 35, 'L', 'Notdetected']);
+  assert.deepEqual([findings[0].value, findings[0].low, findings[0].flag, findings[1].valueText], [33, 35, 'L', 'Not detected']);
 });
 
 test('a starred newer result is never hidden behind an older one', async () => {

@@ -17,6 +17,19 @@ for (const s of SAMPLES) test(`sample "${s.id}" runs with nothing held back at t
   assert.doesNotMatch(shown(out), /cancer/i);
 });
 
+test('the verifier passes every template sentence, on every sample and test report', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const texts = SAMPLES.map((s) => s.text);
+  for (const set of ['heldout', 'heldout2', 'heldout3']) {
+    const dir = new URL(`../eval/${set}/reports/`, import.meta.url);
+    for (const f of await readdir(dir)) texts.push(await readFile(new URL(f, dir), 'utf8'));
+  }
+  for (const t of texts) {
+    const refused = (await run(t)).verdicts.filter((v) => !v.ok).map((v) => [v.text, v.reasons]);
+    assert.deepEqual(refused, []);
+  }
+});
+
 test('agents can only write to their own slot', () => {
   const b = new Board();
   assert.throws(() => b.write('writer', 'published', {}), /may not write/);
