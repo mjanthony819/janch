@@ -139,7 +139,7 @@ All 50 sentences are now permanent tests. The zeros are not blind, so the 3 in 2
 
 Time per report was 65 to 152 seconds on the processor with two reports running at once. In the browser on a GPU, [one run](eval/results/8-gpu-in-browser.txt) took 25 seconds after the download. In a browser without a GPU, [one run](eval/results/10-no-gpu-in-browser.txt) took 176 seconds. The smaller half-precision GPU file is not used because [it produced broken text](eval/results/9-gpu-half-precision-broken.txt).
 
-Other checks: [94 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Janch links to.
+Other checks: [95 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Janch links to.
 
 ```
 node eval/attack.mjs              # add blind.json for the second set
@@ -178,7 +178,7 @@ Janch works fully without signing in. Someone who wants to keep an explanation c
 - **Who can see it:** only the person who saved it, enforced by [firestore.rules](firestore.rules). The project's owner can technically reach the database, as with any hosted service.
 - **Leaving:** any item can be deleted, or everything together with the account. Sign-in ends when the tab closes, for shared phones and computers.
 
-Nothing is loaded from Google until someone asks to save or to see saved items. To run your own copy, put your Firebase web settings in [config.js](src/cloud/config.js) and publish the rules. With no settings, saving stays hidden.
+Nothing is loaded from Google until someone asks to save or to see saved items. To run your own copy, put your Firebase web settings in [config.js](src/cloud/config.js) and publish the rules. Then set `savingOn` to true. Until then, saving stays hidden.
 
 ## Privacy
 

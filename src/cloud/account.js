@@ -1,8 +1,8 @@
 // Google sign-in and saved items, through Firebase. Loaded only after someone
 // asks to save or to see what they saved.
-import { firebaseConfig, SDK } from './config.js';
+import { firebaseConfig, savingOn, SDK } from './config.js';
 
-export const available = () => Boolean(firebaseConfig);
+export const available = () => Boolean(firebaseConfig) && savingOn;
 
 let ready;
 export function load() {

@@ -35,3 +35,8 @@ test('nothing is loaded from Google until someone asks', async () => {
   for (const f of ['src/ui/save.js', 'src/ui/saved.js', 'src/cloud/account.js', 'src/cloud/config.js']) assert.doesNotMatch(await readFile(new URL(`../${f}`, import.meta.url), 'utf8'), /^\s*import[^(\n]*https?:/m, f);
   for (const p of ['index', 'how-it-works', 'verifier', 'about']) assert.doesNotMatch(await readFile(new URL(`../${p}.html`, import.meta.url), 'utf8'), /gstatic|googleapis|firebase(?:app|js)/, p);
 });
+
+test('the About page mentions saving only while saving is on', async () => {
+  const { savingOn } = await import('../src/cloud/config.js');
+  assert.equal(/id="about-saving" hidden/.test(await readFile(new URL('../about.html', import.meta.url), 'utf8')), !savingOn);
+});
