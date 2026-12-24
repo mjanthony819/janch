@@ -12,6 +12,6 @@ export const firebaseConfig = {
 
 // Turn on only once firestore.rules is published in the Firebase console, and
 // show the paragraph about saving in about.html at the same time.
-export const savingOn = false;
+export const savingOn = true;
 
 export const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
