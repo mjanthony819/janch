@@ -6,7 +6,7 @@ Janch explains a medical report to the patient who received it. You paste the re
 
 > **This is not a diagnosis.** Janch explains the words and numbers printed on a report. Only a doctor can say what they mean for you. It is a hackathon project, not a medical device.
 
-It runs in the browser tab. The report is never uploaded, there is no server, and there are no API keys.
+It runs in the browser tab. The report is never uploaded, and nothing needs an account or a secret key. [Saving](#saving) an explanation is optional and uses Google sign-in.
 
 ![Architecture](docs/architecture.svg)
 
@@ -139,7 +139,7 @@ All 50 sentences are now permanent tests. The zeros are not blind, so the 3 in 2
 
 Time per report was 65 to 152 seconds on the processor with two reports running at once. In the browser on a GPU, [one run](eval/results/8-gpu-in-browser.txt) took 25 seconds after the download. In a browser without a GPU, [one run](eval/results/10-no-gpu-in-browser.txt) took 176 seconds. The smaller half-precision GPU file is not used because [it produced broken text](eval/results/9-gpu-half-precision-broken.txt).
 
-Other checks: [90 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Janch links to.
+Other checks: [94 tests](eval/results/tests.txt) pass, and [42 of 42 reference pages load](eval/results/links.txt), with all 58 test codes tied by MedlinePlus to the page Janch links to.
 
 ```
 node eval/attack.mjs              # add blind.json for the second set
@@ -168,6 +168,17 @@ The page can be listened to: all of it, one result, or just the questions, at th
 It uses the browser's built-in speech and **only voices installed on the device**. Some browsers also offer online voices, which send the text to a server, so those are never used. With no English voice installed, the page says so and hides the buttons.
 
 Every page has text size controls, and the tool has a print button. The moving background on the home page is drawn by [waves.js](src/ui/waves.js). It stays still for people who ask their device for less motion, and can be paused.
+
+## Saving
+
+Janch works fully without signing in. Someone who wants to keep an explanation can press **Save this explanation**, see exactly what will be stored, and then continue with Google.
+
+- **Stored:** the published explanations and questions, which include test names and results, and the time. Google Firebase also keeps the name and email address of the Google account.
+- **Never sent:** the report, its patient details, rows that could not be read, quoted lines from written reports, and results for tests that are not in the reference. [savable.js](src/cloud/savable.js) decides this, and [its tests](tests/save.test.js) check it.
+- **Who can see it:** only the person who saved it, enforced by [firestore.rules](firestore.rules). The project's owner can technically reach the database, as with any hosted service.
+- **Leaving:** any item can be deleted, or everything together with the account. Sign-in ends when the tab closes, for shared phones and computers.
+
+Nothing is loaded from Google until someone asks to save or to see saved items. To run your own copy, put your Firebase web settings in [config.js](src/cloud/config.js) and publish the rules. With no settings, saving stays hidden.
 
 ## Privacy
 

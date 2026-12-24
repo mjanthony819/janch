@@ -28,7 +28,7 @@ The page shows the explanation beside the report, lists rows it could not read, 
 
 ## How we built it
 
-Everything runs in the browser tab, so the report is never uploaded and running it costs nothing per user. The agents share a board where each slot has one owner, and only the Verifier can publish. Refused drafts go back to the Writer with the reason for one more try, then a template takes over.
+Everything runs in the browser tab, so the report is never uploaded and running it costs nothing per user. Someone who wants to keep an explanation can sign in with Google and save it. Only the explanations and questions they chose are stored, never the report. The agents share a board where each slot has one owner, and only the Verifier can publish. Refused drafts go back to the Writer with the reason for one more try, then a template takes over.
 
 The Verifier is a fixed set of rules rather than a second model. Its default answer is no: a sentence passes only if each number, test name, direction and meaningful word can be traced to the report or the reference note.
 

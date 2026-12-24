@@ -6,7 +6,7 @@ import { checkSentence } from '../src/agents/verifier.js';
 import { SAMPLES } from '../samples/index.js';
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
-const PAGES = ['index', 'how-it-works', 'verifier', 'app', 'about'];
+const PAGES = ['index', 'how-it-works', 'verifier', 'app', 'about', 'saved'];
 const html = Object.fromEntries(await Promise.all(PAGES.map(async (p) => [p, await readFile(at(`${p}.html`), 'utf8')])));
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&[lr]dquo;/g, '"').replace(/\s+/g, ' ').trim();
 const one = (p, re) => { const m = [...html[p].matchAll(re)]; assert.equal(m.length, 1, `${p}: ${re}`); return m[0][1]; };
@@ -37,7 +37,7 @@ test('every page has the same header, with its own link marked', () => {
   const header = (p) => one(p, /(<header class="top"[\s\S]*?<\/header>)/g);
   for (const p of PAGES) {
     assert.equal(header(p).replaceAll(' aria-current="page"', ''), header('index').replaceAll(' aria-current="page"', ''), p);
-    assert.equal(header(p).match(/aria-current/g).length, 1, p);
+    assert.equal((header(p).match(/aria-current/g) ?? []).length, p === 'saved' ? 0 : 1, p);
     assert.match(html[p], /<footer>\s*<p><strong>This is not a diagnosis/);
     one(p, /<h1[^>]*>(.*?)<\/h1>/g);
   }

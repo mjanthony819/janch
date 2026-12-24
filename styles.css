@@ -184,6 +184,18 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .questions { background: var(--sheet); border: 1px solid var(--rule); padding: 1.5rem; }
 .questions ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
 .questions li { margin: .5rem 0; }
+.save > p, #save-ask p { max-width: 44rem; }
+#save-ask { margin: 1rem 0; padding: 1.25rem 1.5rem; background: var(--sheet); border: 1px solid var(--rule); }
+#save-ask p { margin-top: 0; }
+#save-left:empty { display: none; }
+#save-status.bad { color: var(--refuse); }
+#save-status:empty { display: none; }
+.saved { list-style: none; margin: 2rem 0 0; padding: 0; }
+.saved > li { padding: 1.75rem 0; border-top: 1px solid var(--rule); }
+.page .saved h2 { margin: 0 0 .4rem; font-size: 1.3rem; letter-spacing: -.01em; }
+.saved details { margin: 1rem 0; }
+.saved details .card { margin: 1rem 0; }
+.danger { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
 .refused ul { list-style: none; margin: 0; padding: 0; }
 .refused li { padding: .7rem 0; border-top: 1px solid var(--rule); }
 .refused s { text-decoration-color: var(--refuse); text-decoration-thickness: 2px; }
@@ -233,7 +245,7 @@ body > footer { max-width: none; margin-top: 6rem; border-top: 1px solid var(--r
 @media print {
   :root { color-scheme: light; --page: #fff; --sheet: #fff; --ink: #000; --soft: #333; --rule: #999; --refuse: #000; }
   .notice-full { display: block; margin: 0 0 1rem; padding: .5rem 1.25rem; border: 1px solid #000; }
-  .top, .tools, .tool h1, .intake, .agents, .listen, .listen-note, aside, .refused, .challenge, details, button, body > footer { display: none; }
+  .top, .tools, .tool h1, .intake, .agents, .listen, .listen-note, aside, .save, .refused, .challenge, details, button, body > footer { display: none; }
   #output { margin: 0; padding: 0; border: 0; }
   .spread { display: block; }
   .card { break-inside: avoid; }

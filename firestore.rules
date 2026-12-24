@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Each person can reach only their own saved items. Items can be added, read and
+// deleted, never edited, and only in the shape the page sends. Everything else
+// in the database is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/saved/{id} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      function shaped(d) {
+        return d.keys().hasOnly(['headline', 'cards', 'questions', 'savedAt'])
+          && d.keys().hasAll(['headline', 'cards', 'questions', 'savedAt'])
+          && d.headline is string && d.headline.size() <= 300
+          && d.cards is list && d.cards.size() > 0 && d.cards.size() <= 400
+          && d.questions is list && d.questions.size() <= 40
+          && d.savedAt == request.time;
+      }
+      allow read, delete: if mine();
+      allow create: if mine() && shaped(request.resource.data);
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { position } from '../core/numbers.js';
 import { checkSentence, explainReasons } from '../agents/verifier.js';
 import { resultText } from '../agents/writer.js';
 import { canListen, listening, watch, play, pause, resume, stop, setRate } from './listen.js';
+import { offer } from './save.js';
 import { SAMPLES } from '../../samples/index.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,6 +21,7 @@ let version = 0; // goes up whenever the report text changes
 function changed() {
   version += 1;
   last = null;
+  offer(null);
   stop();
   $('output').hidden = true;
 }
@@ -134,6 +136,7 @@ function show({ findings, notes, published, verdicts, trace }, model) {
 
   $('trace').textContent = trace.map(({ ms, agent, action, ...rest }) => `${String(ms).padStart(6)} ms  ${agent.padEnd(12)} ${action}${Object.keys(rest).length ? `  ${JSON.stringify(rest)}` : ''}`).join('\n');
   showListening();
+  offer({ findings, published }, $('summary').textContent);
   $('summary').focus({ preventScroll: true });
   $('output').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
 }
