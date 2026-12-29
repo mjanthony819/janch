@@ -180,6 +180,10 @@ Janch works fully without signing in. Someone who wants to keep an explanation c
 
 Nothing is loaded from Google until someone asks to save or to see saved items. To run your own copy, put your Firebase web settings in [config.js](src/cloud/config.js) and publish the rules. Then set `savingOn` to true. Until then, saving stays hidden.
 
+### What has been tested, and what has not
+
+Saving is verified up to the sign-in boundary, not past it: the preview shows exactly what would be stored, the count of results that will not be saved is right, and nothing is written before someone signs in. That saved items are isolated between people is enforced by [firestore.rules](firestore.rules) but has not been tested with two real accounts. See [SAVING-VERIFICATION.md](SAVING-VERIFICATION.md) for what was checked, what was not, and the two-account test that would settle it.
+
 ## Privacy
 
 The report stays in the tab. The page's security policy only allows connections to its own site, jsDelivr and Hugging Face (software and model downloads) and MedlinePlus. With "Check links with MedlinePlus" ticked, the public codes of the tests on the report are sent to the U.S. National Library of Medicine. This shows which tests were done, but not the results or who they belong to. It is off by default.
